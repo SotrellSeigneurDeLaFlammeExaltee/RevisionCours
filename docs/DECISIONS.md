@@ -1,0 +1,29 @@
+# Décisions du projet
+
+Journal court des choix structurants. Une ligne = une décision, avec le pourquoi.
+
+## Produit
+- **Cible** : BUT Informatique, S3, 2-3 utilisateurs de la même promo. Un seul pack de contenu.
+- **Pas de serveur** : progression 100 % locale. Pas de classement entre amis (coût serveur trop élevé).
+- **Engagement maximal** : l'app exploite volontairement les leviers d'habitude (série, récompenses variables, aversion à la perte…). Voir `ENGAGEMENT.md`.
+- **Exercices** : QCM, vrai/faux, cartes, textes à trous, associations, remise en ordre. Du code peut apparaître à lire, jamais à écrire.
+- **Plus tard** : dates de contrôles et mode « J-7 ».
+- **Thème** : suit le système, clair par défaut.
+
+## Contenu
+- Les cours ne sont **jamais** stockés dans le repo. Seuls des exercices reformulés y sont publiés (`content/`).
+- Génération : tâche planifiée Claude chaque mardi à 8 h (Europe/Paris), qui lit Moodle et publie directement.
+- Packs JSON versionnés, signés Ed25519. L'app rejette un pack dont la signature est invalide.
+
+## Technique
+- Flutter, Android uniquement en distribution (iOS compatible dans le code, mais pas de licence Apple).
+- Architecture « feature-first » en 3 couches : `domain` (règles pures) / `data` (stockage, réseau) / `presentation` (UI).
+- Gestion d'état : Riverpod. Navigation : go_router. Stockage local : SQLite (drift).
+- Répétition espacée : FSRS.
+- Nouveau type d'exercice = nouvelle classe enregistrée, sans modifier l'existant (principe ouvert/fermé).
+- APK signé construit par GitHub Actions sur tag `v*` ; clé de signature dans les secrets GitHub.
+- Assistant de dev : plugin ponytail activé au niveau du projet (`.claude/settings.json`).
+
+## Repo
+- Public pour la vitrine, licence « tous droits réservés » (`LICENSE`) : usage de l'APK autorisé, ni modification, ni redistribution, ni vente.
+- Contributions externes refusées ; `main` protégée.
