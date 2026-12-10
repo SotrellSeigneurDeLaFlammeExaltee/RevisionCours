@@ -1,0 +1,195 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/theme.dart';
+import '../../content/domain/exercise.dart';
+
+typedef ExerciseViewBuilder = Widget Function(
+  Exercise exercise,
+  ValueChanged<bool> onAnswered,
+);
+
+/// Maps each kind of exercise to the widget that plays it.
+///
+/// A new kind of exercise adds one entry here, nothing else changes.
+class ExerciseViewRegistry {
+  ExerciseViewRegistry(this._builders);
+
+  ExerciseViewRegistry.defaults()
+    : this({
+        McqExercise: (e, done) => McqView(e as McqExercise, onAnswered: done),
+        TrueFalseExercise: (e, done) =>
+            TrueFalseView(e as TrueFalseExercise, onAnswered: done),
+      });
+
+  final Map<Type, ExerciseViewBuilder> _builders;
+
+  Widget build(Exercise exercise, ValueChanged<bool> onAnswered) {
+    final builder = _builders[exercise.runtimeType];
+    if (builder == null) {
+      throw StateError('Aucun affichage pour ${exercise.runtimeType}');
+    }
+    return builder(exercise, onAnswered);
+  }
+}
+
+class McqView extends StatefulWidget {
+  const McqView(this.exercise, {required this.onAnswered, super.key});
+
+  final McqExercise exercise;
+  final ValueChanged<bool> onAnswered;
+
+  @override
+  State<McqView> createState() => _McqViewState();
+}
+
+class _McqViewState extends State<McqView> {
+  int? _picked;
+
+  void _pick(int index) {
+    if (_picked != null) return;
+    setState(() => _picked = index);
+    widget.onAnswered(widget.exercise.isCorrect(index));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final e = widget.exercise;
+    return _Question(
+      text: e.question,
+      answers: [
+        for (var i = 0; i < e.choices.length; i++)
+          AnswerTile(
+            label: e.choices[i],
+            state: _stateOf(i),
+            onTap: () => _pick(i),
+          ),
+      ],
+    );
+  }
+
+  AnswerState _stateOf(int i) {
+    if (_picked == null) return AnswerState.idle;
+    if (i == widget.exercise.answerIndex) return AnswerState.right;
+    return i == _picked ? AnswerState.wrong : AnswerState.faded;
+  }
+}
+
+class TrueFalseView extends StatefulWidget {
+  const TrueFalseView(this.exercise, {required this.onAnswered, super.key});
+
+  final TrueFalseExercise exercise;
+  final ValueChanged<bool> onAnswered;
+
+  @override
+  State<TrueFalseView> createState() => _TrueFalseViewState();
+}
+
+class _TrueFalseViewState extends State<TrueFalseView> {
+  bool? _picked;
+
+  void _pick(bool value) {
+    if (_picked != null) return;
+    setState(() => _picked = value);
+    widget.onAnswered(widget.exercise.isCorrect(value));
+  }
+
+  @override
+  Widget build(BuildContext context) => _Question(
+    text: widget.exercise.statement,
+    caption: 'Vrai ou faux ?',
+    answers: [
+      for (final value in [true, false])
+        AnswerTile(
+          label: value ? 'Vrai' : 'Faux',
+          state: _stateOf(value),
+          onTap: () => _pick(value),
+        ),
+    ],
+  );
+
+  AnswerState _stateOf(bool value) {
+    if (_picked == null) return AnswerState.idle;
+    if (value == widget.exercise.answer) return AnswerState.right;
+    return value == _picked ? AnswerState.wrong : AnswerState.faded;
+  }
+}
+
+class _Question extends StatelessWidget {
+  const _Question({required this.text, required this.answers, this.caption});
+
+  final String text;
+  final String? caption;
+  final List<Widget> answers;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        if (caption != null)
+          Text(
+            caption!,
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: theme.colorScheme.primary,
+            ),
+          ),
+        const SizedBox(height: 8),
+        Text(text, style: theme.textTheme.titleLarge),
+        const SizedBox(height: 24),
+        for (final a in answers)
+          Padding(padding: const EdgeInsets.only(bottom: 12), child: a),
+      ],
+    );
+  }
+}
+
+enum AnswerState { idle, right, wrong, faded }
+
+class AnswerTile extends StatelessWidget {
+  const AnswerTile({
+    required this.label,
+    required this.state,
+    required this.onTap,
+    super.key,
+  });
+
+  final String label;
+  final AnswerState state;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final color = switch (state) {
+      AnswerState.right => RevizzColors.success,
+      AnswerState.wrong => RevizzColors.error,
+      _ => scheme.outlineVariant,
+    };
+    return AnimatedScale(
+      scale: state == AnswerState.right ? 1.03 : 1,
+      duration: const Duration(milliseconds: 180),
+      child: AnimatedOpacity(
+        opacity: state == AnswerState.faded ? 0.45 : 1,
+        duration: const Duration(milliseconds: 180),
+        child: Material(
+          color: state == AnswerState.idle
+              ? scheme.surfaceContainerLow
+              : color.withValues(alpha: 0.15),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: BorderSide(color: color, width: 2),
+          ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: state == AnswerState.idle ? onTap : null,
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Text(label, style: const TextStyle(fontSize: 17)),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

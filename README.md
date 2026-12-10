@@ -1,4 +1,4 @@
-# RevisionCours
+# Revizz 🦊
 
 Application Android de révision des cours du BUT Informatique, façon « une petite session par jour ».
 

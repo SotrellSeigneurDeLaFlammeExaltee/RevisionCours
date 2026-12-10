@@ -1,0 +1,489 @@
+{
+ "schemaVersion": 1,
+ "version": "2026-12-10",
+ "subjects": [
+  {
+   "id": "R3.03",
+   "name": "Analyse",
+   "color": "#3B82F6"
+  },
+  {
+   "id": "R3.04",
+   "name": "Qualité de développement",
+   "color": "#A855F7"
+  }
+ ],
+ "exercises": [
+  {
+   "id": "r303-moa-1",
+   "type": "mcq",
+   "subject": "R3.03",
+   "notion": "MOA (Maîtrise d'Ouvrage)",
+   "question": "Qui exprime le besoin et valide le résultat d'un projet ?",
+   "choices": [
+    "La MOE",
+    "La MOA",
+    "L'AMOA",
+    "L'utilisateur final"
+   ],
+   "answer": 1,
+   "explanation": "La MOA est le client : elle porte le besoin et valide le résultat."
+  },
+  {
+   "id": "r303-moe-1",
+   "type": "mcq",
+   "subject": "R3.03",
+   "notion": "MOE (Maîtrise d'Œuvre)",
+   "question": "En informatique, la MOE est généralement…",
+   "choices": [
+    "Le client",
+    "Une ESN",
+    "Le Product Owner",
+    "Un auditeur externe"
+   ],
+   "answer": 1,
+   "explanation": "La MOE réalise techniquement le projet, souvent une ESN (ex-SSII)."
+  },
+  {
+   "id": "r303-amoa-1",
+   "type": "true_false",
+   "subject": "R3.03",
+   "notion": "AMOA (Assistance à Maîtrise d'Ouvrage)",
+   "statement": "L'AMOA assiste la MOE sur le plan technique.",
+   "answer": false,
+   "explanation": "L'AMOA est un tiers qui assiste la MOA, pas la MOE."
+  },
+  {
+   "id": "r303-ouvrage-1",
+   "type": "mcq",
+   "subject": "R3.03",
+   "notion": "Ouvrage et Œuvre",
+   "question": "L'ensemble des activités et méthodes pour produire le résultat d'un projet s'appelle…",
+   "choices": [
+    "L'ouvrage",
+    "L'œuvre",
+    "Le livrable",
+    "Le périmètre"
+   ],
+   "answer": 1,
+   "explanation": "Ouvrage = le résultat visé ; œuvre = les activités pour le produire."
+  },
+  {
+   "id": "r303-projet-1",
+   "type": "true_false",
+   "subject": "R3.03",
+   "notion": "Projet (définition)",
+   "statement": "Le résultat d'un projet est forcément temporaire, comme le projet lui-même.",
+   "answer": false,
+   "explanation": "Le projet est temporaire, mais son résultat a vocation à durer."
+  },
+  {
+   "id": "r303-triangle-1",
+   "type": "mcq",
+   "subject": "R3.03",
+   "notion": "Triangle d'or des contraintes",
+   "question": "Projet « bon et rapide » : selon le triangle d'or, il sera…",
+   "choices": [
+    "Pas cher",
+    "Très cher",
+    "Très lent",
+    "Impossible"
+   ],
+   "answer": 1,
+   "explanation": "Bon + rapide = très cher (mobilisation massive d'experts)."
+  },
+  {
+   "id": "r303-triangle-2",
+   "type": "mcq",
+   "subject": "R3.03",
+   "notion": "Triangle d'or des contraintes",
+   "question": "Quelles sont les 3 contraintes du triangle d'or ?",
+   "choices": [
+    "Périmètre/qualité, coût, délais",
+    "Sécurité, coût, délais",
+    "Qualité, risques, équipe",
+    "Budget, client, technique"
+   ],
+   "answer": 0,
+   "explanation": "Le triangle QCD : Qualité/périmètre, Coût, Délais."
+  },
+  {
+   "id": "r303-pp-1",
+   "type": "true_false",
+   "subject": "R3.03",
+   "notion": "Parties prenantes",
+   "statement": "Une partie prenante est forcément membre de l'équipe projet.",
+   "answer": false,
+   "explanation": "Elle peut être extérieure tout en influençant le projet ou en étant affectée par lui."
+  },
+  {
+   "id": "r303-verif-1",
+   "type": "mcq",
+   "subject": "R3.03",
+   "notion": "Vérification vs validation",
+   "question": "« Faisons-nous le bon produit ? » correspond à…",
+   "choices": [
+    "La vérification",
+    "La validation",
+    "L'élicitation",
+    "La recette technique"
+   ],
+   "answer": 1,
+   "explanation": "Validation = le bon produit ; vérification = le produit fait correctement."
+  },
+  {
+   "id": "r303-verif-2",
+   "type": "true_false",
+   "subject": "R3.03",
+   "notion": "Vérification vs validation",
+   "statement": "Un produit peut être parfaitement vérifié mais non validé.",
+   "answer": true,
+   "explanation": "Conforme à la spécification, mais la spécification ne répondait pas au vrai besoin."
+  },
+  {
+   "id": "r303-elic-1",
+   "type": "mcq",
+   "subject": "R3.03",
+   "notion": "Exigence et élicitation",
+   "question": "« Il faudrait un bouton pour exporter » est…",
+   "choices": [
+    "Un besoin réel",
+    "Une solution déguisée",
+    "Une règle métier",
+    "Un critère INVEST"
+   ],
+   "answer": 1,
+   "explanation": "Une demande cache souvent une solution : il faut creuser le besoin réel."
+  },
+  {
+   "id": "r303-us-1",
+   "type": "mcq",
+   "subject": "R3.03",
+   "notion": "User Story",
+   "question": "Format d'une User Story :",
+   "choices": [
+    "En tant que…, je veux…, afin de…",
+    "Étant donné…, quand…, alors…",
+    "Si…, alors…, sinon…",
+    "Qui, quoi, où, quand"
+   ],
+   "answer": 0,
+   "explanation": "« Étant donné / quand / alors » est le format des tests d'acceptation (Gherkin)."
+  },
+  {
+   "id": "r303-us-2",
+   "type": "mcq",
+   "subject": "R3.03",
+   "notion": "User Story",
+   "question": "Dans INVEST, que signifie le « S » ?",
+   "choices": [
+    "Simple",
+    "Small : tient dans un seul Sprint",
+    "Sécurisée",
+    "Spécifiée"
+   ],
+   "answer": 1,
+   "explanation": "Small : une US doit tenir dans un seul Sprint."
+  },
+  {
+   "id": "r303-us-3",
+   "type": "mcq",
+   "subject": "R3.03",
+   "notion": "User Story",
+   "question": "Les 3C d'une User Story sont…",
+   "choices": [
+    "Card, Conversation, Confirmation",
+    "Client, Code, Contrôle",
+    "Coût, Contrainte, Cible",
+    "Card, Code, Commit"
+   ],
+   "answer": 0,
+   "explanation": "Card (post-it), Conversation (échanges), Confirmation (tests d'acceptation)."
+  },
+  {
+   "id": "r303-gwt-1",
+   "type": "mcq",
+   "subject": "R3.03",
+   "notion": "Tests d'acceptation (Gherkin GWT)",
+   "question": "Dans Gherkin, « When » décrit…",
+   "choices": [
+    "Le contexte initial",
+    "L'action de l'utilisateur",
+    "Le résultat attendu",
+    "Une règle métier"
+   ],
+   "answer": 1,
+   "explanation": "Given = contexte, When = action, Then = résultat attendu."
+  },
+  {
+   "id": "r303-dod-1",
+   "type": "true_false",
+   "subject": "R3.03",
+   "notion": "Définition de Fini (DoD)",
+   "statement": "La DoD est propre à une seule User Story.",
+   "answer": false,
+   "explanation": "La DoD est commune à toutes les US ; les tests d'acceptation sont propres à une US."
+  },
+  {
+   "id": "r303-po-1",
+   "type": "true_false",
+   "subject": "R3.03",
+   "notion": "Scrum - Product Owner et Backlog",
+   "statement": "Un item du Backlog produit est une tâche de développement.",
+   "answer": false,
+   "explanation": "C'est une exigence métier ; le découpage en tâches se fait au Sprint Planning."
+  },
+  {
+   "id": "r303-po-2",
+   "type": "mcq",
+   "subject": "R3.03",
+   "notion": "Scrum - Product Owner et Backlog",
+   "question": "Une étude exploratoire timeboxée pour lever un doute technique s'appelle…",
+   "choices": [
+    "Un Enabler",
+    "Un Spike",
+    "Une Epic",
+    "Un incrément"
+   ],
+   "answer": 1,
+   "explanation": "Spike = exploration timeboxée ; Enabler = infrastructure (CI/CD, dépôt…)."
+  },
+  {
+   "id": "r304-srp-1",
+   "type": "mcq",
+   "subject": "R3.04",
+   "notion": "Single Responsibility Principle (SRP)",
+   "question": "Une classe Email qui stocke le message ET l'envoie viole…",
+   "choices": [
+    "SRP",
+    "OCP",
+    "LSP",
+    "ISP"
+   ],
+   "answer": 0,
+   "explanation": "Deux responsabilités : on sépare Email (données) et ServeurMail (envoi)."
+  },
+  {
+   "id": "r304-ocp-1",
+   "type": "mcq",
+   "subject": "R3.04",
+   "notion": "Open-Closed Principle (OCP)",
+   "question": "Une méthode dessiner() pleine de if/else selon le type de figure viole…",
+   "choices": [
+    "SRP",
+    "OCP",
+    "DIP",
+    "ISP"
+   ],
+   "answer": 1,
+   "explanation": "OCP : ouvert aux extensions, fermé aux modifications. On utilise l'héritage."
+  },
+  {
+   "id": "r304-lsp-1",
+   "type": "mcq",
+   "subject": "R3.04",
+   "notion": "Liskov Substitution Principle (LSP)",
+   "question": "Carre extends Rectangle pose problème car…",
+   "choices": [
+    "Un carré n'a pas d'aire",
+    "Le contrat de Rectangle (côtés indépendants) n'est pas respecté",
+    "Rectangle devrait être abstraite",
+    "Il manque une interface"
+   ],
+   "answer": 1,
+   "explanation": "Violation de LSP : on préfère la composition quand le contrat diffère."
+  },
+  {
+   "id": "r304-isp-1",
+   "type": "true_false",
+   "subject": "R3.04",
+   "notion": "Interface Segregation Principle (ISP)",
+   "statement": "Selon ISP, une classe peut lever une erreur pour une méthode d'interface qu'elle ne sait pas implémenter.",
+   "answer": false,
+   "explanation": "Toutes les méthodes doivent être implémentables : on scinde l'interface."
+  },
+  {
+   "id": "r304-dip-1",
+   "type": "mcq",
+   "subject": "R3.04",
+   "notion": "Dependency Inversion Principle (DIP)",
+   "question": "Image dépend directement de ExportJPG. Quelle correction applique DIP ?",
+   "choices": [
+    "Hériter de ExportJPG",
+    "Dépendre d'une interface Export injectée",
+    "Rendre ExportJPG statique",
+    "Copier le code d'export dans Image"
+   ],
+   "answer": 1,
+   "explanation": "Les dépendances doivent être le plus abstraites possible, implémentation injectée."
+  },
+  {
+   "id": "r304-singleton-1",
+   "type": "mcq",
+   "subject": "R3.04",
+   "notion": "Patron Singleton",
+   "question": "Comment garantir une seule instance ?",
+   "choices": [
+    "Constructeur privé + getInstance() statique",
+    "Classe abstraite",
+    "Interface",
+    "Constructeur protected"
+   ],
+   "answer": 0,
+   "explanation": "Le constructeur privé empêche le new ; getInstance() donne l'accès global."
+  },
+  {
+   "id": "r304-fabrique-1",
+   "type": "mcq",
+   "subject": "R3.04",
+   "notion": "Patron Fabrique simple",
+   "question": "Dans la Fabrique simple, factoryMethod() est…",
+   "choices": [
+    "Publique et statique",
+    "Abstraite et protected",
+    "Privée et finale",
+    "Dans l'interface Product"
+   ],
+   "answer": 1,
+   "explanation": "Les sous-classes la redéfinissent pour choisir la classe à instancier."
+  },
+  {
+   "id": "r304-adapt-1",
+   "type": "mcq",
+   "subject": "R3.04",
+   "notion": "Patron Adaptateur",
+   "question": "Faire correspondre une classe existante à une interface qu'elle n'implémente pas :",
+   "choices": [
+    "Façade",
+    "Adaptateur",
+    "Proxy",
+    "Composite"
+   ],
+   "answer": 1,
+   "explanation": "L'Adaptateur implémente la Cible et délègue à l'Adaptee."
+  },
+  {
+   "id": "r304-facade-1",
+   "type": "mcq",
+   "subject": "R3.04",
+   "notion": "Patron Façade",
+   "question": "Différence Façade / Adaptateur :",
+   "choices": [
+    "La Façade simplifie l'accès à plusieurs classes",
+    "La Façade ajoute des fonctionnalités",
+    "L'Adaptateur cache un sous-système",
+    "Aucune"
+   ],
+   "answer": 0,
+   "explanation": "Adaptateur : une classe vers une interface. Façade : interface simple sur un sous-système."
+  },
+  {
+   "id": "r304-composite-1",
+   "type": "mcq",
+   "subject": "R3.04",
+   "notion": "Patron Composite",
+   "question": "Que vaut new Neg(new Et(new Prop(true), new Prop(false))).valeur() ?",
+   "choices": [
+    "true",
+    "false",
+    "Erreur",
+    "null"
+   ],
+   "answer": 0,
+   "explanation": "Et(true,false) = false, et Neg(false) = true."
+  },
+  {
+   "id": "r304-deco-1",
+   "type": "true_false",
+   "subject": "R3.04",
+   "notion": "Patron Décorateur",
+   "statement": "Avec new B(new A(inter)), c'est A qui s'exécute en premier.",
+   "answer": false,
+   "explanation": "Le décorateur le plus extérieur (B) s'exécute en premier."
+  },
+  {
+   "id": "r304-deco-2",
+   "type": "mcq",
+   "subject": "R3.04",
+   "notion": "Patron Décorateur",
+   "question": "new BufferedReader(new InputStreamReader(…)) en Java illustre…",
+   "choices": [
+    "Le Proxy",
+    "Le Décorateur",
+    "La Façade",
+    "Le Singleton"
+   ],
+   "answer": 1,
+   "explanation": "On chaîne dynamiquement des responsabilités supplémentaires."
+  },
+  {
+   "id": "r304-proxy-1",
+   "type": "mcq",
+   "subject": "R3.04",
+   "notion": "Patron Proxy",
+   "question": "Le Proxy sert surtout à…",
+   "choices": [
+    "Ajouter des fonctionnalités empilables",
+    "Contrôler l'accès à un objet",
+    "Créer des familles d'objets",
+    "Parcourir une collection"
+   ],
+   "answer": 1,
+   "explanation": "Il peut par exemple différer la création de l'objet réel."
+  },
+  {
+   "id": "r304-iter-1",
+   "type": "mcq",
+   "subject": "R3.04",
+   "notion": "Patron Itérateur",
+   "question": "En Java, que fait next() d'un Iterator ?",
+   "choices": [
+    "Avance sans rien renvoyer",
+    "Renvoie l'élément courant et avance",
+    "Renvoie true s'il reste un élément",
+    "Recommence au début"
+   ],
+   "answer": 1,
+   "explanation": "hasNext() teste ; next() renvoie l'élément courant et avance le curseur."
+  },
+  {
+   "id": "r304-iter-2",
+   "type": "true_false",
+   "subject": "R3.04",
+   "notion": "Patron Itérateur",
+   "statement": "Implémenter l'Itérateur demande toujours une 2ᵉ classe pour l'itérateur.",
+   "answer": true,
+   "explanation": "Souvent une classe interne private, qui accède aux attributs de l'agrégat."
+  },
+  {
+   "id": "r304-obs-1",
+   "type": "mcq",
+   "subject": "R3.04",
+   "notion": "Patron Observateur",
+   "question": "En Java moderne, quoi utiliser à la place de Observer/Observable (dépréciés) ?",
+   "choices": [
+    "PropertyChangeSupport et PropertyChangeListener",
+    "Thread et Runnable",
+    "Iterator",
+    "Optional"
+   ],
+   "answer": 0,
+   "explanation": "Observer et Observable sont dépréciés depuis Java 9."
+  },
+  {
+   "id": "r304-strat-1",
+   "type": "mcq",
+   "subject": "R3.04",
+   "notion": "Patron Stratégie",
+   "question": "Changer d'algorithme à l'exécution sans if ni switch :",
+   "choices": [
+    "Stratégie",
+    "Singleton",
+    "Composite",
+    "Façade"
+   ],
+   "answer": 0,
+   "explanation": "Le composant garde une Strategie qu'on change avec setStrategie()."
+  }
+ ]
+}

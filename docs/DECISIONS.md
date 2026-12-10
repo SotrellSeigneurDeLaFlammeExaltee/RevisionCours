@@ -18,7 +18,8 @@ Journal court des choix structurants. Une ligne = une décision, avec le pourquo
 ## Technique
 - Flutter, Android uniquement en distribution (iOS compatible dans le code, mais pas de licence Apple).
 - Architecture « feature-first » en 3 couches : `domain` (règles pures) / `data` (stockage, réseau) / `presentation` (UI).
-- Gestion d'état : Riverpod. Navigation : go_router. Stockage local : SQLite (drift).
+- Nom : **Revizz**, mascotte renard 🦊, ton complice. Identifiant Android `fr.revizz.revizz`.
+- Gestion d'état : Riverpod. Stockage local : shared_preferences derrière `LocalStore` (passage à SQLite si le volume l'exige).
 - Répétition espacée : FSRS.
 - Nouveau type d'exercice = nouvelle classe enregistrée, sans modifier l'existant (principe ouvert/fermé).
 - APK signé construit par GitHub Actions sur tag `v*` ; clé de signature dans les secrets GitHub.
@@ -26,4 +27,4 @@ Journal court des choix structurants. Une ligne = une décision, avec le pourquo
 
 ## Repo
 - Public pour la vitrine, licence « tous droits réservés » (`LICENSE`) : usage de l'APK autorisé, ni modification, ni redistribution, ni vente.
-- Contributions externes refusées ; `main` protégée.
+- Contributions externes refusées ; `main` protégée (réglage manuel : le proxy de Claude ne peut pas modifier les réglages du repo).
