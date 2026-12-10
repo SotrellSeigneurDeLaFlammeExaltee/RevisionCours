@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme.dart';
 import '../../content/domain/exercise.dart';
+import '../../diagrams/presentation/diagrams.dart';
 
 typedef ExerciseViewBuilder = Widget Function(
   Exercise exercise,
@@ -56,6 +57,7 @@ class _McqViewState extends State<McqView> {
     final e = widget.exercise;
     return _Question(
       text: e.question,
+      diagram: e.diagram,
       answers: [
         for (var i = 0; i < e.choices.length; i++)
           AnswerTile(
@@ -96,6 +98,7 @@ class _TrueFalseViewState extends State<TrueFalseView> {
   @override
   Widget build(BuildContext context) => _Question(
     text: widget.exercise.statement,
+    diagram: widget.exercise.diagram,
     caption: 'Vrai ou faux ?',
     answers: [
       for (final value in [true, false])
@@ -115,9 +118,15 @@ class _TrueFalseViewState extends State<TrueFalseView> {
 }
 
 class _Question extends StatelessWidget {
-  const _Question({required this.text, required this.answers, this.caption});
+  const _Question({
+    required this.text,
+    required this.answers,
+    this.caption,
+    this.diagram,
+  });
 
   final String text;
+  final String? diagram;
   final String? caption;
   final List<Widget> answers;
 
@@ -127,6 +136,10 @@ class _Question extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
+        if (DiagramRegistry.defaults.knows(diagram)) ...[
+          DiagramRegistry.defaults.build(context, diagram),
+          const SizedBox(height: 16),
+        ],
         if (caption != null)
           Text(
             caption!,

@@ -28,3 +28,9 @@ Journal court des choix structurants. Une ligne = une décision, avec le pourquo
 ## Repo
 - Public pour la vitrine, licence « tous droits réservés » (`LICENSE`) : usage de l'APK autorisé, ni modification, ni redistribution, ni vente.
 - Contributions externes refusées ; `main` protégée (réglage manuel : le proxy de Claude ne peut pas modifier les réglages du repo).
+
+## Schémas de cours (10/12/2026)
+- Un exercice peut porter un champ optionnel `diagram` (identifiant `[a-z0-9_]`). L'app dessine le schéma au-dessus de la question.
+- Les schémas sont des widgets Flutter (`lib/features/diagrams`), pas des images : légers, nets, adaptés au thème clair/sombre, et aucun fichier externe à valider.
+- Un nouveau schéma = une entrée de plus dans `DiagramRegistry`. Un identifiant inconnu (pack plus récent que l'app) n'affiche rien au lieu de planter.
+- Schémas disponibles : `scrum_cycle`, `five_processes`, `planning_chain`, `qcd_triangle`, `project_paradox`, `s_curve`.

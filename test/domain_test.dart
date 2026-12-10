@@ -43,6 +43,16 @@ void main() {
       expect(pack.subjects.single.color, 0xFF112233);
     });
 
+    test('reads an optional diagram id', () {
+      final pack = parser.parse(
+        packWith(
+          '{"id":"1","type":"true_false","subject":"A","notion":"n",'
+          '"explanation":"e","statement":"s","answer":true,"diagram":"s_curve"}',
+        ),
+      );
+      expect(pack.exercises.single.diagram, 's_curve');
+    });
+
     for (final (reason, exercise) in [
       (
         'unknown type',
@@ -59,6 +69,10 @@ void main() {
       (
         'missing field',
         '{"id":"1","type":"true_false","subject":"A","notion":"n","explanation":"e","answer":true}',
+      ),
+      (
+        'malformed diagram id',
+        '{"id":"1","type":"true_false","subject":"A","notion":"n","explanation":"e","statement":"s","answer":true,"diagram":"../x"}',
       ),
     ]) {
       test('rejects $reason', () {

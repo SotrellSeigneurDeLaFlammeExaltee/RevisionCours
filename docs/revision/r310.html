@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Management des SI – révision</title>
+<meta name="claude:search" content="Page de révision du cours Management des SI : fiches avec schémas (cycle Scrum, 5 processus du management de projet, PBS WBS RBS CBS PERT Gantt, triangle qualité coûts délais) puis un quiz façon Duolingo avec combo, XP et explications. Les questions ratées reviennent en fin de partie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: complice, énergique, l'app Revizz un soir de veille de contrôle
+   IDEA: une session Revizz – fiches visuelles puis quiz à combo
+   PICTURE: schémas SVG du cours (cycle Scrum, 5 processus, chaîne PBS→Gantt)
+   COLOUR and TYPE: orange renard #ff7a1a, nuit #2b1d52, vert/rouge de réponse ; Nunito
+   LAYOUT: barre d'onglets, colonne unique, cartes de fiches, quiz plein écran */
+:root{color-scheme:light dark;--bg:light-dark(#fff8f2,#1a1330);--card:light-dark(#fff,#251b45);--ink:light-dark(#2b1d52,#f4efff);--soft:light-dark(#6d6390,#b9b0d8);--line:light-dark(#eadff5,#3a2d66);--fox:#ff7a1a;--ok:#22c55e;--ko:#ff4d6d;--gold:#ffc233;--night:#2b1d52}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--night);color:#fff;padding:22px max(5vw,16px) 0}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 4px;font-weight:900;text-wrap:balance}
+.sub{color:#d9d0ff;margin:0 0 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:800;border:0;border-radius:14px 14px 0 0;padding:12px 18px;min-height:44px;cursor:pointer;background:#3d2c70;color:#d9d0ff}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:24px max(4vw,14px) 60px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px}
+.card h2{font-size:22px;margin:0 0 10px;font-weight:900}
+.card h3{font-size:17px;margin:14px 0 4px}
+.card ul{margin:6px 0;padding-left:20px}
+.fig svg{width:100%;height:auto;display:block}
+.fig text{font-family:Nunito,sans-serif;font-weight:800;fill:var(--ink)}
+.pill{display:inline-block;background:var(--fox);color:#fff;border-radius:99px;padding:1px 10px;font-weight:800;font-size:14px}
+.key{background:light-dark(#fff1e5,#3a2752);border-radius:12px;padding:10px 14px;margin:10px 0}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+nav.scroll a{flex:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:99px;padding:6px 12px;text-decoration:none;font-weight:700;font-size:14px}
+/* quiz */
+.bar{height:14px;background:var(--line);border-radius:8px;overflow:hidden;flex:1}
+.bar i{display:block;height:100%;background:var(--fox);transition:width .4s}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-weight:900}
+.combo{color:var(--fox);min-width:60px;text-align:right}
+.q{font-size:21px;font-weight:800;margin:6px 0 18px}
+.tag{color:var(--soft);font-weight:700;font-size:14px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;cursor:pointer;min-height:52px}
+.opt:hover:not(:disabled){border-color:var(--fox)}
+.opt:focus-visible,.go:focus-visible,.tabs button:focus-visible{outline:3px solid var(--fox);outline-offset:2px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 15%,var(--card))}
+.opt.fade{opacity:.45}
+.fb{border-radius:16px;padding:14px 16px;margin-top:8px}
+.fb b{font-size:19px}
+.go{font:inherit;font-weight:900;font-size:18px;border:0;border-radius:16px;min-height:56px;width:100%;margin-top:12px;color:#fff;background:var(--fox);cursor:pointer}
+.end{text-align:center}
+.end .big{font-size:clamp(40px,9vw,64px);font-weight:900;line-height:1.05}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.stats div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px}
+.stats b{display:block;font-size:26px}
+.mode{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.mode button{font:inherit;font-weight:800;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+.mode button[aria-pressed=true]{border-color:var(--fox);background:var(--fox);color:#fff}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Management des SI 🦊</h1>
+  <p class="sub">Contrôle papier vendredi 11/12 à 8h. Fiches visuelles d'abord, puis quiz.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-fiches" aria-selected="true">Fiches</button>
+    <button role="tab" id="t-quiz" aria-selected="false">Quiz</button>
+  </div>
+</header>
+<main>
+<section id="fiches">
+  <nav class="scroll">
+    <a href="#manifeste">Manifeste</a><a href="#scrum">Scrum</a><a href="#roles">Rôles</a><a href="#events">Événements</a>
+    <a href="#projet">Projet</a><a href="#processus">5 processus</a><a href="#plan">Planification</a><a href="#jh">Jour·homme</a><a href="#pilotage">Pilotage</a><a href="#cloture">Clôture</a>
+  </nav>
+
+  <div class="card" id="manifeste">
+    <h2>Manifeste agile (2001)</h2>
+    <p>Lancé aux USA par <b>17 experts</b> du logiciel : rupture avec les approches classiques <b>prédictives</b>. L'agile fonctionne en mode <b>itératif et incrémental</b>, au lieu de tout définir et planifier dès le début.</p>
+    <h3>Les 4 valeurs : « X plutôt que Y »</h3>
+    <ul>
+      <li><b>Individus et interactions</b> plutôt que processus et outils</li>
+      <li><b>Logiciels opérationnels</b> plutôt que documentation complète</li>
+      <li><b>Collaboration avec le client</b> plutôt que négociation de contrats</li>
+      <li><b>Réaction au changement</b> plutôt que suivi d'un plan</li>
+    </ul>
+    <h3>Les 12 principes, en 4 familles</h3>
+    <ul>
+      <li><b>Priorité client et livraison</b> : livrer tôt et régulièrement de la valeur ; accueillir le changement même tard ; cycles de quelques semaines à quelques mois, les plus courts de préférence.</li>
+      <li><b>Humain et rythme durable</b> : métier et devs ensemble au quotidien ; personnes motivées et confiance ; le <b>face à face</b> est le meilleur canal ; rythme soutenable indéfiniment.</li>
+      <li><b>Excellence et simplicité</b> : équipes <b>auto-organisées</b> ; réflexion régulière pour s'améliorer ; simplicité = <b>minimiser le travail inutile</b>.</li>
+      <li><b>Qualité</b> : un <b>logiciel opérationnel est la principale mesure d'avancement</b> ; l'excellence technique renforce l'agilité.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="scrum">
+    <h2>Scrum : la mêlée plutôt que la course de relais</h2>
+    <p>Scrum = la <b>mêlée</b> du rugby : esprit d'équipe, tout le monde avance dans la même direction.</p>
+    <div class="fig"><svg viewBox="0 0 720 260" role="img" aria-label="Cycle Scrum">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff7a1a"/></marker></defs>
+      <rect x="10" y="150" width="120" height="70" rx="14" fill="#7aa7ff"/><text x="70" y="180" text-anchor="middle" fill="#fff" style="fill:#fff">Backlog</text><text x="70" y="200" text-anchor="middle" style="fill:#fff">produit (PO)</text>
+      <path d="M135 185H190" stroke="#ff7a1a" stroke-width="5" marker-end="url(#ar)"/>
+      <rect x="195" y="150" width="115" height="70" rx="14" fill="#a78bfa"/><text x="252" y="180" text-anchor="middle" style="fill:#fff">Backlog</text><text x="252" y="200" text-anchor="middle" style="fill:#fff">du sprint</text>
+      <path d="M315 185H360" stroke="#ff7a1a" stroke-width="5" marker-end="url(#ar)"/>
+      <circle cx="440" cy="140" r="78" fill="none" stroke="#22c55e" stroke-width="14"/>
+      <text x="440" y="135" text-anchor="middle" font-size="22">Sprint</text><text x="440" y="158" text-anchor="middle" font-size="15">1 à 4 semaines</text>
+      <circle cx="505" cy="62" r="30" fill="none" stroke="#ff7a1a" stroke-width="6"/><text x="560" y="40" font-size="14">Mêlée 24 h</text>
+      <path d="M520 185H590" stroke="#ff7a1a" stroke-width="5" marker-end="url(#ar)"/>
+      <rect x="595" y="150" width="115" height="70" rx="14" fill="#ffc233"/><text x="652" y="180" text-anchor="middle" style="fill:#2b1d52">Incrément</text><text x="652" y="200" text-anchor="middle" style="fill:#2b1d52">livrable</text>
+      <text x="252" y="245" text-anchor="middle" font-size="13">Sprint planning</text><text x="652" y="245" text-anchor="middle" font-size="13">Revue + rétro</text>
+    </svg></div>
+  </div>
+
+  <div class="card" id="roles">
+    <h2>Les 3 rôles</h2>
+    <h3>Product Owner <span class="pill">le QUOI</span></h3>
+    <p><b>Représentant unique du client</b>, garant de la <b>valeur du produit</b>. Gère le carnet du produit (Product Backlog), définit l'ordre des fonctionnalités, prend les décisions d'orientation, s'assure que le backlog est visible et compris, fixe les objectifs d'un incrément avec l'équipe.</p>
+    <h3>Scrum Master <span class="pill">le processus</span></h3>
+    <p><b>Leader au service de l'équipe</b> : responsable de la compréhension, de l'adhésion et de la mise en œuvre de la méthode. Son autorité porte sur le <b>processus de développement</b> (durée des itérations, réunions…), <b>aucune autorité sur les membres</b>. Ce n'est ni un chef de projet, ni un dev, ni un intermédiaire avec le client, ni une « nounou ».</p>
+    <p class="tag">Attributions : communiquer la vision, apprendre au PO à rédiger le carnet, faciliter les rituels, coacher l'équipe, écarter les perturbations, aider l'adoption de l'agile dans l'entreprise, coordonner avec d'autres facilitateurs.</p>
+    <h3>Équipe de développement <span class="pill">3 à 9 personnes</span></h3>
+    <p>Livre à chaque fin d'itération une nouvelle version. <b>Pas de rôles prédéfinis</b>, <b>auto-organisée</b>, <b>pas de hiérarchie interne</b> (décisions ensemble), <b>pluridisciplinaire</b>. Livre par petits incréments : il existe toujours une version « <b>potentiellement utilisable</b> ».</p>
+  </div>
+
+  <div class="card" id="events">
+    <h2>Les événements</h2>
+    <div class="key"><b>Sprint</b> : 1 mois maximum pour livrer un incrément. Objet du sprint (sprint backlog) <b>non modifiable</b>, durée <b>non modifiable</b>, qualité <b>non négociable</b>, équipe <b>stable</b>.</div>
+    <h3>Affinage (backlog refinement)</h3>
+    <p><b>Pas normalisé par Scrum.</b> On valorise les US (suite de Fibonacci, poker planning) pour arriver valorisées à la planification. Généralement pas couplé à la planification.</p>
+    <h3>Sprint planning</h3>
+    <p><b>Partie 1, le quoi</b> : en entrée, le carnet priorisé (PO), l'incrément précédent et la capacité de production (<b>vélocité</b>) ; équipe + PO fixent le <b>but du sprint</b>.<br><b>Partie 2, le comment</b> : découpage en activités d'<b>une journée au plus</b>.</p>
+    <h3>Mêlée (daily scrum)</h3>
+    <p>Chaque jour, heure fixe, <b>15 min max</b>, debout devant le board. Inspection et adaptation. Chacun dit : <b>ce qu'il a fait hier</b>, <b>ce qu'il fera aujourd'hui</b>, <b>ses obstacles</b>. Les problèmes se règlent <b>en « off »</b>. On met à jour le board et le <b>burndown chart</b>.</p>
+    <h3>Revue de sprint</h3>
+    <p>Fin du sprint, équipe Scrum + <b>parties prenantes</b>, <b>4 h max</b>. On valide l'incrément : seuls les éléments <b>finis</b> (DoD) sont présentés. But : <b>améliorer le produit</b>.</p>
+    <h3>Rétrospective</h3>
+    <p><b>En interne</b> (équipe, PO, SM). On inspecte l'itération passée et on décide d'un plan d'actions (vélocité, façon de travailler, outils). But : <b>améliorer le processus de production</b>.</p>
+  </div>
+
+  <div class="card" id="projet">
+    <h2>Le concept de projet</h2>
+    <p>Les travaux d'une entreprise : <b>opérations</b> (permanentes, répétitives) ou <b>projets</b> (temporaires, uniques).</p>
+    <ul><li><b>Temporaire</b> : un début, une fin, un délai</li><li>Réalisé par <b>étapes</b> (jalons)</li><li>Un <b>objectif</b> : le ou les <b>livrables</b>, qui mesurent le succès</li></ul>
+    <div class="fig"><svg viewBox="0 0 520 200" role="img" aria-label="Triangle qualité coûts délais">
+      <polygon points="260,20 90,180 430,180" fill="none" stroke="#ff7a1a" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="170" y="2" width="180" height="36" rx="18" fill="#a78bfa"/><text x="260" y="26" text-anchor="middle" style="fill:#fff">Périmètre / qualité</text>
+      <rect x="20" y="162" width="130" height="36" rx="18" fill="#7aa7ff"/><text x="85" y="186" text-anchor="middle" style="fill:#fff">Coûts</text>
+      <rect x="370" y="162" width="130" height="36" rx="18" fill="#22c55e"/><text x="435" y="186" text-anchor="middle" style="fill:#fff">Délais</text>
+      <text x="260" y="130" text-anchor="middle" font-size="14">3 orientations à tenir</text>
+    </svg></div>
+    <p><b>MOA / MOE</b> : niveau <b>décisionnel</b> (maître d'ouvrage, maître d'œuvre) et niveau <b>opérationnel</b> (chef de projet MOA, chef de projet MOE). Ils se retrouvent au <b>comité de pilotage</b>.</p>
+  </div>
+
+  <div class="card" id="processus">
+    <h2>Management de projet : 5 processus</h2>
+    <div class="fig"><svg viewBox="0 0 720 270" role="img" aria-label="Les 5 processus">
+      <ellipse cx="360" cy="140" rx="280" ry="118" fill="color-mix(in srgb,#a78bfa 18%,transparent)" stroke="#a78bfa" stroke-width="3"/>
+      <text x="360" y="45" text-anchor="middle" font-size="15">Surveillance et maîtrise (tout le long)</text>
+      <rect x="250" y="70" width="220" height="54" rx="14" fill="#7aa7ff"/><text x="360" y="95" text-anchor="middle" style="fill:#fff">Planification</text><text x="360" y="114" text-anchor="middle" font-size="12" style="fill:#fff">QUAND ? QUI ? COMMENT ?</text>
+      <rect x="250" y="160" width="220" height="54" rx="14" fill="#22c55e"/><text x="360" y="192" text-anchor="middle" style="fill:#fff">Exécution</text>
+      <path d="M480 100 q40 45 0 88" fill="none" stroke="#ff7a1a" stroke-width="5"/><path d="M240 188 q-40 -45 0 -88" fill="none" stroke="#ff7a1a" stroke-width="5"/>
+      <polygon points="10,110 120,110 150,140 120,170 10,170" fill="#ff7a1a"/><text x="72" y="137" text-anchor="middle" style="fill:#fff">Démarrage</text><text x="72" y="157" text-anchor="middle" font-size="13" style="fill:#fff">QUOI ?</text>
+      <polygon points="570,110 680,110 710,140 680,170 570,170" fill="#2b1d52"/><text x="636" y="145" text-anchor="middle" style="fill:#fff">Clôture</text>
+    </svg></div>
+    <h3>Démarrage : définir et délimiter</h3>
+    <p>L'<b>énoncé du contenu du projet</b> est le document de référence d'engagement de résultat (puis cahier des charges, appel d'offres, contrat). Il contient : objectifs, description du produit, limites et hypothèses, <b>exclusions</b>, <b>critères d'acceptation</b>, livrables, contraintes (coûts, délais, indicateurs qualité, normes).</p>
+    <p><b>Processus de vérification</b> : au début on fixe livrables, contraintes et critères d'acceptation face à l'objectif ; à la fin on vérifie l'état des livrables, le respect des contraintes et les conditions d'acceptation : « a-t-on atteint l'objectif ? ».</p>
+    <p class="tag">Exemple de projet informatique : définition → contrat → conception → validation → réalisation → tests d'intégration → recette fonctionnelle → tests de pré-production → <b>recette provisoire</b> → bascule → fonctionnement réel → garantie → <b>recette définitive</b>.</p>
+  </div>
+
+  <div class="card" id="plan">
+    <h2>Planification : obtenir l'échéancier en 6 étapes</h2>
+    <div class="fig"><svg viewBox="0 0 720 150" role="img" aria-label="Chaîne PBS WBS RBS CBS PERT GANTT">
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff7a1a"/></marker></defs>
+      <g id="steps"></g>
+    </svg></div>
+    <ul>
+      <li><b>PBS</b> (Product Breakdown Structure) : organigramme des <b>livrables</b>, découpe le projet en lots de travaux, un responsable par élément.</li>
+      <li>3 types de livrables : demandés par le <b>commanditaire/MOA</b> (cahier des charges) ; exigés par <b>nos méthodes</b> (doc interne, expertise) ; nécessaires à la <b>production</b> (outils, environnements).</li>
+      <li><b>WBS</b> (Work Breakdown Structure) : liste de <b>toutes les tâches</b>, construite <b>à partir du PBS</b>. Base du Gantt, du suivi et de l'ordonnancement.</li>
+      <li><b>RBS</b> : liste des <b>ressources</b> (client, devs, chefs de projet ; sous-traitants, experts, consultants).</li>
+      <li><b>CBS</b> : décomposition arborescente des <b>coûts</b> (coûts forfaitaires des tâches + coûts des ressources : travail, consommables, matières). CBS + marges et provisions = <b>budget</b>.</li>
+      <li><b>Ordonnancement</b> : graphe de réseau <b>PERT</b> ou <b>MPM</b>. <b>Échéancier</b> : diagramme de jalons ou diagramme à barres <b>GANTT</b>.</li>
+    </ul>
+    <p class="tag">Exemple PBS « restauration maison de campagne » : étude complète, choix des artisans, travaux, réception des travaux, management de projet.</p>
+  </div>
+
+  <div class="card" id="jh">
+    <h2>Charge et durée : le jour·homme</h2>
+    <div class="key"><b>1 j·h</b> = le travail d'une personne pendant une journée. 10 j·h = 1 personne × 10 jours = 10 personnes × 1 jour = 2 personnes × 5 jours.</div>
+    <p><b>Durée = charge ÷ (nombre de personnes × taux de disponibilité)</b></p>
+    <ul>
+      <li><b>Durée imposée</b> : réunion de 0,5 jour à 3 personnes → charge = <b>1,5 j·h</b>.</li>
+      <li><b>Délai imposé</b> : rapport de 3 j·h à rendre en 2 jours → il faut <b>1,5 personne</b> pendant 2 jours.</li>
+      <li><b>Moyens contraints</b> : 3 j·h par 1 personne dispo à 20 % → 3 ÷ 0,2 = <b>15 jours</b>.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="pilotage">
+    <h2>Exécution, maîtrise et suivi</h2>
+    <p><b>Comité de pilotage (COPIL)</b> : instance de <b>décision présidée par le commanditaire</b>. Y siègent les responsables décisionnels (MOA et MOE), les parties prenantes, les chefs de projet MOA et MOE, des invités. <b>Périodicité fixe</b> ; gère changements, évolutions, écarts et validations. <b>Compte-rendu obligatoire</b> = histoire du projet.</p>
+    <div class="fig"><svg viewBox="0 0 520 200" role="img" aria-label="Paradoxe de la gestion de projet">
+      <path d="M40 170H500M40 170V20" stroke="currentColor" stroke-width="2" fill="none" opacity=".5"/>
+      <path d="M50 35 C200 50 300 140 490 160" stroke="#ff7a1a" stroke-width="5" fill="none"/>
+      <path d="M50 160 C200 150 300 60 490 35" stroke="#7aa7ff" stroke-width="5" fill="none"/>
+      <text x="60" y="28" font-size="14">Capacité d'action</text><text x="490" y="28" text-anchor="end" font-size="14">Connaissance du projet</text>
+      <text x="500" y="192" text-anchor="end" font-size="13">temps →</text>
+    </svg></div>
+    <p><b>Paradoxe</b> : au début, grande marge de manœuvre mais peu de connaissance ; à la fin, on sait ce qu'il aurait fallu faire… trop tard. D'où l'outil indispensable : le <b>tableau de bord</b>.</p>
+    <p><b>Suivi</b> : état des lieux sur les <b>délais</b>, les <b>coûts</b> et la <b>production</b>. Outils : avancement et nouvelle planification (Gantt), <b>écarts de coûts en courbe en S</b> (valeur planifiée VP vs coût réel CR), <b>Kanban</b>, suivi matières.</p>
+  </div>
+
+  <div class="card" id="cloture">
+    <h2>Clôture</h2>
+    <p><b>Bilan projet</b> : comparaison a posteriori avec les prévisions, écarts, amélioration des méthodes et outils, complexité. Vue client : besoins initiaux atteints, bilan financier et relationnel.</p>
+    <p><b>Métriques et retour d'expérience</b> : identifier le type et la complexité du projet → estimer (coûts, délais) → choisir une métrique → suivre régulièrement → bilan → <b>base de données de métriques par type de projet</b>, qui nourrit les estimations suivantes.</p>
+  </div>
+  <button class="go" id="toQuiz">Je lance le quiz ⚡</button>
+</section>
+
+<section id="quiz" hidden></section>
+</main>
+
+<script>
+{
+const steps=['PBS','WBS','Durées','RBS · CBS','PERT · MPM','GANTT'];
+const sub=['livrables','tâches','estimation','ressources, coûts','ordonnancement','échéancier'];
+const cols=['#ff7a1a','#a78bfa','#7aa7ff','#22c55e','#ffc233','#ff4d6d'];
+document.getElementById('steps').innerHTML=steps.map((s,i)=>{const x=6+i*119;return `<rect x="${x}" y="30" width="104" height="70" rx="14" fill="${cols[i]}"/><text x="${x+52}" y="62" text-anchor="middle" style="fill:#fff" font-size="15">${i+1}. ${s}</text><text x="${x+52}" y="84" text-anchor="middle" style="fill:#fff" font-size="11">${sub[i]}</text>${i<5?`<path d="M${x+106} 65H${x+117}" stroke="#ff7a1a" stroke-width="4" marker-end="url(#ar2)"/>`:''}`}).join('');
+
+const Q=[
+['Manifeste','Le manifeste agile date de…',['1995','2001','2010','2015'],1,'2001, aux USA, par 17 experts du logiciel.'],
+['Manifeste','« Individus et interactions plutôt que… »',['processus et outils','documentation complète','négociation de contrats','suivi d\'un plan'],0,'Les 4 valeurs : interactions > processus/outils ; logiciel > doc ; collaboration client > contrats ; changement > plan.'],
+['Manifeste','« La collaboration avec le client plutôt que… »',['la documentation','la négociation de contrats','le suivi d\'un plan','les outils'],1,'Collaboration client plutôt que négociation de contrats.'],
+['Manifeste','Selon les principes agiles, la principale mesure d\'avancement est…',['Le respect du planning','Un logiciel opérationnel','La documentation produite','Le budget consommé'],1,'Famille « Qualité » : le logiciel opérationnel mesure l\'avancement.'],
+['Manifeste','La simplicité, selon le manifeste, c\'est…',['Coder sans tests','L\'art de minimiser la quantité de travail inutile','Utiliser peu d\'outils','Faire peu de réunions'],1,'Principe de la famille « Excellence et simplicité ».'],
+['Manifeste','La méthode la plus efficace pour transmettre l\'information à l\'équipe est…',['Le mail','La documentation','Le dialogue en face à face','Le ticket'],2,'Famille « Humain et rythme durable ».'],
+['Manifeste','L\'approche agile fonctionne en mode…',['Prédictif et séquentiel','Itératif et incrémental','En cascade','En V'],1,'À l\'opposé des méthodes classiques où tout est planifié dès le début.'],
+['Scrum','« Scrum » vient de…',['La mêlée de rugby','La course de relais','Un acronyme anglais','Un sprint d\'athlétisme'],0,'La mêlée plutôt que la course de relais : esprit d\'équipe, même direction.'],
+['Rôles','Qui est le représentant unique du client et garant de la valeur du produit ?',['Le Scrum Master','Le Product Owner','L\'équipe de dev','Le chef de projet MOE'],1,'Le PO gère le carnet du produit et en fixe l\'ordre.'],
+['Rôles','Sur quoi s\'exerce l\'autorité du Scrum Master ?',['Sur les développeurs','Sur le processus de développement','Sur le budget','Sur le contenu du backlog'],1,'Aucune autorité sur les membres : il est leader au service de l\'équipe.'],
+['Rôles','Le Scrum Master est un chef de projet.',['Vrai','Faux'],1,'Ni chef de projet, ni dev, ni intermédiaire client, ni « nounou ».'],
+['Rôles','Taille de l\'équipe de développement ?',['1 à 3','3 à 9','10 à 15','Illimitée'],1,'3 à 9 personnes, pluridisciplinaires.'],
+['Rôles','L\'équipe de développement a une hiérarchie interne et des rôles prédéfinis.',['Vrai','Faux'],1,'Auto-organisée, pas de hiérarchie : les décisions sont prises ensemble.'],
+['Rôles','Qui gère le carnet du produit (Product Backlog) ?',['Le Scrum Master','Le Product Owner','Le client directement','L\'équipe seule'],1,'Le PO gère le backlog et s\'assure qu\'il est visible et compris.'],
+['Événements','Durée maximale d\'un sprint ?',['1 semaine','2 semaines','1 mois','3 mois'],2,'Un mois maximum (1 à 4 semaines).'],
+['Événements','Pendant un sprint, on peut modifier le sprint backlog si le client le demande.',['Vrai','Faux'],1,'Objet et durée non modifiables, qualité non négociable, équipe stable.'],
+['Événements','Quel événement n\'est PAS normalisé par Scrum ?',['La mêlée','L\'affinage du backlog','La revue','La rétrospective'],1,'L\'affinage (backlog refinement) n\'est pas un élément normalisé.'],
+['Événements','À quoi sert l\'affinage ?',['Démontrer le produit','Valoriser les US (Fibonacci, poker planning)','Améliorer le processus','Découper en tâches d\'un jour'],1,'But : arriver à la planification avec des US valorisées.'],
+['Événements','En entrée du sprint planning (partie 1), l\'équipe a…',['Le carnet priorisé, l\'incrément précédent et sa capacité (vélocité)','Uniquement le cahier des charges','Le burndown chart','Le compte-rendu du COPIL'],0,'Avec le PO, elle détermine alors le but du sprint.'],
+['Événements','Partie 2 du sprint planning : on découpe le travail en activités de…',['Une heure au plus','Une journée au plus','Une semaine','Un sprint'],1,'La partie 2 porte sur le « comment ».'],
+['Événements','Durée maximale de la mêlée quotidienne ?',['5 min','15 min','30 min','1 h'],1,'À heure fixe, debout devant le board.'],
+['Événements','Lequel n\'est PAS un des 3 sujets de la mêlée ?',['Ce que j\'ai fait hier','Ce que je ferai aujourd\'hui','Mes obstacles','La solution détaillée des problèmes'],3,'Les problèmes sont traités en « off » avec les seules personnes concernées.'],
+['Événements','Pendant la mêlée, on met à jour…',['Le PBS','Le board et le burndown chart','Le CBS','Le contrat'],1,'Inspection et adaptation quotidiennes.'],
+['Événements','Revue de sprint : qui y participe et combien de temps ?',['Équipe Scrum + parties prenantes, 4 h max','Équipe seule, 15 min','PO et client, 1 jour','SM seul, 1 h'],0,'On valide l\'incrément ; seuls les éléments finis (DoD) sont présentés.'],
+['Événements','But de la revue de sprint ?',['Améliorer le produit','Améliorer le processus de production','Planifier le sprint','Valoriser les US'],0,'La rétrospective, elle, améliore le processus.'],
+['Événements','But de la rétrospective ?',['Améliorer le produit','Améliorer le processus de production','Démontrer au client','Prioriser le backlog'],1,'Faite en interne, elle débouche sur un plan d\'actions pour l\'itération suivante.'],
+['Projet','Opérations vs projets : les projets sont…',['Permanents et répétitifs','Temporaires et uniques','Temporaires et répétitifs','Permanents et uniques'],1,'Les opérations sont permanentes et répétitives.'],
+['Projet','Ce qui permet de mesurer le succès d\'un projet, c\'est…',['Le nombre de réunions','Le ou les livrables','La taille de l\'équipe','Le Gantt'],1,'Un projet est temporaire, réalisé par étapes, avec un objectif : le(s) livrable(s).'],
+['Projet','Les 3 orientations d\'un projet :',['Délais, coûts, qualité/périmètre','Délais, équipe, outils','Coûts, client, contrat','Qualité, sécurité, risques'],0,'Respecter les délais, maîtriser les coûts, respecter la qualité/le périmètre.'],
+['Processus','Combien de processus de management de projet ?',['3','4','5','6'],2,'Démarrage, planification, exécution, surveillance et maîtrise, clôture.'],
+['Processus','Le processus de démarrage répond à la question…',['QUOI ?','QUAND ?','QUI ?','COMMENT ?'],0,'La planification répond à QUAND ? QUI ? COMMENT ?'],
+['Processus','Quel processus englobe tous les autres pendant le projet ?',['Démarrage','Exécution','Surveillance et maîtrise','Clôture'],2,'Il entoure la boucle planification ⇄ exécution.'],
+['Processus','Le document de référence d\'engagement de résultat est…',['Le Gantt','L\'énoncé du contenu du projet','Le burndown chart','Le CBS'],1,'Puis cahier des charges, appel d\'offres, contrat.'],
+['Processus','L\'énoncé du contenu du projet contient aussi les exclusions du projet.',['Vrai','Faux'],0,'Limites, hypothèses et exclusions, critères d\'acceptation, livrables, contraintes.'],
+['Processus','Dans l\'exemple de projet informatique, la garantie se situe entre…',['Contrat et conception','Recette provisoire et recette définitive','Tests et recette fonctionnelle','Validation et réalisation'],1,'Recette provisoire → bascule → fonctionnement réel → garantie → recette définitive.'],
+['Planification','Ordre du processus d\'obtention de l\'échéancier :',['WBS → PBS → GANTT','PBS → WBS → durées → RBS/CBS → PERT/MPM → GANTT','GANTT → PERT → PBS','CBS → PBS → WBS'],1,'Livrables, tâches, durées, ressources/coûts, ordonnancement, échéancier.'],
+['Planification','Le PBS est…',['La liste des tâches','L\'organigramme des livrables','La liste des ressources','La décomposition des coûts'],1,'Product Breakdown Structure : découpage du projet par livrable.'],
+['Planification','Le WBS est construit à partir…',['Du CBS','Du PBS','Du Gantt','Du RBS'],1,'On identifie les tâches de chaque livrable.'],
+['Planification','La documentation interne ou un rapport d\'expertise sont des livrables…',['Demandés par la MOA','Exigés par nos méthodes de travail','Nécessaires à la production','Hors projet'],1,'Les outils et environnements de travail sont, eux, nécessaires à la production.'],
+['Planification','Le RBS liste…',['Les livrables','Les tâches','Les ressources','Les coûts'],2,'Ressources classiques (client, devs, chefs de projet) et autres (sous-traitants, experts).'],
+['Planification','CBS majoré de marges et de provisions =',['Le PBS','Le budget du projet','Le planning','Le chiffre d\'affaires'],1,'CBS = Cost Breakdown Structure.'],
+['Planification','PERT et MPM servent à…',['L\'ordonnancement (graphe de réseau)','Estimer les coûts','Lister les livrables','Faire la rétrospective'],0,'Le Gantt (diagramme à barres) donne ensuite l\'échéancier.'],
+['Jour·homme','10 j·h, c\'est aussi…',['2 personnes pendant 5 jours','5 personnes pendant 5 jours','10 personnes pendant 10 jours','1 personne pendant 1 jour'],0,'Ou 1 personne × 10 jours, ou 10 personnes × 1 jour.'],
+['Jour·homme','Réunion de 0,5 jour avec 3 personnes : quelle charge ?',['0,5 j·h','1,5 j·h','3 j·h','6 j·h'],1,'Durée imposée : 0,5 × 3 = 1,5 j·h.'],
+['Jour·homme','Tâche de 3 j·h, une seule personne disponible à 20 % : quelle durée ?',['3 jours','6 jours','15 jours','0,6 jour'],2,'3 ÷ 0,2 = 15 jours.'],
+['Jour·homme','Tâche de 3 j·h à finir en 2 jours : combien de personnes ?',['1','1,5','2','3'],1,'3 ÷ 2 = 1,5 personne pendant 2 jours.'],
+['Jour·homme','Tâche de 12 j·h, 4 personnes à temps plein : quelle durée ?',['3 jours','4 jours','12 jours','48 jours'],0,'12 ÷ 4 = 3 jours.'],
+['Pilotage','Le comité de pilotage est présidé par…',['Le chef de projet MOE','Le commanditaire','Le Scrum Master','L\'équipe'],1,'Instance de décision, périodicité fixe, compte-rendu obligatoire.'],
+['Pilotage','Le compte-rendu du COPIL est facultatif.',['Vrai','Faux'],1,'Il est obligatoire : c\'est l\'histoire du projet.'],
+['Pilotage','Paradoxe de la gestion de projet : avec le temps…',['La capacité d\'action baisse et la connaissance du projet augmente','Les deux augmentent','Les deux baissent','La capacité d\'action augmente'],0,'D\'où l\'importance du tableau de bord dès le début.'],
+['Pilotage','La courbe en S compare…',['Valeur planifiée et coût réel','Vélocité et backlog','PBS et WBS','Délais et qualité'],0,'Elle sert à suivre les écarts de coûts.'],
+['Pilotage','Le suivi de projet fait l\'état des lieux de…',['Délais, coûts, production','Équipe, outils, client','PBS, WBS, RBS','Valeurs, principes, rôles'],0,'Outils : Gantt d\'avancement, courbe en S, Kanban, suivi matières.'],
+['Clôture','Le retour d\'expérience alimente…',['Une base de données de métriques par type de projet','Le backlog du sprint','Le contrat','Le burndown chart'],0,'Pour mieux estimer les projets suivants.'],
+['Clôture','La vue « client » du bilan projet porte sur…',['Les besoins initiaux atteints, le bilan financier et relationnel','La vélocité','Le nombre de tâches','Les outils de dev'],0,'L\'autre volet compare a posteriori prévisions et réalité.'],
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const themes=['Tout',...new Set(Q.map(q=>q[0]))];
+let filter='Tout',queue=[],retried=new Set(),first={},combo=0,best=0,xp=0,total=0,picked=null;
+
+function tab(name){
+  for(const t of ['fiches','quiz']){$('#'+t).hidden=t!==name;$('#t-'+t).setAttribute('aria-selected',t===name)}
+  if(name==='quiz'&&!queue.length)menu();
+  window.scrollTo(0,0);
+}
+$('#t-fiches').onclick=()=>tab('fiches');$('#t-quiz').onclick=()=>tab('quiz');$('#toQuiz').onclick=()=>tab('quiz');
+
+function menu(){
+  let bestScore='';try{bestScore=localStorage.getItem('r310-best')||''}catch(e){}
+  $('#quiz').innerHTML=`<div class="card"><h2>Choisis ta session</h2>
+  <div class="mode">${themes.map(t=>`<button aria-pressed="${t===filter}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+  <p class="tag">${Q.length} questions au total. Une question ratée revient en fin de partie.${bestScore?` Record : ${esc(bestScore)}.`:''}</p>
+  <button class="go" id="start">C'est parti ⚡</button></div>`;
+  $('#quiz').querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{filter=b.dataset.t;menu()});
+  $('#start').onclick=start;
+}
+function start(){
+  queue=Q.filter(q=>filter==='Tout'||q[0]===filter).map(q=>[...q]).sort(()=>Math.random()-.5);
+  total=queue.length;retried=new Set();first={};combo=0;best=0;xp=0;show();
+}
+function show(){
+  if(!queue.length)return end();
+  const [th,q,ch,a]=queue[0];picked=null;
+  const done=1-queue.length/(total+retried.size);
+  $('#quiz').innerHTML=`<div class="top"><div class="bar"><i style="width:${done*100}%"></i></div><span class="combo">${combo>=3?'🔥 x'+combo:''}</span></div>
+  <div class="tag">${esc(th)}</div><div class="q">${esc(q)}</div>
+  ${ch.map((c,i)=>`<button class="opt" data-i="${i}">${esc(c)}</button>`).join('')}<div id="fb"></div>`;
+  $('#quiz').querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+}
+function answer(i){
+  if(picked!==null)return;picked=i;
+  const cur=queue[0],[,q,,a,ex]=cur,ok=i===a;
+  if(!(q in first))first[q]=ok;
+  combo=ok?combo+1:0;best=Math.max(best,combo);
+  const gain=ok?10+Math.min(Math.max(combo-2,0)*2,10):0;xp+=gain;
+  if(!ok&&!retried.has(q)){retried.add(q);queue.push(cur)}
+  $('#quiz').querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.add(j===a?'ok':j===i?'ko':'fade')});
+  const col=ok?'var(--ok)':'var(--ko)';
+  $('#fb').innerHTML=`<div class="fb" style="background:color-mix(in srgb,${col} 15%,var(--card))"><b style="color:${col}">${ok?'Bien vu ! +'+gain+' XP':'Pas tout à fait…'}</b><div>${esc(ex)}</div></div><button class="go" id="next" style="background:${col}">Continuer</button>`;
+  $('.top .combo').textContent=combo>=3?'🔥 x'+combo:'';
+  $('#next').onclick=()=>{queue.shift();show()};$('#next').focus();
+}
+function end(){
+  const right=Object.values(first).filter(Boolean).length,n=Object.keys(first).length,pct=n?Math.round(right/n*100):0;
+  const chest=[8,12,15,25,30,60][Math.floor(Math.random()*6)];
+  try{const prev=localStorage.getItem('r310-best');if(!prev||parseInt(prev)<pct)localStorage.setItem('r310-best',pct+' %')}catch(e){}
+  $('#quiz').innerHTML=`<div class="end card"><div style="font-size:72px">🦊</div><div class="big">${pct} %</div>
+  <p>${pct>=85?'Prêt pour demain. Dors bien 😎':pct>=60?'Pas mal ! Refais une passe sur les thèmes ratés.':'Relis les fiches, puis retente : la répétition fait le travail.'}</p>
+  <div class="stats"><div><b>${right}/${n}</b>du 1er coup</div><div><b>🔥 ${best}</b>meilleur combo</div><div><b>+${xp+20}</b>XP</div></div>
+  <p id="chest" style="font-size:48px;cursor:pointer" role="button" tabindex="0">🎁</p>
+  <button class="go" id="again">Rejouer</button></div>`;
+  const open=()=>{$('#chest').outerHTML=`<p style="font-size:28px;font-weight:900;color:var(--gold)">${chest>=50?'💎':'✨'} +${chest} XP bonus</p>`};
+  $('#chest').onclick=open;$('#chest').onkeydown=e=>{if(e.key==='Enter')open()};
+  $('#again').onclick=menu;queue=[];
+}
+}
+</script>
+</body>
+</html>

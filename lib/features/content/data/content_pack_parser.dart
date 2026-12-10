@@ -9,6 +9,7 @@ typedef ExerciseBase = ({
   String subjectId,
   String notion,
   String explanation,
+  String? diagram,
 });
 
 typedef ExerciseFactory = Exercise Function(Json json, ExerciseBase base);
@@ -46,6 +47,7 @@ class ExerciseRegistry {
       subjectId: base.subjectId,
       notion: base.notion,
       explanation: base.explanation,
+      diagram: base.diagram,
       question: readText(json, 'question'),
       choices: [for (final c in choices) _text(c, base.id)],
       answerIndex: answer,
@@ -58,6 +60,7 @@ class ExerciseRegistry {
         subjectId: base.subjectId,
         notion: base.notion,
         explanation: base.explanation,
+        diagram: base.diagram,
         statement: readText(json, 'statement'),
         answer: read<bool>(json, 'answer'),
       );
@@ -90,6 +93,7 @@ class ContentPackParser {
         subjectId: readText(raw, 'subject'),
         notion: readText(raw, 'notion'),
         explanation: readText(raw, 'explanation'),
+        diagram: _diagram(raw),
       );
       if (!subjectIds.contains(base.subjectId)) {
         throw FormatException('${base.id} : matière inconnue');
@@ -102,6 +106,15 @@ class ContentPackParser {
       subjects: subjects,
       exercises: exercises,
     );
+  }
+
+  String? _diagram(Json raw) {
+    final value = raw['diagram'];
+    if (value == null) return null;
+    if (value is! String || !RegExp(r'^[a-z0-9_]{1,40}$').hasMatch(value)) {
+      throw const FormatException('Schéma invalide');
+    }
+    return value;
   }
 
   Subject _subject(dynamic raw) {

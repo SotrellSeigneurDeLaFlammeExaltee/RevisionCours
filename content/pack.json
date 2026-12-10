@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "version": "2026-12-10",
+ "version": "2026-12-10.2",
  "subjects": [
   {
    "id": "R3.03",
@@ -11,6 +11,11 @@
    "id": "R3.04",
    "name": "Qualité de développement",
    "color": "#A855F7"
+  },
+  {
+   "id": "R3.10",
+   "name": "Management des SI",
+   "color": "#F59E0B"
   }
  ],
  "exercises": [
@@ -484,6 +489,817 @@
    ],
    "answer": 0,
    "explanation": "Le composant garde une Strategie qu'on change avec setStrategie()."
+  },
+  {
+   "id": "r310-manifeste-1",
+   "subject": "R3.10",
+   "notion": "Manifeste agile (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "Le manifeste agile date de…",
+   "choices": [
+    "1995",
+    "2001",
+    "2010",
+    "2015"
+   ],
+   "answer": 1,
+   "explanation": "2001, aux USA, par 17 experts du logiciel."
+  },
+  {
+   "id": "r310-manifeste-2",
+   "subject": "R3.10",
+   "notion": "Manifeste agile (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "« Individus et interactions plutôt que… »",
+   "choices": [
+    "processus et outils",
+    "documentation complète",
+    "négociation de contrats",
+    "suivi d'un plan"
+   ],
+   "answer": 0,
+   "explanation": "Les 4 valeurs : interactions > processus/outils ; logiciel > doc ; collaboration client > contrats ; changement > plan."
+  },
+  {
+   "id": "r310-manifeste-3",
+   "subject": "R3.10",
+   "notion": "Manifeste agile (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "« La collaboration avec le client plutôt que… »",
+   "choices": [
+    "la documentation",
+    "la négociation de contrats",
+    "le suivi d'un plan",
+    "les outils"
+   ],
+   "answer": 1,
+   "explanation": "Collaboration client plutôt que négociation de contrats."
+  },
+  {
+   "id": "r310-manifeste-4",
+   "subject": "R3.10",
+   "notion": "Manifeste agile (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "Selon les principes agiles, la principale mesure d'avancement est…",
+   "choices": [
+    "Le respect du planning",
+    "Un logiciel opérationnel",
+    "La documentation produite",
+    "Le budget consommé"
+   ],
+   "answer": 1,
+   "explanation": "Famille « Qualité » : le logiciel opérationnel mesure l'avancement."
+  },
+  {
+   "id": "r310-manifeste-5",
+   "subject": "R3.10",
+   "notion": "Manifeste agile (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "La simplicité, selon le manifeste, c'est…",
+   "choices": [
+    "Coder sans tests",
+    "L'art de minimiser la quantité de travail inutile",
+    "Utiliser peu d'outils",
+    "Faire peu de réunions"
+   ],
+   "answer": 1,
+   "explanation": "Principe de la famille « Excellence et simplicité »."
+  },
+  {
+   "id": "r310-manifeste-6",
+   "subject": "R3.10",
+   "notion": "Manifeste agile (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "La méthode la plus efficace pour transmettre l'information à l'équipe est…",
+   "choices": [
+    "Le mail",
+    "La documentation",
+    "Le dialogue en face à face",
+    "Le ticket"
+   ],
+   "answer": 2,
+   "explanation": "Famille « Humain et rythme durable »."
+  },
+  {
+   "id": "r310-manifeste-7",
+   "subject": "R3.10",
+   "notion": "Manifeste agile (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "L'approche agile fonctionne en mode…",
+   "choices": [
+    "Prédictif et séquentiel",
+    "Itératif et incrémental",
+    "En cascade",
+    "En V"
+   ],
+   "answer": 1,
+   "explanation": "À l'opposé des méthodes classiques où tout est planifié dès le début."
+  },
+  {
+   "id": "r310-scrum-1",
+   "subject": "R3.10",
+   "notion": "Scrum – rôles (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "« Scrum » vient de…",
+   "choices": [
+    "La mêlée de rugby",
+    "La course de relais",
+    "Un acronyme anglais",
+    "Un sprint d'athlétisme"
+   ],
+   "answer": 0,
+   "explanation": "La mêlée plutôt que la course de relais : esprit d'équipe, même direction.",
+   "diagram": "scrum_cycle"
+  },
+  {
+   "id": "r310-roles-1",
+   "subject": "R3.10",
+   "notion": "Scrum – rôles (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "Qui est le représentant unique du client et garant de la valeur du produit ?",
+   "choices": [
+    "Le Scrum Master",
+    "Le Product Owner",
+    "L'équipe de dev",
+    "Le chef de projet MOE"
+   ],
+   "answer": 1,
+   "explanation": "Le PO gère le carnet du produit et en fixe l'ordre."
+  },
+  {
+   "id": "r310-roles-2",
+   "subject": "R3.10",
+   "notion": "Scrum – rôles (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "Sur quoi s'exerce l'autorité du Scrum Master ?",
+   "choices": [
+    "Sur les développeurs",
+    "Sur le processus de développement",
+    "Sur le budget",
+    "Sur le contenu du backlog"
+   ],
+   "answer": 1,
+   "explanation": "Aucune autorité sur les membres : il est leader au service de l'équipe."
+  },
+  {
+   "id": "r310-roles-3",
+   "subject": "R3.10",
+   "notion": "Scrum – rôles (Agilité / SCRUM)",
+   "type": "true_false",
+   "statement": "Le Scrum Master est un chef de projet.",
+   "answer": false,
+   "explanation": "Ni chef de projet, ni dev, ni intermédiaire client, ni « nounou »."
+  },
+  {
+   "id": "r310-roles-4",
+   "subject": "R3.10",
+   "notion": "Scrum – rôles (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "Taille de l'équipe de développement ?",
+   "choices": [
+    "1 à 3",
+    "3 à 9",
+    "10 à 15",
+    "Illimitée"
+   ],
+   "answer": 1,
+   "explanation": "3 à 9 personnes, pluridisciplinaires."
+  },
+  {
+   "id": "r310-roles-5",
+   "subject": "R3.10",
+   "notion": "Scrum – rôles (Agilité / SCRUM)",
+   "type": "true_false",
+   "statement": "L'équipe de développement a une hiérarchie interne et des rôles prédéfinis.",
+   "answer": false,
+   "explanation": "Auto-organisée, pas de hiérarchie : les décisions sont prises ensemble."
+  },
+  {
+   "id": "r310-roles-6",
+   "subject": "R3.10",
+   "notion": "Scrum – rôles (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "Qui gère le carnet du produit (Product Backlog) ?",
+   "choices": [
+    "Le Scrum Master",
+    "Le Product Owner",
+    "Le client directement",
+    "L'équipe seule"
+   ],
+   "answer": 1,
+   "explanation": "Le PO gère le backlog et s'assure qu'il est visible et compris."
+  },
+  {
+   "id": "r310-evenements-1",
+   "subject": "R3.10",
+   "notion": "Scrum – événements (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "Durée maximale d'un sprint ?",
+   "choices": [
+    "1 semaine",
+    "2 semaines",
+    "1 mois",
+    "3 mois"
+   ],
+   "answer": 2,
+   "explanation": "Un mois maximum (1 à 4 semaines).",
+   "diagram": "scrum_cycle"
+  },
+  {
+   "id": "r310-evenements-2",
+   "subject": "R3.10",
+   "notion": "Scrum – événements (Agilité / SCRUM)",
+   "type": "true_false",
+   "statement": "Pendant un sprint, on peut modifier le sprint backlog si le client le demande.",
+   "answer": false,
+   "explanation": "Objet et durée non modifiables, qualité non négociable, équipe stable.",
+   "diagram": "scrum_cycle"
+  },
+  {
+   "id": "r310-evenements-3",
+   "subject": "R3.10",
+   "notion": "Scrum – événements (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "Quel événement n'est PAS normalisé par Scrum ?",
+   "choices": [
+    "La mêlée",
+    "L'affinage du backlog",
+    "La revue",
+    "La rétrospective"
+   ],
+   "answer": 1,
+   "explanation": "L'affinage (backlog refinement) n'est pas un élément normalisé.",
+   "diagram": "scrum_cycle"
+  },
+  {
+   "id": "r310-evenements-4",
+   "subject": "R3.10",
+   "notion": "Scrum – événements (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "À quoi sert l'affinage ?",
+   "choices": [
+    "Démontrer le produit",
+    "Valoriser les US (Fibonacci, poker planning)",
+    "Améliorer le processus",
+    "Découper en tâches d'un jour"
+   ],
+   "answer": 1,
+   "explanation": "But : arriver à la planification avec des US valorisées.",
+   "diagram": "scrum_cycle"
+  },
+  {
+   "id": "r310-evenements-5",
+   "subject": "R3.10",
+   "notion": "Scrum – événements (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "En entrée du sprint planning (partie 1), l'équipe a…",
+   "choices": [
+    "Le carnet priorisé, l'incrément précédent et sa capacité (vélocité)",
+    "Uniquement le cahier des charges",
+    "Le burndown chart",
+    "Le compte-rendu du COPIL"
+   ],
+   "answer": 0,
+   "explanation": "Avec le PO, elle détermine alors le but du sprint.",
+   "diagram": "scrum_cycle"
+  },
+  {
+   "id": "r310-evenements-6",
+   "subject": "R3.10",
+   "notion": "Scrum – événements (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "Partie 2 du sprint planning : on découpe le travail en activités de…",
+   "choices": [
+    "Une heure au plus",
+    "Une journée au plus",
+    "Une semaine",
+    "Un sprint"
+   ],
+   "answer": 1,
+   "explanation": "La partie 2 porte sur le « comment ».",
+   "diagram": "scrum_cycle"
+  },
+  {
+   "id": "r310-evenements-7",
+   "subject": "R3.10",
+   "notion": "Scrum – événements (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "Durée maximale de la mêlée quotidienne ?",
+   "choices": [
+    "5 min",
+    "15 min",
+    "30 min",
+    "1 h"
+   ],
+   "answer": 1,
+   "explanation": "À heure fixe, debout devant le board.",
+   "diagram": "scrum_cycle"
+  },
+  {
+   "id": "r310-evenements-8",
+   "subject": "R3.10",
+   "notion": "Scrum – événements (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "Lequel n'est PAS un des 3 sujets de la mêlée ?",
+   "choices": [
+    "Ce que j'ai fait hier",
+    "Ce que je ferai aujourd'hui",
+    "Mes obstacles",
+    "La solution détaillée des problèmes"
+   ],
+   "answer": 3,
+   "explanation": "Les problèmes sont traités en « off » avec les seules personnes concernées.",
+   "diagram": "scrum_cycle"
+  },
+  {
+   "id": "r310-evenements-9",
+   "subject": "R3.10",
+   "notion": "Scrum – événements (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "Pendant la mêlée, on met à jour…",
+   "choices": [
+    "Le PBS",
+    "Le board et le burndown chart",
+    "Le CBS",
+    "Le contrat"
+   ],
+   "answer": 1,
+   "explanation": "Inspection et adaptation quotidiennes.",
+   "diagram": "scrum_cycle"
+  },
+  {
+   "id": "r310-evenements-10",
+   "subject": "R3.10",
+   "notion": "Scrum – événements (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "Revue de sprint : qui y participe et combien de temps ?",
+   "choices": [
+    "Équipe Scrum + parties prenantes, 4 h max",
+    "Équipe seule, 15 min",
+    "PO et client, 1 jour",
+    "SM seul, 1 h"
+   ],
+   "answer": 0,
+   "explanation": "On valide l'incrément ; seuls les éléments finis (DoD) sont présentés.",
+   "diagram": "scrum_cycle"
+  },
+  {
+   "id": "r310-evenements-11",
+   "subject": "R3.10",
+   "notion": "Scrum – événements (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "But de la revue de sprint ?",
+   "choices": [
+    "Améliorer le produit",
+    "Améliorer le processus de production",
+    "Planifier le sprint",
+    "Valoriser les US"
+   ],
+   "answer": 0,
+   "explanation": "La rétrospective, elle, améliore le processus.",
+   "diagram": "scrum_cycle"
+  },
+  {
+   "id": "r310-evenements-12",
+   "subject": "R3.10",
+   "notion": "Scrum – événements (Agilité / SCRUM)",
+   "type": "mcq",
+   "question": "But de la rétrospective ?",
+   "choices": [
+    "Améliorer le produit",
+    "Améliorer le processus de production",
+    "Démontrer au client",
+    "Prioriser le backlog"
+   ],
+   "answer": 1,
+   "explanation": "Faite en interne, elle débouche sur un plan d'actions pour l'itération suivante.",
+   "diagram": "scrum_cycle"
+  },
+  {
+   "id": "r310-projet-1",
+   "subject": "R3.10",
+   "notion": "Concept de projet (Gestion de projets)",
+   "type": "mcq",
+   "question": "Opérations vs projets : les projets sont…",
+   "choices": [
+    "Permanents et répétitifs",
+    "Temporaires et uniques",
+    "Temporaires et répétitifs",
+    "Permanents et uniques"
+   ],
+   "answer": 1,
+   "explanation": "Les opérations sont permanentes et répétitives.",
+   "diagram": "qcd_triangle"
+  },
+  {
+   "id": "r310-projet-2",
+   "subject": "R3.10",
+   "notion": "Concept de projet (Gestion de projets)",
+   "type": "mcq",
+   "question": "Ce qui permet de mesurer le succès d'un projet, c'est…",
+   "choices": [
+    "Le nombre de réunions",
+    "Le ou les livrables",
+    "La taille de l'équipe",
+    "Le Gantt"
+   ],
+   "answer": 1,
+   "explanation": "Un projet est temporaire, réalisé par étapes, avec un objectif : le(s) livrable(s).",
+   "diagram": "qcd_triangle"
+  },
+  {
+   "id": "r310-projet-3",
+   "subject": "R3.10",
+   "notion": "Concept de projet (Gestion de projets)",
+   "type": "mcq",
+   "question": "Les 3 orientations d'un projet :",
+   "choices": [
+    "Délais, coûts, qualité/périmètre",
+    "Délais, équipe, outils",
+    "Coûts, client, contrat",
+    "Qualité, sécurité, risques"
+   ],
+   "answer": 0,
+   "explanation": "Respecter les délais, maîtriser les coûts, respecter la qualité/le périmètre.",
+   "diagram": "qcd_triangle"
+  },
+  {
+   "id": "r310-processus-1",
+   "subject": "R3.10",
+   "notion": "Processus de management de projet (Gestion de projets)",
+   "type": "mcq",
+   "question": "Combien de processus de management de projet ?",
+   "choices": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": 2,
+   "explanation": "Démarrage, planification, exécution, surveillance et maîtrise, clôture.",
+   "diagram": "five_processes"
+  },
+  {
+   "id": "r310-processus-2",
+   "subject": "R3.10",
+   "notion": "Processus de management de projet (Gestion de projets)",
+   "type": "mcq",
+   "question": "Le processus de démarrage répond à la question…",
+   "choices": [
+    "QUOI ?",
+    "QUAND ?",
+    "QUI ?",
+    "COMMENT ?"
+   ],
+   "answer": 0,
+   "explanation": "La planification répond à QUAND ? QUI ? COMMENT ?",
+   "diagram": "five_processes"
+  },
+  {
+   "id": "r310-processus-3",
+   "subject": "R3.10",
+   "notion": "Processus de management de projet (Gestion de projets)",
+   "type": "mcq",
+   "question": "Quel processus englobe tous les autres pendant le projet ?",
+   "choices": [
+    "Démarrage",
+    "Exécution",
+    "Surveillance et maîtrise",
+    "Clôture"
+   ],
+   "answer": 2,
+   "explanation": "Il entoure la boucle planification ⇄ exécution.",
+   "diagram": "five_processes"
+  },
+  {
+   "id": "r310-processus-4",
+   "subject": "R3.10",
+   "notion": "Processus de management de projet (Gestion de projets)",
+   "type": "mcq",
+   "question": "Le document de référence d'engagement de résultat est…",
+   "choices": [
+    "Le Gantt",
+    "L'énoncé du contenu du projet",
+    "Le burndown chart",
+    "Le CBS"
+   ],
+   "answer": 1,
+   "explanation": "Puis cahier des charges, appel d'offres, contrat.",
+   "diagram": "five_processes"
+  },
+  {
+   "id": "r310-processus-5",
+   "subject": "R3.10",
+   "notion": "Processus de management de projet (Gestion de projets)",
+   "type": "true_false",
+   "statement": "L'énoncé du contenu du projet contient aussi les exclusions du projet.",
+   "answer": true,
+   "explanation": "Limites, hypothèses et exclusions, critères d'acceptation, livrables, contraintes.",
+   "diagram": "five_processes"
+  },
+  {
+   "id": "r310-processus-6",
+   "subject": "R3.10",
+   "notion": "Processus de management de projet (Gestion de projets)",
+   "type": "mcq",
+   "question": "Dans l'exemple de projet informatique, la garantie se situe entre…",
+   "choices": [
+    "Contrat et conception",
+    "Recette provisoire et recette définitive",
+    "Tests et recette fonctionnelle",
+    "Validation et réalisation"
+   ],
+   "answer": 1,
+   "explanation": "Recette provisoire → bascule → fonctionnement réel → garantie → recette définitive.",
+   "diagram": "five_processes"
+  },
+  {
+   "id": "r310-planification-1",
+   "subject": "R3.10",
+   "notion": "Décomposition PBS WBS RBS CBS (Gestion de projets)",
+   "type": "mcq",
+   "question": "Ordre du processus d'obtention de l'échéancier :",
+   "choices": [
+    "WBS → PBS → GANTT",
+    "PBS → WBS → durées → RBS/CBS → PERT/MPM → GANTT",
+    "GANTT → PERT → PBS",
+    "CBS → PBS → WBS"
+   ],
+   "answer": 1,
+   "explanation": "Livrables, tâches, durées, ressources/coûts, ordonnancement, échéancier.",
+   "diagram": "planning_chain"
+  },
+  {
+   "id": "r310-planification-2",
+   "subject": "R3.10",
+   "notion": "Décomposition PBS WBS RBS CBS (Gestion de projets)",
+   "type": "mcq",
+   "question": "Le PBS est…",
+   "choices": [
+    "La liste des tâches",
+    "L'organigramme des livrables",
+    "La liste des ressources",
+    "La décomposition des coûts"
+   ],
+   "answer": 1,
+   "explanation": "Product Breakdown Structure : découpage du projet par livrable.",
+   "diagram": "planning_chain"
+  },
+  {
+   "id": "r310-planification-3",
+   "subject": "R3.10",
+   "notion": "Décomposition PBS WBS RBS CBS (Gestion de projets)",
+   "type": "mcq",
+   "question": "Le WBS est construit à partir…",
+   "choices": [
+    "Du CBS",
+    "Du PBS",
+    "Du Gantt",
+    "Du RBS"
+   ],
+   "answer": 1,
+   "explanation": "On identifie les tâches de chaque livrable.",
+   "diagram": "planning_chain"
+  },
+  {
+   "id": "r310-planification-4",
+   "subject": "R3.10",
+   "notion": "Décomposition PBS WBS RBS CBS (Gestion de projets)",
+   "type": "mcq",
+   "question": "La documentation interne ou un rapport d'expertise sont des livrables…",
+   "choices": [
+    "Demandés par la MOA",
+    "Exigés par nos méthodes de travail",
+    "Nécessaires à la production",
+    "Hors projet"
+   ],
+   "answer": 1,
+   "explanation": "Les outils et environnements de travail sont, eux, nécessaires à la production.",
+   "diagram": "planning_chain"
+  },
+  {
+   "id": "r310-planification-5",
+   "subject": "R3.10",
+   "notion": "Décomposition PBS WBS RBS CBS (Gestion de projets)",
+   "type": "mcq",
+   "question": "Le RBS liste…",
+   "choices": [
+    "Les livrables",
+    "Les tâches",
+    "Les ressources",
+    "Les coûts"
+   ],
+   "answer": 2,
+   "explanation": "Ressources classiques (client, devs, chefs de projet) et autres (sous-traitants, experts).",
+   "diagram": "planning_chain"
+  },
+  {
+   "id": "r310-planification-6",
+   "subject": "R3.10",
+   "notion": "Décomposition PBS WBS RBS CBS (Gestion de projets)",
+   "type": "mcq",
+   "question": "CBS majoré de marges et de provisions =",
+   "choices": [
+    "Le PBS",
+    "Le budget du projet",
+    "Le planning",
+    "Le chiffre d'affaires"
+   ],
+   "answer": 1,
+   "explanation": "CBS = Cost Breakdown Structure.",
+   "diagram": "planning_chain"
+  },
+  {
+   "id": "r310-planification-7",
+   "subject": "R3.10",
+   "notion": "Décomposition PBS WBS RBS CBS (Gestion de projets)",
+   "type": "mcq",
+   "question": "PERT et MPM servent à…",
+   "choices": [
+    "L'ordonnancement (graphe de réseau)",
+    "Estimer les coûts",
+    "Lister les livrables",
+    "Faire la rétrospective"
+   ],
+   "answer": 0,
+   "explanation": "Le Gantt (diagramme à barres) donne ensuite l'échéancier.",
+   "diagram": "planning_chain"
+  },
+  {
+   "id": "r310-jourhomme-1",
+   "subject": "R3.10",
+   "notion": "Jour·homme et durée des tâches (Gestion de projets)",
+   "type": "mcq",
+   "question": "10 j·h, c'est aussi…",
+   "choices": [
+    "2 personnes pendant 5 jours",
+    "5 personnes pendant 5 jours",
+    "10 personnes pendant 10 jours",
+    "1 personne pendant 1 jour"
+   ],
+   "answer": 0,
+   "explanation": "Ou 1 personne × 10 jours, ou 10 personnes × 1 jour."
+  },
+  {
+   "id": "r310-jourhomme-2",
+   "subject": "R3.10",
+   "notion": "Jour·homme et durée des tâches (Gestion de projets)",
+   "type": "mcq",
+   "question": "Réunion de 0,5 jour avec 3 personnes : quelle charge ?",
+   "choices": [
+    "0,5 j·h",
+    "1,5 j·h",
+    "3 j·h",
+    "6 j·h"
+   ],
+   "answer": 1,
+   "explanation": "Durée imposée : 0,5 × 3 = 1,5 j·h."
+  },
+  {
+   "id": "r310-jourhomme-3",
+   "subject": "R3.10",
+   "notion": "Jour·homme et durée des tâches (Gestion de projets)",
+   "type": "mcq",
+   "question": "Tâche de 3 j·h, une seule personne disponible à 20 % : quelle durée ?",
+   "choices": [
+    "3 jours",
+    "6 jours",
+    "15 jours",
+    "0,6 jour"
+   ],
+   "answer": 2,
+   "explanation": "3 ÷ 0,2 = 15 jours."
+  },
+  {
+   "id": "r310-jourhomme-4",
+   "subject": "R3.10",
+   "notion": "Jour·homme et durée des tâches (Gestion de projets)",
+   "type": "mcq",
+   "question": "Tâche de 3 j·h à finir en 2 jours : combien de personnes ?",
+   "choices": [
+    "1",
+    "1,5",
+    "2",
+    "3"
+   ],
+   "answer": 1,
+   "explanation": "3 ÷ 2 = 1,5 personne pendant 2 jours."
+  },
+  {
+   "id": "r310-jourhomme-5",
+   "subject": "R3.10",
+   "notion": "Jour·homme et durée des tâches (Gestion de projets)",
+   "type": "mcq",
+   "question": "Tâche de 12 j·h, 4 personnes à temps plein : quelle durée ?",
+   "choices": [
+    "3 jours",
+    "4 jours",
+    "12 jours",
+    "48 jours"
+   ],
+   "answer": 0,
+   "explanation": "12 ÷ 4 = 3 jours."
+  },
+  {
+   "id": "r310-pilotage-1",
+   "subject": "R3.10",
+   "notion": "Pilotage de projet (Gestion de projets)",
+   "type": "mcq",
+   "question": "Le comité de pilotage est présidé par…",
+   "choices": [
+    "Le chef de projet MOE",
+    "Le commanditaire",
+    "Le Scrum Master",
+    "L'équipe"
+   ],
+   "answer": 1,
+   "explanation": "Instance de décision, périodicité fixe, compte-rendu obligatoire."
+  },
+  {
+   "id": "r310-pilotage-2",
+   "subject": "R3.10",
+   "notion": "Pilotage de projet (Gestion de projets)",
+   "type": "true_false",
+   "statement": "Le compte-rendu du COPIL est facultatif.",
+   "answer": false,
+   "explanation": "Il est obligatoire : c'est l'histoire du projet."
+  },
+  {
+   "id": "r310-pilotage-3",
+   "subject": "R3.10",
+   "notion": "Pilotage de projet (Gestion de projets)",
+   "type": "mcq",
+   "question": "Paradoxe de la gestion de projet : avec le temps…",
+   "choices": [
+    "La capacité d'action baisse et la connaissance du projet augmente",
+    "Les deux augmentent",
+    "Les deux baissent",
+    "La capacité d'action augmente"
+   ],
+   "answer": 0,
+   "explanation": "D'où l'importance du tableau de bord dès le début.",
+   "diagram": "project_paradox"
+  },
+  {
+   "id": "r310-pilotage-4",
+   "subject": "R3.10",
+   "notion": "Pilotage de projet (Gestion de projets)",
+   "type": "mcq",
+   "question": "La courbe en S compare…",
+   "choices": [
+    "Valeur planifiée et coût réel",
+    "Vélocité et backlog",
+    "PBS et WBS",
+    "Délais et qualité"
+   ],
+   "answer": 0,
+   "explanation": "Elle sert à suivre les écarts de coûts.",
+   "diagram": "s_curve"
+  },
+  {
+   "id": "r310-pilotage-5",
+   "subject": "R3.10",
+   "notion": "Pilotage de projet (Gestion de projets)",
+   "type": "mcq",
+   "question": "Le suivi de projet fait l'état des lieux de…",
+   "choices": [
+    "Délais, coûts, production",
+    "Équipe, outils, client",
+    "PBS, WBS, RBS",
+    "Valeurs, principes, rôles"
+   ],
+   "answer": 0,
+   "explanation": "Outils : Gantt d'avancement, courbe en S, Kanban, suivi matières."
+  },
+  {
+   "id": "r310-cloture-1",
+   "subject": "R3.10",
+   "notion": "Clôture de projet (Gestion de projets)",
+   "type": "mcq",
+   "question": "Le retour d'expérience alimente…",
+   "choices": [
+    "Une base de données de métriques par type de projet",
+    "Le backlog du sprint",
+    "Le contrat",
+    "Le burndown chart"
+   ],
+   "answer": 0,
+   "explanation": "Pour mieux estimer les projets suivants."
+  },
+  {
+   "id": "r310-cloture-2",
+   "subject": "R3.10",
+   "notion": "Clôture de projet (Gestion de projets)",
+   "type": "mcq",
+   "question": "La vue « client » du bilan projet porte sur…",
+   "choices": [
+    "Les besoins initiaux atteints, le bilan financier et relationnel",
+    "La vélocité",
+    "Le nombre de tâches",
+    "Les outils de dev"
+   ],
+   "answer": 0,
+   "explanation": "L'autre volet compare a posteriori prévisions et réalité."
   }
  ]
 }

@@ -9,6 +9,7 @@ abstract class Exercise {
     required this.subjectId,
     required this.notion,
     required this.explanation,
+    this.diagram,
   });
 
   final String id;
@@ -19,6 +20,10 @@ abstract class Exercise {
 
   /// One sentence shown after the answer, right or wrong.
   final String explanation;
+
+  /// Optional id of a course diagram drawn above the question, e.g.
+  /// "scrum_cycle". An id the app does not know is simply not drawn.
+  final String? diagram;
 }
 
 /// Multiple choice question with exactly one right answer.
@@ -28,6 +33,7 @@ class McqExercise extends Exercise {
     required super.subjectId,
     required super.notion,
     required super.explanation,
+    super.diagram,
     required this.question,
     required this.choices,
     required this.answerIndex,
@@ -47,6 +53,7 @@ class TrueFalseExercise extends Exercise {
     required super.subjectId,
     required super.notion,
     required super.explanation,
+    super.diagram,
     required this.statement,
     required this.answer,
   });
