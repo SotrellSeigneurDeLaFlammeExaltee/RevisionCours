@@ -14,5 +14,6 @@ App Flutter de révision (BUT Info S3). Lire `docs/DECISIONS.md` et `docs/ENGAGE
 - Pas de permission Android non indispensable.
 
 ## Contenu (`content/`)
+- Mis à jour à la demande de Léo (pas de tâche planifiée) : lire Moodle, ses mails et le vault (`vaultObsidian`), puis compléter `content/pack.json`.
 - Jamais de copie des cours : uniquement des exercices reformulés.
 - Chaque question cite la notion et le chapitre d'origine.

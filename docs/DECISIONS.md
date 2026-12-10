@@ -12,7 +12,7 @@ Journal court des choix structurants. Une ligne = une décision, avec le pourquo
 
 ## Contenu
 - Les cours ne sont **jamais** stockés dans le repo. Seuls des exercices reformulés y sont publiés (`content/`).
-- Génération : tâche planifiée Claude chaque mardi à 8 h (Europe/Paris), qui lit Moodle et publie directement.
+- Génération : **à la demande**, dans la conversation Claude du projet (pas de tâche planifiée). Léo envoie un message, Claude lit Moodle / les mails / le vault et publie directement les nouveaux exercices.
 - Packs JSON versionnés, signés Ed25519. L'app rejette un pack dont la signature est invalide.
 
 ## Technique
