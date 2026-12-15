@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Développement web PHP – révision</title>
+<meta name="claude:search" content="Page de révision du contrôle de développement web PHP : formulaires GET et POST, validation, sessions, cookies, redirection, sécurité (XSS, injection SQL, mots de passe), PDO, avec un quiz façon Duolingo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: complice, énergique, l'app Revizz le jour du contrôle
+   IDEA: une session Revizz – fiches PHP avec code puis quiz à combo
+   PICTURE: schémas SVG (trajet requête, session) et extraits de code
+   COLOUR and TYPE: orange renard #ff7a1a, nuit #2b1d52, vert/rouge de réponse ; Nunito
+   LAYOUT: barre d'onglets, colonne unique, cartes de fiches, quiz plein écran */
+:root{color-scheme:light dark;--bg:light-dark(#fff8f2,#1a1330);--card:light-dark(#fff,#251b45);--ink:light-dark(#2b1d52,#f4efff);--soft:light-dark(#6d6390,#b9b0d8);--line:light-dark(#eadff5,#3a2d66);--fox:#ff7a1a;--ok:#22c55e;--ko:#ff4d6d;--gold:#ffc233;--night:#2b1d52}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--night);color:#fff;padding:22px max(5vw,16px) 0}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 4px;font-weight:900;text-wrap:balance}
+.sub{color:#d9d0ff;margin:0 0 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:800;border:0;border-radius:14px 14px 0 0;padding:12px 18px;min-height:44px;cursor:pointer;background:#3d2c70;color:#d9d0ff}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:24px max(4vw,14px) 60px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px}
+.card h2{font-size:22px;margin:0 0 10px;font-weight:900}
+.card h3{font-size:17px;margin:14px 0 4px}
+.card ul{margin:6px 0;padding-left:20px}
+.fig svg{width:100%;height:auto;display:block}
+.fig text{font-family:Nunito,sans-serif;font-weight:800;fill:var(--ink)}
+.pill{display:inline-block;background:var(--fox);color:#fff;border-radius:99px;padding:1px 10px;font-weight:800;font-size:14px}
+pre{background:light-dark(#f4f0ff,#140e28);border-radius:12px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.45}code{font-family:ui-monospace,Consolas,monospace}
+.key{background:light-dark(#fff1e5,#3a2752);border-radius:12px;padding:10px 14px;margin:10px 0}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+nav.scroll a{flex:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:99px;padding:6px 12px;text-decoration:none;font-weight:700;font-size:14px}
+/* quiz */
+.bar{height:14px;background:var(--line);border-radius:8px;overflow:hidden;flex:1}
+.bar i{display:block;height:100%;background:var(--fox);transition:width .4s}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-weight:900}
+.combo{color:var(--fox);min-width:60px;text-align:right}
+.q{font-size:21px;font-weight:800;margin:6px 0 18px}
+.tag{color:var(--soft);font-weight:700;font-size:14px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;cursor:pointer;min-height:52px}
+.opt:hover:not(:disabled){border-color:var(--fox)}
+.opt:focus-visible,.go:focus-visible,.tabs button:focus-visible{outline:3px solid var(--fox);outline-offset:2px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 15%,var(--card))}
+.opt.fade{opacity:.45}
+.fb{border-radius:16px;padding:14px 16px;margin-top:8px}
+.fb b{font-size:19px}
+.go{font:inherit;font-weight:900;font-size:18px;border:0;border-radius:16px;min-height:56px;width:100%;margin-top:12px;color:#fff;background:var(--fox);cursor:pointer}
+.end{text-align:center}
+.end .big{font-size:clamp(40px,9vw,64px);font-weight:900;line-height:1.05}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.stats div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px}
+.stats b{display:block;font-size:26px}
+.mode{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.mode button{font:inherit;font-weight:800;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+.mode button[aria-pressed=true]{border-color:var(--fox);background:var(--fox);color:#fff}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Développement web 🦊</h1>
+  <p class="sub">Contrôle papier aujourd'hui à 13h15. Révision PHP « classique », sans YASMF.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-fiches" aria-selected="true">Fiches</button>
+    <button role="tab" id="t-quiz" aria-selected="false">Quiz</button>
+  </div>
+</header>
+<main>
+<section id="fiches">
+  <nav class="scroll">
+    <a href="#flux">Requête HTTP</a><a href="#form">Formulaires</a><a href="#valid">Validation</a><a href="#session">Sessions</a><a href="#cookie">Cookies</a><a href="#redir">Redirection</a><a href="#secu">Sécurité</a><a href="#pdo">PDO</a><a href="#inc">include</a>
+  </nav>
+
+  <div class="card" id="flux">
+    <h2>Le trajet d'une requête</h2>
+    <div class="fig"><svg viewBox="0 0 720 170" role="img" aria-label="Navigateur, serveur PHP, base de données">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff7a1a"/></marker></defs>
+      <rect x="10" y="50" width="160" height="70" rx="14" fill="#7aa7ff"/><text x="90" y="80" text-anchor="middle" style="fill:#fff">Navigateur</text><text x="90" y="100" text-anchor="middle" font-size="12" style="fill:#fff">HTML, formulaire</text>
+      <rect x="280" y="50" width="160" height="70" rx="14" fill="#a78bfa"/><text x="360" y="80" text-anchor="middle" style="fill:#fff">Serveur PHP</text><text x="360" y="100" text-anchor="middle" font-size="12" style="fill:#fff">$_GET, $_POST, $_SESSION</text>
+      <rect x="550" y="50" width="160" height="70" rx="14" fill="#22c55e"/><text x="630" y="80" text-anchor="middle" style="fill:#fff">Base MySQL</text><text x="630" y="100" text-anchor="middle" font-size="12" style="fill:#fff">via PDO</text>
+      <path d="M175 70H272" stroke="#ff7a1a" stroke-width="4" marker-end="url(#ar)"/><text x="223" y="58" text-anchor="middle" font-size="12">requête</text>
+      <path d="M275 105H180" stroke="#ff7a1a" stroke-width="4" marker-end="url(#ar)"/><text x="223" y="130" text-anchor="middle" font-size="12">page HTML</text>
+      <path d="M445 70H542" stroke="#ff7a1a" stroke-width="4" marker-end="url(#ar)"/><path d="M545 105H450" stroke="#ff7a1a" stroke-width="4" marker-end="url(#ar)"/>
+      <text x="360" y="160" text-anchor="middle" font-size="13">PHP s'exécute sur le serveur : le navigateur ne reçoit que le HTML produit</text>
+    </svg></div>
+    <p>HTTP est <b>sans état</b> : le serveur oublie tout entre deux requêtes. D'où les <b>sessions</b> et les <b>cookies</b>.</p>
+  </div>
+
+  <div class="card" id="form">
+    <h2>Formulaires : GET ou POST</h2>
+<pre><code>&lt;form action="traitement.php" method="post"&gt;
+  &lt;input type="text" name="nom"&gt;
+  &lt;input type="submit" value="Envoyer"&gt;
+&lt;/form&gt;</code></pre>
+    <ul>
+      <li>La clé dans <code>$_POST</code> est l'attribut <b>name</b>, pas l'id : <code>$_POST['nom']</code>.</li>
+      <li><b>GET</b> : données dans l'URL (<code>page.php?id=3</code>), visibles, mises en favori, pour <b>lire</b> (recherche, filtre).</li>
+      <li><b>POST</b> : données dans le corps de la requête, pour <b>modifier</b> (connexion, ajout, suppression), mots de passe.</li>
+      <li>Sans <code>action</code>, le formulaire est envoyé à la page elle-même.</li>
+      <li>Case à cocher non cochée : la clé est <b>absente</b> de <code>$_POST</code>. Pour plusieurs valeurs : <code>name="choix[]"</code> donne un tableau.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="valid">
+    <h2>Tester et valider une saisie</h2>
+<pre><code>if (isset($_POST['nom']) &amp;&amp; trim($_POST['nom']) !== '') {
+    $nom = trim($_POST['nom']);
+} else {
+    $erreurs[] = 'Nom obligatoire';
+}
+$age = filter_var($_POST['age'] ?? '', FILTER_VALIDATE_INT);  // false si invalide</code></pre>
+    <ul>
+      <li><code>isset($x)</code> : existe et n'est pas <code>null</code>. <code>empty($x)</code> : absent, ou vaut <code>""</code>, <code>"0"</code>, <code>0</code>, <code>[]</code>, <code>false</code>, <code>null</code>. Piège : <code>empty("0")</code> est <b>vrai</b>.</li>
+      <li><code>$a ?? 'défaut'</code> : valeur par défaut si la clé n'existe pas, sans warning.</li>
+      <li>On <b>re-remplit</b> le formulaire en cas d'erreur : <code>value="&lt;?= htmlspecialchars($nom ?? '') ?&gt;"</code>.</li>
+      <li>Ne <b>jamais</b> faire confiance au client : la validation HTML (<code>required</code>, <code>type="email"</code>) se contourne, on revalide toujours en PHP.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="session">
+    <h2>Sessions</h2>
+    <div class="fig"><svg viewBox="0 0 720 150" role="img" aria-label="Principe de la session">
+      <rect x="10" y="40" width="200" height="70" rx="14" fill="#7aa7ff"/><text x="110" y="70" text-anchor="middle" style="fill:#fff">Navigateur</text><text x="110" y="92" text-anchor="middle" font-size="12" style="fill:#fff">cookie PHPSESSID=a8f3…</text>
+      <rect x="500" y="40" width="210" height="70" rx="14" fill="#a78bfa"/><text x="605" y="70" text-anchor="middle" style="fill:#fff">Serveur</text><text x="605" y="92" text-anchor="middle" font-size="12" style="fill:#fff">fichier a8f3… : ['login'=&gt;'leo']</text>
+      <path d="M215 60H492" stroke="#ff7a1a" stroke-width="4" marker-end="url(#ar)"/><text x="355" y="50" text-anchor="middle" font-size="13">envoie seulement l'identifiant</text>
+      <text x="355" y="135" text-anchor="middle" font-size="13">Les données restent côté serveur</text>
+    </svg></div>
+<pre><code>session_start();                    // AVANT tout affichage, en haut de CHAQUE page
+$_SESSION['login'] = $login;        // écrire
+if (!isset($_SESSION['login'])) {   // page protégée
+    header('Location: connexion.php');
+    exit;
+}
+session_regenerate_id(true);        // à la connexion : contre la fixation de session
+
+// Déconnexion
+session_start();
+$_SESSION = [];                     // vider les données
+session_destroy();                  // détruire la session côté serveur</code></pre>
+    <div class="key"><code>session_start()</code> envoie un en-tête (le cookie) : il doit venir <b>avant le moindre caractère affiché</b>, sinon « headers already sent ». Un espace avant <code>&lt;?php</code> suffit à le provoquer.</div>
+    <p>Usages typiques : utilisateur connecté, panier, message « flash » affiché une seule fois puis supprimé avec <code>unset($_SESSION['message'])</code>.</p>
+  </div>
+
+  <div class="card" id="cookie">
+    <h2>Cookies</h2>
+<pre><code>setcookie('theme', 'sombre', time() + 30*24*3600);  // 30 jours, avant tout affichage
+$theme = $_COOKIE['theme'] ?? 'clair';              // lisible à la requête SUIVANTE
+setcookie('theme', '', time() - 3600);              // supprimer : date passée</code></pre>
+    <ul>
+      <li>Stocké <b>chez le client</b> : modifiable par l'utilisateur, donc jamais de mot de passe ni de rôle « admin » dedans.</li>
+      <li><code>$_COOKIE</code> ne contient pas encore le cookie qu'on vient de poser : il arrive avec la requête suivante.</li>
+      <li>Session = données sur le serveur, durée courte. Cookie = petite donnée chez le client, durée choisie.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="redir">
+    <h2>Redirection et motif PRG</h2>
+<pre><code>header('Location: liste.php');
+exit;   // sinon la suite du script s'exécute quand même</code></pre>
+    <p><b>Post / Redirect / Get</b> : après un POST réussi (ajout, connexion), on redirige vers une page en GET. Recharger la page ne renvoie alors pas le formulaire une deuxième fois.</p>
+  </div>
+
+  <div class="card" id="secu">
+    <h2>Sécurité : les trois réflexes</h2>
+    <ul>
+      <li><b>XSS</b> (injection de script) : échapper à l'<b>affichage</b> tout ce qui vient de l'utilisateur ou de la base : <code>htmlspecialchars($texte)</code>, qui transforme <code>&lt;</code> en <code>&amp;lt;</code>.</li>
+      <li><b>Injection SQL</b> : <b>requêtes préparées</b> PDO, jamais de concaténation <code>"... WHERE nom='$nom'"</code>.</li>
+      <li><b>Mots de passe</b> : <code>password_hash($mdp, PASSWORD_DEFAULT)</code> à l'inscription, <code>password_verify($saisi, $hash)</code> à la connexion. Jamais en clair, jamais <code>md5</code>.</li>
+      <li>Bonus : jeton <b>CSRF</b> en session, recopié dans un champ caché du formulaire et vérifié au POST.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="pdo">
+    <h2>PDO en 4 lignes</h2>
+<pre><code>$pdo = new PDO('mysql:host=localhost;dbname=base;charset=utf8', $user, $mdp,
+               [PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION]);
+$stmt = $pdo-&gt;prepare('SELECT * FROM users WHERE login = :login');
+$stmt-&gt;execute(['login' =&gt; $login]);
+$user = $stmt-&gt;fetch(PDO::FETCH_ASSOC);   // false si aucune ligne</code></pre>
+    <p><code>fetch()</code> = une ligne, <code>fetchAll()</code> = toutes. <code>rowCount()</code> = nombre de lignes touchées par un INSERT, UPDATE ou DELETE. Connexion dans un <code>try / catch (PDOException $e)</code>.</p>
+  </div>
+
+  <div class="card" id="inc">
+    <h2>include, require, affichage</h2>
+    <ul>
+      <li><code>require</code> : erreur <b>fatale</b> si le fichier manque. <code>include</code> : simple warning, le script continue.</li>
+      <li><code>require_once</code> : n'inclut qu'une fois (connexion BD, fonctions).</li>
+      <li><code>&lt;?= $x ?&gt;</code> équivaut à <code>&lt;?php echo $x; ?&gt;</code>.</li>
+      <li><code>"Bonjour $nom"</code> remplace la variable ; <code>'Bonjour $nom'</code> l'affiche telle quelle. Concaténation avec le point : <code>'a' . $b</code>.</li>
+    </ul>
+  </div>
+  <button class="go" id="toQuiz">Je lance le quiz ⚡</button>
+</section>
+
+<section id="quiz" hidden></section>
+</main>
+
+<script>
+{
+const Q=[
+['Requête','Où s\'exécute le code PHP ?',['Dans le navigateur','Sur le serveur','Dans la base de données','Dans le navigateur puis sur le serveur'],1,'Le navigateur ne reçoit que le HTML produit par le script.'],
+['Requête','HTTP est un protocole…',['Avec état','Sans état','Chiffré par défaut','Réservé aux formulaires'],1,'Le serveur oublie tout entre deux requêtes : sessions et cookies servent à garder une mémoire.'],
+['Formulaires','<input name="pseudo" id="p"> envoyé en POST : comment lire la valeur ?',['$_POST[\'p\']','$_POST[\'pseudo\']','$_GET[\'pseudo\']','$_REQUEST[\'#p\']'],1,'La clé est l\'attribut name, jamais l\'id.'],
+['Formulaires','Pour un formulaire de connexion avec mot de passe, on utilise…',['GET','POST','Les deux','Un cookie'],1,'En GET, le mot de passe apparaîtrait dans l\'URL et l\'historique.'],
+['Formulaires','Une recherche qu\'on veut pouvoir mettre en favori utilise plutôt…',['GET','POST'],0,'GET met les paramètres dans l\'URL : on peut la partager et la recharger.'],
+['Formulaires','Une case à cocher non cochée…',['Envoie la valeur "off"','Envoie une chaîne vide','N\'apparaît pas du tout dans $_POST','Envoie false'],2,'D\'où le test isset($_POST[\'case\']).'],
+['Formulaires','Pour récupérer plusieurs cases d\'un même groupe dans un tableau, le name s\'écrit…',['name="choix"','name="choix[]"','name="choix{}"','name="[choix]"'],1,'$_POST[\'choix\'] devient alors un tableau.'],
+['Formulaires','Un formulaire sans attribut action est envoyé…',['Nulle part','À index.php','À la page elle-même','Au serveur de la base'],2,'Pratique pour afficher et traiter le formulaire dans le même script.'],
+['Validation','empty("0") renvoie…',['true','false','null','Une erreur'],0,'Piège classique : "0" est considéré comme vide. Pour un champ numérique, préfère isset() + une comparaison.'],
+['Validation','isset($x) est vrai si…',['$x existe et n\'est pas null','$x n\'est pas vide','$x est une chaîne','$x vaut true'],0,'isset ne regarde pas le contenu : "" est « set ».'],
+['Validation','$_POST[\'age\'] ?? 18 donne…',['18 si la clé n\'existe pas','Toujours 18','true ou false','Une erreur si la clé manque'],0,'L\'opérateur ?? évite le warning « undefined index ».'],
+['Validation','La validation HTML (required, type="email") suffit à sécuriser les données.',['Vrai','Faux'],1,'Elle se contourne en deux clics : on revalide toujours côté PHP.'],
+['Validation','filter_var("abc", FILTER_VALIDATE_INT) renvoie…',['0','false','"abc"','null'],1,'false signale une valeur invalide, à tester avec === false.'],
+['Sessions','Où sont stockées les données de $_SESSION ?',['Dans un cookie chez le client','Sur le serveur','Dans l\'URL','Dans la base automatiquement'],1,'Le client ne garde que l\'identifiant de session (cookie PHPSESSID).'],
+['Sessions','Quand appeler session_start() ?',['À la fin du script','Avant tout affichage, en haut de chaque page qui utilise la session','Une seule fois, sur la page de connexion','Seulement pour écrire dans $_SESSION'],1,'Il envoie un en-tête HTTP : impossible après un echo.'],
+['Sessions','L\'erreur « headers already sent » vient le plus souvent…',['D\'un affichage (même un espace) avant session_start() ou header()','D\'une base injoignable','D\'un mauvais mot de passe','D\'un include manquant'],0,'Cherche un echo, du HTML ou un espace avant <?php.'],
+['Sessions','Pour protéger une page réservée aux connectés :',['if (!isset($_SESSION[\'login\'])) { header(\'Location: connexion.php\'); exit; }','if ($_COOKIE[\'admin\']) {...}','Cacher le lien dans le menu','Mettre la page en GET'],0,'Cacher un lien ne protège rien : la vérification se fait côté serveur, sur chaque page.'],
+['Sessions','Pour déconnecter proprement l\'utilisateur :',['unset($_COOKIE)','session_start(); $_SESSION = []; session_destroy();','session_destroy() sans session_start()','Fermer le navigateur'],1,'Il faut ouvrir la session avant de pouvoir la détruire.'],
+['Sessions','Pourquoi appeler session_regenerate_id(true) à la connexion ?',['Pour accélérer la session','Contre la fixation de session','Pour vider le panier','Pour créer le cookie'],1,'Un identifiant connu avant la connexion ne doit plus être valable après.'],
+['Sessions','Un message « flash » s\'affiche une seule fois parce qu\'on…',['Le met dans un cookie de 1 seconde','Le supprime de la session avec unset() après l\'avoir affiché','Le stocke dans $_GET','Recharge la page'],1,'Lire, afficher, puis unset($_SESSION[\'message\']).'],
+['Cookies','Juste après setcookie(\'theme\', \'sombre\', ...), $_COOKIE[\'theme\'] vaut…',['"sombre"','Il n\'existe pas encore (requête suivante)','true','null forcément'],1,'Le cookie revient avec la prochaine requête du navigateur.'],
+['Cookies','Comment supprimer un cookie ?',['unset($_COOKIE[\'x\'])','setcookie(\'x\', \'\', time() - 3600)','session_destroy()','delete_cookie(\'x\')'],1,'Une date d\'expiration passée demande au navigateur de le supprimer.'],
+['Cookies','Stocker le rôle "admin" dans un cookie est sûr.',['Vrai','Faux'],1,'Le client peut modifier ses cookies : un rôle se garde en session, côté serveur.'],
+['Cookies','Différence session / cookie :',['Session côté serveur, cookie côté client','Les deux côté serveur','Session côté client, cookie côté serveur','Aucune'],0,'La session s\'appuie d\'ailleurs sur un cookie qui ne contient que l\'identifiant.'],
+['Redirection','Pourquoi mettre exit; après header(\'Location: ...\') ?',['C\'est décoratif','Sinon la suite du script s\'exécute quand même','Pour fermer la session','Pour envoyer le cookie'],1,'header() n\'arrête pas le script.'],
+['Redirection','Le motif Post/Redirect/Get évite…',['Les injections SQL','Le renvoi du formulaire quand on recharge la page','Les XSS','Les cookies'],1,'Après un POST réussi, on redirige vers une page en GET.'],
+['Sécurité','Pour afficher un commentaire saisi par un utilisateur, on utilise…',['echo $c;','echo htmlspecialchars($c);','echo addslashes($c);','echo md5($c);'],1,'Protège contre les XSS : < devient &lt;.'],
+['Sécurité','La faille XSS consiste à…',['Injecter du SQL','Injecter du JavaScript affiché à d\'autres visiteurs','Voler le serveur','Deviner un mot de passe'],1,'Parade : échapper tout affichage avec htmlspecialchars.'],
+['Sécurité','"SELECT * FROM users WHERE login=\'$login\'" avec $login venant d\'un formulaire est…',['Correct','Vulnérable à l\'injection SQL','Vulnérable seulement en GET','Plus rapide'],1,'Avec login = \' OR 1=1 -- on contourne le test. Parade : requête préparée.'],
+['Sécurité','Pour stocker un mot de passe :',['En clair','md5($mdp)','password_hash($mdp, PASSWORD_DEFAULT)','base64_encode($mdp)'],2,'Et password_verify($saisi, $hash) à la connexion.'],
+['Sécurité','À la connexion, on vérifie le mot de passe avec…',['$saisi == $hash','password_verify($saisi, $hash)','password_hash($saisi) == $hash','md5($saisi) == $hash'],1,'password_hash donne un résultat différent à chaque appel (sel aléatoire) : on ne compare pas deux hash.'],
+['Sécurité','Un jeton CSRF sert à…',['Chiffrer la page','Vérifier que le formulaire vient bien de ton site','Remplacer la session','Accélérer le POST'],1,'Jeton aléatoire en session, recopié en champ caché, comparé à la soumission.'],
+['PDO','Après $stmt->execute(), lire une seule ligne :',['$stmt->fetchAll()','$stmt->fetch()','$stmt->rowCount()','$stmt->query()'],1,'fetch() renvoie false s\'il n\'y a plus de ligne.'],
+['PDO','rowCount() sert surtout à connaître…',['Le nombre de colonnes','Le nombre de lignes touchées par INSERT/UPDATE/DELETE','La taille de la base','Le nombre de requêtes'],1,'Pour un SELECT, compte plutôt avec fetchAll() ou COUNT(*).'],
+['PDO','Pourquoi PDO::ERRMODE_EXCEPTION ?',['Pour masquer les erreurs','Pour que les erreurs SQL lèvent une PDOException','Pour accélérer','Pour activer les transactions'],1,'On les attrape avec try / catch (PDOException $e).'],
+['PDO','Dans prepare(\'... WHERE id = :id\'), on fournit la valeur…',['Dans la chaîne SQL','Au execute([\'id\' => $id])','Avec $_GET directement dans prepare','Après fetch()'],1,'Les marqueurs :nom ou ? sont remplis à l\'exécution.'],
+['include','Si le fichier manque, quelle instruction arrête le script ?',['include','require','include_once','echo'],1,'include ne produit qu\'un warning.'],
+['include','<?= $x ?> équivaut à…',['<?php $x; ?>','<?php echo $x; ?>','<?php return $x; ?>','<!-- $x -->'],1,'Balise courte d\'affichage.'],
+['include','$nom = "Léo"; echo \'Bonjour $nom\'; affiche…',['Bonjour Léo','Bonjour $nom','Une erreur','Bonjour'],1,'Les guillemets simples n\'interprètent pas les variables.'],
+['include','Opérateur de concaténation en PHP :',['+','.','&','concat()'],1,'\'Bonjour \' . $nom'],
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const themes=['Tout',...new Set(Q.map(q=>q[0]))];
+let filter='Tout',queue=[],retried=new Set(),first={},combo=0,best=0,xp=0,total=0,picked=null;
+
+function tab(name){
+  for(const t of ['fiches','quiz']){$('#'+t).hidden=t!==name;$('#t-'+t).setAttribute('aria-selected',t===name)}
+  if(name==='quiz'&&!queue.length)menu();
+  window.scrollTo(0,0);
+}
+$('#t-fiches').onclick=()=>tab('fiches');$('#t-quiz').onclick=()=>tab('quiz');$('#toQuiz').onclick=()=>tab('quiz');
+
+function menu(){
+  let bestScore='';try{bestScore=localStorage.getItem('web-best')||''}catch(e){}
+  $('#quiz').innerHTML=`<div class="card"><h2>Choisis ta session</h2>
+  <div class="mode">${themes.map(t=>`<button aria-pressed="${t===filter}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+  <p class="tag">${Q.length} questions au total. Une question ratée revient en fin de partie.${bestScore?` Record : ${esc(bestScore)}.`:''}</p>
+  <button class="go" id="start">C'est parti ⚡</button></div>`;
+  $('#quiz').querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{filter=b.dataset.t;menu()});
+  $('#start').onclick=start;
+}
+function start(){
+  queue=Q.filter(q=>filter==='Tout'||q[0]===filter).map(q=>[...q]).sort(()=>Math.random()-.5);
+  total=queue.length;retried=new Set();first={};combo=0;best=0;xp=0;show();
+}
+function show(){
+  if(!queue.length)return end();
+  const [th,q,ch,a]=queue[0];picked=null;
+  const done=1-queue.length/(total+retried.size);
+  $('#quiz').innerHTML=`<div class="top"><div class="bar"><i style="width:${done*100}%"></i></div><span class="combo">${combo>=3?'🔥 x'+combo:''}</span></div>
+  <div class="tag">${esc(th)}</div><div class="q">${esc(q)}</div>
+  ${ch.map((c,i)=>`<button class="opt" data-i="${i}">${esc(c)}</button>`).join('')}<div id="fb"></div>`;
+  $('#quiz').querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+}
+function answer(i){
+  if(picked!==null)return;picked=i;
+  const cur=queue[0],[,q,,a,ex]=cur,ok=i===a;
+  if(!(q in first))first[q]=ok;
+  combo=ok?combo+1:0;best=Math.max(best,combo);
+  const gain=ok?10+Math.min(Math.max(combo-2,0)*2,10):0;xp+=gain;
+  if(!ok&&!retried.has(q)){retried.add(q);queue.push(cur)}
+  $('#quiz').querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.add(j===a?'ok':j===i?'ko':'fade')});
+  const col=ok?'var(--ok)':'var(--ko)';
+  $('#fb').innerHTML=`<div class="fb" style="background:color-mix(in srgb,${col} 15%,var(--card))"><b style="color:${col}">${ok?'Bien vu ! +'+gain+' XP':'Pas tout à fait…'}</b><div>${esc(ex)}</div></div><button class="go" id="next" style="background:${col}">Continuer</button>`;
+  $('.top .combo').textContent=combo>=3?'🔥 x'+combo:'';
+  $('#next').onclick=()=>{queue.shift();show()};$('#next').focus();
+}
+function end(){
+  const right=Object.values(first).filter(Boolean).length,n=Object.keys(first).length,pct=n?Math.round(right/n*100):0;
+  const chest=[8,12,15,25,30,60][Math.floor(Math.random()*6)];
+  try{const prev=localStorage.getItem('web-best');if(!prev||parseInt(prev)<pct)localStorage.setItem('web-best',pct+' %')}catch(e){}
+  $('#quiz').innerHTML=`<div class="end card"><div style="font-size:72px">🦊</div><div class="big">${pct} %</div>
+  <p>${pct>=85?'Prêt pour 13h15 😎':pct>=60?'Pas mal ! Refais une passe sur les thèmes ratés.':'Relis les fiches, puis retente : la répétition fait le travail.'}</p>
+  <div class="stats"><div><b>${right}/${n}</b>du 1er coup</div><div><b>🔥 ${best}</b>meilleur combo</div><div><b>+${xp+20}</b>XP</div></div>
+  <p id="chest" style="font-size:48px;cursor:pointer" role="button" tabindex="0">🎁</p>
+  <button class="go" id="again">Rejouer</button></div>`;
+  const open=()=>{$('#chest').outerHTML=`<p style="font-size:28px;font-weight:900;color:var(--gold)">${chest>=50?'💎':'✨'} +${chest} XP bonus</p>`};
+  $('#chest').onclick=open;$('#chest').onkeydown=e=>{if(e.key==='Enter')open()};
+  $('#again').onclick=menu;queue=[];
+}
+}
+</script>
+</body>
+</html>
