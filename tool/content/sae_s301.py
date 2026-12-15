@@ -158,4 +158,7 @@ order(n, "Remets dans l'ordre le côté serveur.",
       "Ouvrir, attendre un client, lire, répondre, fermer les deux.")
 
 
+import pratique_sae  # noqa: E402
+
+pratique_sae.add(K)
 K.write(version="2026-12-15")

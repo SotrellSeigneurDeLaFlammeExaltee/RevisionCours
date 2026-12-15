@@ -60,6 +60,37 @@ class Kit:
         e.update(prompt=prompt, lines=lines)
         self.exercises.append(e)
 
+    def fill(self, n, prompt, template, answers, explanation, distractors=(), code=None):
+        """Texte à trous : chaque ___ de `template` reçoit une réponse, dans l'ordre."""
+        assert template.count("___") == len(answers), prompt
+        e = self._base(n, "fill_blank", explanation, code, None)
+        e.update(prompt=prompt, template=template, answers=list(answers))
+        if distractors:
+            e["distractors"] = list(distractors)
+        self.exercises.append(e)
+
+    def bug(self, n, prompt, lines, bug, explanation):
+        """Trouver la ligne fautive (`bug` = son indice, à partir de 0)."""
+        assert 0 <= bug < len(lines), prompt
+        e = self._base(n, "find_bug", explanation, None, None)
+        e.update(prompt=prompt, lines=lines, bug=bug)
+        self.exercises.append(e)
+
+    def short(self, n, question, answers, explanation, code=None, tolerance=None):
+        """Réponse tapée (valeur, mot-clé, sortie d'un code) ; la 1re réponse est affichée."""
+        e = self._base(n, "short_answer", explanation, code, None)
+        e.update(question=question, answers=list(answers))
+        if tolerance is not None:
+            e["tolerance"] = tolerance
+        self.exercises.append(e)
+
+    def match(self, n, prompt, pairs, explanation):
+        """Associer des paires (3 à 6)."""
+        assert 3 <= len(pairs) <= 6, prompt
+        e = self._base(n, "match", explanation, None, None)
+        e.update(prompt=prompt, pairs=[list(p) for p in pairs])
+        self.exercises.append(e)
+
     def write(self, path="content/pack.json", version=None, keep_legacy=False):
         """Remplace la matière dans le pack.
 

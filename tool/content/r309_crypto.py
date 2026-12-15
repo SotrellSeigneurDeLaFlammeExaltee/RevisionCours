@@ -257,4 +257,7 @@ mcq(n, "Pourquoi les codes linéaires sont pratiques ?", ["Ils chiffrent", "d = 
     "Ils n'ont pas de redondance", "Ils corrigent tout"], 1, "Plus besoin de comparer tous les couples de mots.")
 
 
+import pratique_r309  # noqa: E402
+
+pratique_r309.add(K)
 K.write(version="2026-12-15")

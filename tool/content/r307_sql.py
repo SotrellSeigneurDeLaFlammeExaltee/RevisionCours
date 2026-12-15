@@ -619,4 +619,7 @@ order(n, "Remets dans l'ordre le traitement de la page formulaire.",
       "Pas envoyé → vide ; envoyé → contrôles ; erreurs → réaffichage ; sinon insertion et confirmation.")
 
 
+import pratique_r307  # noqa: E402
+
+pratique_r307.add(K)
 K.write(version="2026-12-15")

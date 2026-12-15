@@ -332,4 +332,7 @@ mcq(n, "Multiplier la matrice par 0 :", ["Mettre chaque valeur à 0", "Vider la 
 tf(n, "Une matrice 5 × 5 avec 3 valeurs non nulles occupe 3 éléments dans la liste.", True, "Au lieu de 25 cases.")
 
 
+import pratique_r302  # noqa: E402
+
+pratique_r302.add(K)
 K.write(version="2026-12-15")
