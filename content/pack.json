@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "version": "2026-12-10.2",
+ "version": "2026-12-15",
  "subjects": [
   {
    "id": "R3.03",
@@ -16,6 +16,11 @@
    "id": "R3.10",
    "name": "Management des SI",
    "color": "#F59E0B"
+  },
+  {
+   "id": "R3.01",
+   "name": "Développement web",
+   "color": "#10B981"
   }
  ],
  "exercises": [
@@ -1300,6 +1305,1620 @@
    ],
    "answer": 0,
    "explanation": "L'autre volet compare a posteriori prévisions et réalité."
+  },
+  {
+   "id": "r301-clientserveu-1",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Client, serveur et HTTP",
+   "explanation": "Le navigateur ne reçoit que le HTML produit par le script.",
+   "question": "Où s'exécute le code PHP ?",
+   "choices": [
+    "Dans le navigateur",
+    "Sur le serveur",
+    "Dans la base de données",
+    "Moitié client, moitié serveur"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-clientserveu-2",
+   "type": "true_false",
+   "subject": "R3.01",
+   "notion": "R3.01 · Client, serveur et HTTP",
+   "explanation": "On ne voit que le HTML généré : le PHP reste sur le serveur.",
+   "statement": "Avec « Afficher le code source » du navigateur, on peut lire le code PHP d'une page.",
+   "answer": false
+  },
+  {
+   "id": "r301-clientserveu-3",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Client, serveur et HTTP",
+   "explanation": "Le serveur oublie tout entre deux requêtes, d'où les sessions et les cookies.",
+   "question": "HTTP est un protocole…",
+   "choices": [
+    "avec état",
+    "sans état",
+    "chiffré par défaut",
+    "réservé aux formulaires"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-clientserveu-4",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Client, serveur et HTTP",
+   "explanation": "PHP envoie un 302 par défaut avec l'en-tête Location.",
+   "question": "Le code de statut d'une redirection faite avec `header('Location: …')` est…",
+   "choices": [
+    "200",
+    "302",
+    "404",
+    "500"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-clientserveu-5",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Client, serveur et HTTP",
+   "explanation": "500 = erreur côté serveur. En TP : active l'affichage des erreurs ou lis le journal.",
+   "question": "Une page blanche avec un code 500 indique le plus souvent…",
+   "choices": [
+    "une page introuvable",
+    "une erreur dans le script PHP",
+    "une redirection",
+    "un cookie expiré"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-clientserveu-6",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Client, serveur et HTTP",
+   "explanation": "GET sert à lire ; tout ce qui modifie passe par POST.",
+   "question": "Quelle méthode utiliser pour **modifier** des données (ajout, suppression) ?",
+   "choices": [
+    "GET",
+    "POST"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-basesdephp-1",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Bases de PHP",
+   "explanation": "Entre apostrophes, les variables ne sont pas interprétées.",
+   "code": "$nom = 'Léo';\necho 'Bonjour $nom';",
+   "question": "Qu'affiche ce code ?",
+   "choices": [
+    "Bonjour Léo",
+    "Bonjour $nom",
+    "Une erreur",
+    "Bonjour"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-basesdephp-2",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Bases de PHP",
+   "explanation": "=== compare aussi le type : une chaîne n'est pas un entier.",
+   "code": "var_dump(\"5\" === 5);",
+   "question": "Qu'affiche ce code ?",
+   "choices": [
+    "bool(true)",
+    "bool(false)",
+    "int(5)",
+    "Une erreur"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-basesdephp-3",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Bases de PHP",
+   "explanation": "'Bonjour ' . $nom. Le + fait une addition.",
+   "question": "Opérateur de concaténation en PHP :",
+   "choices": [
+    "+",
+    ".",
+    "&",
+    "concat()"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-basesdephp-4",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Bases de PHP",
+   "explanation": "$t[] = … ajoute un élément à la fin : 4 éléments.",
+   "code": "$t = [10, 20, 30];\n$t[] = 40;\necho count($t);",
+   "question": "Qu'affiche ce code ?",
+   "choices": [
+    "3",
+    "4",
+    "5",
+    "Une erreur"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-basesdephp-5",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Bases de PHP",
+   "explanation": "foreach ($t as $k => $v) parcourt clés et valeurs.",
+   "code": "$u = ['nom' => 'Léo', 'age' => 20];\nforeach ($u as $k => $v) {\n    echo \"$k=$v;\";\n}",
+   "question": "Qu'affiche ce code ?",
+   "choices": [
+    "nom=Léo;age=20;",
+    "Léo20",
+    "nomage",
+    "0=Léo;1=20;"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r301-basesdephp-6",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Bases de PHP",
+   "explanation": "explode découpe une chaîne en tableau ; implode fait l'inverse.",
+   "question": "`explode(',', 'a,b,c')` renvoie…",
+   "choices": [
+    "la chaîne 'abc'",
+    "le tableau ['a', 'b', 'c']",
+    "3",
+    "la chaîne 'a b c'"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-basesdephp-7",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Bases de PHP",
+   "explanation": "$i++ renvoie la valeur AVANT l'incrémentation ; ++$i renverrait 6.",
+   "code": "$i = 5;\necho $i++;",
+   "question": "Qu'affiche ce code ?",
+   "choices": [
+    "5",
+    "6",
+    "56",
+    "Une erreur"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r301-basesdephp-8",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Bases de PHP",
+   "explanation": "require produit une erreur fatale, include un simple avertissement.",
+   "question": "Le fichier `connexion.php` n'existe pas. Quelle instruction arrête le script ?",
+   "choices": [
+    "include 'connexion.php';",
+    "require 'connexion.php';"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-basesdephp-9",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Bases de PHP",
+   "explanation": "Balise courte d'affichage.",
+   "question": "`<?= $titre ?>` équivaut à…",
+   "choices": [
+    "<?php $titre; ?>",
+    "<?php echo $titre; ?>",
+    "<?php return $titre; ?>",
+    "<!-- $titre -->"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-basesdephp-10",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Bases de PHP",
+   "explanation": "Depuis PHP 8, + et - passent avant le point : c'est 'Total : ' . (2 + 3). Mets des parenthèses pour être clair.",
+   "code": "echo 'Total : ' . 2 + 3;",
+   "question": "Qu'affiche ce code (PHP 8) ?",
+   "choices": [
+    "Total : 5",
+    "Total : 23",
+    "5",
+    "Une erreur"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r301-formulairesg-1",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Formulaires GET et POST",
+   "explanation": "La clé est l'attribut name.",
+   "question": "`<input name=\"pseudo\" id=\"p\">` envoyé en POST : comment lire la valeur ?",
+   "choices": [
+    "$_POST['p']",
+    "$_POST['pseudo']",
+    "$_GET['pseudo']",
+    "$_POST['#p']"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-formulairesg-2",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Formulaires GET et POST",
+   "explanation": "En GET, le mot de passe apparaîtrait dans l'URL et l'historique.",
+   "question": "Pour un formulaire de connexion, on choisit…",
+   "choices": [
+    "GET",
+    "POST"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-formulairesg-3",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Formulaires GET et POST",
+   "explanation": "Les paramètres sont dans l'URL.",
+   "question": "Une recherche qu'on veut pouvoir partager par lien utilise…",
+   "choices": [
+    "GET",
+    "POST"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r301-formulairesg-4",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Formulaires GET et POST",
+   "explanation": "D'où isset($_POST['case']).",
+   "question": "Une case à cocher non cochée…",
+   "choices": [
+    "envoie \"off\"",
+    "envoie une chaîne vide",
+    "n'apparaît pas du tout dans $_POST",
+    "envoie false"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "r301-formulairesg-5",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Formulaires GET et POST",
+   "explanation": "$_POST['choix'] devient un tableau.",
+   "question": "Pour récupérer toutes les cases cochées d'un groupe, le name s'écrit…",
+   "choices": [
+    "name=\"choix\"",
+    "name=\"choix[]\"",
+    "name=\"choix{}\"",
+    "name=\"[choix]\""
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-formulairesg-6",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Formulaires GET et POST",
+   "explanation": "C'est l'attribut value de l'option qui est envoyé.",
+   "code": "<select name=\"ville\">\n  <option value=\"12\">Rodez</option>\n  <option value=\"31\">Toulouse</option>\n</select>",
+   "question": "Que vaut `$_POST['ville']` si l'utilisateur choisit « Rodez » ?",
+   "choices": [
+    "'Rodez'",
+    "'12'",
+    "'ville'",
+    "0"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-formulairesg-7",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Formulaires GET et POST",
+   "explanation": "C'est le test le plus clair : il dit exactement « le formulaire a été envoyé ».",
+   "question": "Pour savoir si la page reçoit un formulaire envoyé en POST :",
+   "choices": [
+    "if ($_POST)",
+    "if ($_SERVER['REQUEST_METHOD'] === 'POST')",
+    "if (isset($_GET))",
+    "if (POST)"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-formulairesg-8",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Formulaires GET et POST",
+   "explanation": "Pratique pour afficher et traiter le formulaire dans un même script.",
+   "question": "Un formulaire sans attribut action est envoyé…",
+   "choices": [
+    "nulle part",
+    "à index.php",
+    "à la page elle-même",
+    "au serveur de la base"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "r301-formulairesg-9",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Formulaires GET et POST",
+   "explanation": "Les paramètres d'URL arrivent dans $_GET.",
+   "question": "URL `fiche.php?id=7&mode=edit` : comment lire le mode ?",
+   "choices": [
+    "$_POST['mode']",
+    "$_GET['mode']",
+    "$_GET['edit']",
+    "$_URL['mode']"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-formulairesg-10",
+   "type": "true_false",
+   "subject": "R3.01",
+   "notion": "R3.01 · Formulaires GET et POST",
+   "explanation": "Il est modifiable dans les outils du navigateur : on revérifie côté serveur.",
+   "statement": "Un champ `<input type=\"hidden\">` est invisible pour l'utilisateur, donc on peut faire confiance à sa valeur.",
+   "answer": false
+  },
+  {
+   "id": "r301-valideretaff-1",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Valider et afficher sans risque",
+   "explanation": "\"0\" est considéré comme vide : piège classique sur les champs numériques.",
+   "question": "`empty(\"0\")` renvoie…",
+   "choices": [
+    "true",
+    "false",
+    "null",
+    "une erreur"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r301-valideretaff-2",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Valider et afficher sans risque",
+   "explanation": "isset ne regarde pas le contenu : \"\" est « set ».",
+   "question": "`isset($x)` est vrai si…",
+   "choices": [
+    "$x existe et n'est pas null",
+    "$x n'est pas vide",
+    "$x est une chaîne",
+    "$x vaut true"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r301-valideretaff-3",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Valider et afficher sans risque",
+   "explanation": "?? fournit la valeur par défaut sans avertissement.",
+   "code": "$age = $_POST['age'] ?? 18;",
+   "question": "La clé 'age' n'existe pas. Que vaut `$age` ?",
+   "choices": [
+    "null",
+    "0",
+    "18",
+    "Une erreur"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "r301-valideretaff-4",
+   "type": "true_false",
+   "subject": "R3.01",
+   "notion": "R3.01 · Valider et afficher sans risque",
+   "explanation": "Il se contourne facilement : on revalide toujours en PHP.",
+   "statement": "`required` dans le HTML suffit pour garantir que le champ est rempli.",
+   "answer": false
+  },
+  {
+   "id": "r301-valideretaff-5",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Valider et afficher sans risque",
+   "explanation": "false signale une valeur invalide : teste avec === false.",
+   "question": "`filter_var('abc', FILTER_VALIDATE_INT)` renvoie…",
+   "choices": [
+    "0",
+    "false",
+    "'abc'",
+    "null"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-valideretaff-6",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Valider et afficher sans risque",
+   "explanation": "Sinon « » (que des espaces) passerait le test « non vide ».",
+   "question": "Pourquoi appeler `trim()` sur une saisie ?",
+   "choices": [
+    "Pour la mettre en minuscules",
+    "Pour retirer les espaces au début et à la fin",
+    "Pour l'échapper",
+    "Pour la hacher"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-valideretaff-7",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Valider et afficher sans risque",
+   "explanation": "Préfère trim($x) === '' pour tester un champ vide.",
+   "code": "if (empty($_POST['nom'])) {\n    echo 'Nom obligatoire';\n}",
+   "question": "Ce code affiche « Nom obligatoire » alors que l'utilisateur a tapé « 0 ». Pourquoi ?",
+   "choices": [
+    "Le formulaire est en GET",
+    "empty('0') est vrai",
+    "Il manque trim",
+    "isset renvoie false"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-valideretaff-8",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Valider et afficher sans risque",
+   "explanation": "Toujours échapper à l'affichage, même dans un attribut.",
+   "question": "Que faut-il mettre pour réafficher la saisie dans le champ, sans risque ?",
+   "choices": [
+    "value=\"<?= $nom ?>\"",
+    "value=\"<?= htmlspecialchars($nom) ?>\"",
+    "value=\"$nom\"",
+    "value=\"<?php $nom ?>\""
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-sessions-1",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sessions",
+   "explanation": "Le client ne garde que l'identifiant de session.",
+   "diagram": "php_session",
+   "question": "Où sont stockées les données de `$_SESSION` ?",
+   "choices": [
+    "Dans un cookie chez le client",
+    "Sur le serveur",
+    "Dans l'URL",
+    "Dans la base automatiquement"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-sessions-2",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sessions",
+   "explanation": "Il envoie un en-tête HTTP, impossible après un affichage.",
+   "question": "Quand appeler `session_start()` ?",
+   "choices": [
+    "À la fin du script",
+    "Avant tout affichage, sur chaque page qui utilise la session",
+    "Une seule fois, sur la page de connexion",
+    "Seulement pour écrire en session"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-sessions-3",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sessions",
+   "explanation": "Le moindre caractère affiché avant session_start ou header bloque les en-têtes (sauf si le tampon de sortie le masque : ne compte pas dessus).",
+   "code": "<!DOCTYPE html>\n<?php\nsession_start();\n?>",
+   "question": "Ce code peut provoquer « headers already sent ». Pourquoi ?",
+   "choices": [
+    "session_start est mal orthographié",
+    "Du HTML est envoyé avant session_start()",
+    "Il manque exit",
+    "La session est pleine"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-sessions-4",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sessions",
+   "explanation": "Sans session_start, $_SESSION n'est pas chargé.",
+   "code": "<?php\necho 'Bonjour ' . $_SESSION['user'];",
+   "question": "Que manque-t-il pour que `$_SESSION['user']` soit lisible sur cette page ?",
+   "choices": [
+    "exit",
+    "session_start(); en haut",
+    "session_destroy();",
+    "Rien"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-sessions-5",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sessions",
+   "explanation": "Un identifiant connu avant la connexion ne doit plus servir après.",
+   "question": "Pourquoi `session_regenerate_id(true)` à la connexion ?",
+   "choices": [
+    "Pour accélérer",
+    "Contre la fixation de session",
+    "Pour vider le panier",
+    "Pour créer le cookie"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-sessions-6",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sessions",
+   "explanation": "Il faut ouvrir la session pour pouvoir la détruire.",
+   "question": "Pour déconnecter proprement :",
+   "choices": [
+    "unset($_COOKIE);",
+    "session_start(); $_SESSION = []; session_destroy();",
+    "session_destroy(); sans session_start()",
+    "Fermer l'onglet"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-sessions-7",
+   "type": "true_false",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sessions",
+   "explanation": "L'URL reste accessible : on vérifie la session sur la page elle-même.",
+   "statement": "Masquer le lien « Admin » dans le menu suffit à protéger la page admin.",
+   "answer": false
+  },
+  {
+   "id": "r301-sessions-8",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sessions",
+   "explanation": "Lire, afficher, unset.",
+   "question": "Un message flash ne s'affiche qu'une fois parce qu'on…",
+   "choices": [
+    "le met dans un cookie d'une seconde",
+    "le supprime avec unset() après affichage",
+    "le passe en GET",
+    "recharge la page"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-sessions-9",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sessions",
+   "explanation": "Il ne contient qu'un identifiant aléatoire.",
+   "question": "Nom par défaut du cookie de session de PHP :",
+   "choices": [
+    "SESSION",
+    "PHPSESSID",
+    "SID",
+    "phpcookie"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-sessions-10",
+   "type": "order",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sessions",
+   "explanation": "session_start d'abord, puis le test, puis redirection immédiatement suivie de exit.",
+   "prompt": "Protège une page réservée aux utilisateurs connectés.",
+   "lines": [
+    "<?php",
+    "session_start();",
+    "if (!isset($_SESSION['user_id'])) {",
+    "    header('Location: connexion.php');",
+    "    exit;",
+    "}"
+   ]
+  },
+  {
+   "id": "r301-sessions-11",
+   "type": "order",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sessions",
+   "explanation": "Ouvrir, vider, détruire, rediriger, arrêter.",
+   "prompt": "Écris la page de déconnexion.",
+   "lines": [
+    "session_start();",
+    "$_SESSION = [];",
+    "session_destroy();",
+    "header('Location: index.php');",
+    "exit;"
+   ]
+  },
+  {
+   "id": "r301-cookies-1",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Cookies",
+   "explanation": "Le navigateur renvoie le cookie à la prochaine requête.",
+   "question": "Juste après `setcookie('theme', 'sombre', …)`, `$_COOKIE['theme']`…",
+   "choices": [
+    "vaut 'sombre'",
+    "n'existe pas encore (requête suivante)",
+    "vaut true",
+    "vaut null forcément"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-cookies-2",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Cookies",
+   "explanation": "Une date passée demande au navigateur de le supprimer.",
+   "question": "Comment supprimer un cookie ?",
+   "choices": [
+    "unset($_COOKIE['x'])",
+    "setcookie('x', '', time() - 3600)",
+    "session_destroy()",
+    "delete_cookie('x')"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-cookies-3",
+   "type": "true_false",
+   "subject": "R3.01",
+   "notion": "R3.01 · Cookies",
+   "explanation": "Le client peut modifier ses cookies : le rôle se garde en session.",
+   "statement": "Stocker le rôle « admin » dans un cookie est sûr.",
+   "answer": false
+  },
+  {
+   "id": "r301-cookies-4",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Cookies",
+   "explanation": "La session s'appuie sur un cookie qui ne contient que l'identifiant.",
+   "question": "Différence session / cookie :",
+   "choices": [
+    "Session côté serveur, cookie côté client",
+    "Les deux côté serveur",
+    "Session côté client, cookie côté serveur",
+    "Aucune"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r301-cookies-5",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Cookies",
+   "explanation": "Ça limite le vol de cookie par une faille XSS.",
+   "question": "L'option `httponly` d'un cookie…",
+   "choices": [
+    "le chiffre",
+    "le rend illisible par JavaScript",
+    "le limite à HTTP sans S",
+    "le supprime à la fermeture"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-cookies-6",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Cookies",
+   "explanation": "Préférence non sensible et durable : cookie.",
+   "question": "Pour mémoriser la langue choisie pendant un an, on utilise plutôt…",
+   "choices": [
+    "une session",
+    "un cookie",
+    "un champ caché",
+    "une constante PHP"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-redirections-1",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Redirections et PRG",
+   "explanation": "header n'arrête pas le script.",
+   "question": "Pourquoi `exit;` après `header('Location: …')` ?",
+   "choices": [
+    "C'est décoratif",
+    "Sinon la suite du script s'exécute quand même",
+    "Pour fermer la session",
+    "Pour envoyer le cookie"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-redirections-2",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Redirections et PRG",
+   "explanation": "Après le POST réussi, on redirige vers une page en GET.",
+   "diagram": "prg",
+   "question": "Le motif Post/Redirect/Get évite…",
+   "choices": [
+    "les injections SQL",
+    "le renvoi du formulaire quand on recharge la page",
+    "les failles XSS",
+    "les cookies"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-redirections-3",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Redirections et PRG",
+   "explanation": "On ne redirige qu'en cas de succès.",
+   "question": "La validation du formulaire échoue. Que fait-on ?",
+   "choices": [
+    "On redirige vers l'accueil",
+    "On réaffiche le formulaire avec les erreurs et la saisie",
+    "On enregistre quand même",
+    "On affiche une page blanche"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-redirections-4",
+   "type": "true_false",
+   "subject": "R3.01",
+   "notion": "R3.01 · Redirections et PRG",
+   "explanation": "Les en-têtes partent avant le contenu : « headers already sent ».",
+   "statement": "On peut appeler `header('Location: …')` après avoir affiché du HTML.",
+   "answer": false
+  },
+  {
+   "id": "r301-redirections-5",
+   "type": "order",
+   "subject": "R3.01",
+   "notion": "R3.01 · Redirections et PRG",
+   "explanation": "Valider, enregistrer, rediriger en GET, arrêter.",
+   "diagram": "prg",
+   "prompt": "Traite un formulaire d'ajout selon le motif PRG.",
+   "lines": [
+    "if ($_SERVER['REQUEST_METHOD'] === 'POST') {",
+    "    // valider les champs",
+    "    // INSERT avec une requête préparée",
+    "    header('Location: liste.php');",
+    "    exit;",
+    "}"
+   ]
+  },
+  {
+   "id": "r301-securite-1",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sécurité",
+   "explanation": "Protège contre les XSS.",
+   "question": "Pour afficher un commentaire saisi par un utilisateur :",
+   "choices": [
+    "echo $c;",
+    "echo htmlspecialchars($c);",
+    "echo addslashes($c);",
+    "echo md5($c);"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-securite-2",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sécurité",
+   "explanation": "Parade : htmlspecialchars à l'affichage.",
+   "question": "La faille XSS consiste à…",
+   "choices": [
+    "injecter du SQL",
+    "injecter du JavaScript affiché à d'autres visiteurs",
+    "deviner un mot de passe",
+    "saturer le serveur"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-securite-3",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sécurité",
+   "explanation": "Avec login = ' OR 1=1 -- on contourne le test. Parade : requête préparée.",
+   "code": "$sql = \"SELECT * FROM users WHERE login = '\" . $_POST['login'] . \"'\";\n$res = $pdo->query($sql);",
+   "question": "Que risque ce code ?",
+   "choices": [
+    "Rien",
+    "Une injection SQL",
+    "Une faille XSS seulement",
+    "Une erreur de syntaxe"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-securite-4",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sécurité",
+   "explanation": "Et password_verify à la connexion.",
+   "question": "Pour stocker un mot de passe :",
+   "choices": [
+    "en clair",
+    "md5($mdp)",
+    "password_hash($mdp, PASSWORD_DEFAULT)",
+    "base64_encode($mdp)"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "r301-securite-5",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sécurité",
+   "explanation": "On ne compare pas deux hash : on utilise password_verify($saisi, $hash).",
+   "code": "if (password_hash($saisi, PASSWORD_DEFAULT) === $user['hash']) {\n    // connecté\n}",
+   "question": "Pourquoi ce test de connexion échoue-t-il toujours ?",
+   "choices": [
+    "password_hash est trop lent",
+    "Chaque appel à password_hash produit un hash différent (sel aléatoire)",
+    "Il faut ===",
+    "Le hash est trop long"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-securite-6",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sécurité",
+   "explanation": "L'algorithme par défaut peut évoluer et produire des hash plus longs.",
+   "question": "Taille de colonne conseillée pour un hash de mot de passe :",
+   "choices": [
+    "CHAR(32)",
+    "VARCHAR(60) exactement",
+    "VARCHAR(255)",
+    "INT"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "r301-securite-7",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sécurité",
+   "explanation": "Jeton aléatoire en session, comparé à la soumission.",
+   "question": "Un jeton CSRF sert à…",
+   "choices": [
+    "chiffrer la page",
+    "vérifier que le formulaire vient bien de ton site",
+    "remplacer la session",
+    "accélérer le POST"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-securite-8",
+   "type": "true_false",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sécurité",
+   "explanation": "Elle protège l'affichage HTML (XSS). Pour le SQL : requêtes préparées.",
+   "statement": "`htmlspecialchars` protège contre l'injection SQL.",
+   "answer": false
+  },
+  {
+   "id": "r301-securite-9",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Sécurité",
+   "explanation": "On stocke la donnée brute et on l'échappe à la sortie, selon le contexte (HTML).",
+   "question": "À quel moment échapper avec `htmlspecialchars` ?",
+   "choices": [
+    "Avant d'enregistrer en base",
+    "Au moment d'afficher",
+    "Jamais si on utilise PDO",
+    "Seulement pour les mots de passe"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-pdoetbaseded-1",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · PDO et base de données",
+   "explanation": "fetch() renvoie false s'il n'y a plus de ligne.",
+   "question": "Lire **une seule** ligne après `execute()` :",
+   "choices": [
+    "$stmt->fetchAll()",
+    "$stmt->fetch()",
+    "$stmt->rowCount()",
+    "$stmt->query()"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-pdoetbaseded-2",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · PDO et base de données",
+   "explanation": "fetch() renvoie false quand il n'y a aucune ligne : teste if (!$user) ou $user === false.",
+   "code": "$stmt = $pdo->prepare('SELECT * FROM users WHERE login = ?');\n$stmt->execute([$login]);\n$user = $stmt->fetch();",
+   "question": "Le login n'existe pas. Que vaut `$user` ?",
+   "choices": [
+    "null",
+    "false",
+    "[]",
+    "Une exception"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-pdoetbaseded-3",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · PDO et base de données",
+   "explanation": "Utile pour rediriger vers la fiche créée.",
+   "question": "Récupérer l'id auto-incrémenté qui vient d'être inséré :",
+   "choices": [
+    "$stmt->rowCount()",
+    "$pdo->lastInsertId()",
+    "$stmt->fetch()['id']",
+    "mysql_insert_id()"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-pdoetbaseded-4",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · PDO et base de données",
+   "explanation": "Sinon une requête fausse échoue en silence.",
+   "question": "Pourquoi `PDO::ERRMODE_EXCEPTION` ?",
+   "choices": [
+    "Pour masquer les erreurs",
+    "Pour que chaque erreur SQL lève une PDOException",
+    "Pour accélérer",
+    "Pour les transactions"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-pdoetbaseded-5",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · PDO et base de données",
+   "explanation": "prepare ne lance pas la requête : il faut execute.",
+   "code": "$stmt = $pdo->prepare('SELECT * FROM produits WHERE prix < ?');\n$produits = $stmt->fetchAll();",
+   "question": "Que manque-t-il à ce code ?",
+   "choices": [
+    "Rien",
+    "$stmt->execute([...]) avant fetchAll()",
+    "Un exit",
+    "Un session_start()"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-pdoetbaseded-6",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · PDO et base de données",
+   "explanation": "Les % font partie de la valeur passée à execute.",
+   "question": "Recherche « contient » sur le nom, quelle écriture est correcte ?",
+   "choices": [
+    "prepare(\"... LIKE '%?%'\")",
+    "prepare('... LIKE ?') puis execute(['%' . $q . '%'])",
+    "prepare('... LIKE %?%')",
+    "query(\"... LIKE '%$q%'\")"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-pdoetbaseded-7",
+   "type": "true_false",
+   "subject": "R3.01",
+   "notion": "R3.01 · PDO et base de données",
+   "explanation": "Les marqueurs remplacent des valeurs, pas des noms de colonnes : on valide la colonne dans une liste autorisée.",
+   "statement": "On peut écrire `prepare('SELECT * FROM produits ORDER BY ?')` pour trier selon une colonne choisie par l'utilisateur.",
+   "answer": false
+  },
+  {
+   "id": "r301-pdoetbaseded-8",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · PDO et base de données",
+   "explanation": "Pratique pour afficher « élément introuvable ».",
+   "question": "Après un DELETE, `rowCount()` vaut 0. Cela signifie…",
+   "choices": [
+    "La requête a planté",
+    "Aucune ligne ne correspondait",
+    "La table est vide",
+    "Il faut fetch()"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-pdoetbaseded-9",
+   "type": "order",
+   "subject": "R3.01",
+   "notion": "R3.01 · PDO et base de données",
+   "explanation": "Préparer, exécuter, récupérer l'id, rediriger, arrêter.",
+   "prompt": "Écris l'insertion d'un produit puis la redirection.",
+   "lines": [
+    "$stmt = $pdo->prepare('INSERT INTO produits (nom, prix) VALUES (?, ?)');",
+    "$stmt->execute([$nom, $prix]);",
+    "$id = $pdo->lastInsertId();",
+    "header('Location: produit.php?id=' . $id);",
+    "exit;"
+   ]
+  },
+  {
+   "id": "r301-pdoetbaseded-10",
+   "type": "order",
+   "subject": "R3.01",
+   "notion": "R3.01 · PDO et base de données",
+   "explanation": "Chercher l'utilisateur, vérifier le hash, régénérer l'id puis ranger en session.",
+   "prompt": "Écris le traitement d'une connexion.",
+   "lines": [
+    "$stmt = $pdo->prepare('SELECT id, mdp_hash FROM users WHERE login = ?');",
+    "$stmt->execute([$login]);",
+    "$user = $stmt->fetch();",
+    "if ($user && password_verify($mdp, $user['mdp_hash'])) {",
+    "    session_regenerate_id(true);",
+    "    $_SESSION['user_id'] = $user['id'];",
+    "}"
+   ]
+  },
+  {
+   "id": "r301-envoidefichi-1",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Envoi de fichiers",
+   "explanation": "Sans cet enctype, seul le nom du fichier est (mal) transmis.",
+   "code": "<form method=\"post\">\n  <input type=\"file\" name=\"photo\">\n</form>",
+   "question": "Le fichier n'arrive jamais dans `$_FILES`. Que manque-t-il ?",
+   "choices": [
+    "action",
+    "enctype=\"multipart/form-data\"",
+    "name sur le bouton",
+    "Rien"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-envoidefichi-2",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Envoi de fichiers",
+   "explanation": "Elle vérifie aussi que le fichier vient bien d'un envoi HTTP.",
+   "question": "Quelle fonction range le fichier envoyé dans son dossier final ?",
+   "choices": [
+    "copy()",
+    "move_uploaded_file()",
+    "rename()",
+    "file_put_contents()"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-envoidefichi-3",
+   "type": "true_false",
+   "subject": "R3.01",
+   "notion": "R3.01 · Envoi de fichiers",
+   "explanation": "Il peut contenir ../ ou une extension .php : on génère un nom sûr.",
+   "statement": "On peut garder le nom d'origine du fichier envoyé tel quel.",
+   "answer": false
+  },
+  {
+   "id": "r301-envoidefichi-4",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Envoi de fichiers",
+   "explanation": "C'est un fichier temporaire, supprimé à la fin du script si on ne le déplace pas.",
+   "question": "Où PHP place-t-il le fichier pendant le traitement ?",
+   "choices": [
+    "$_FILES['photo']['name']",
+    "$_FILES['photo']['tmp_name']",
+    "$_POST['photo']",
+    "uploads/"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-architecture-1",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Architecture MVC",
+   "explanation": "La vue ne fait qu'afficher ce qu'on lui donne.",
+   "diagram": "mvc",
+   "question": "Dans MVC, qui exécute les requêtes SQL ?",
+   "choices": [
+    "La vue",
+    "Le modèle",
+    "Le contrôleur frontal",
+    "Le navigateur"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-architecture-2",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Architecture MVC",
+   "explanation": "C'est le chef d'orchestre.",
+   "question": "Le rôle du contrôleur :",
+   "choices": [
+    "Afficher le HTML",
+    "Stocker les données",
+    "Recevoir la requête, appeler le modèle, choisir la vue",
+    "Hacher les mots de passe"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "r301-architecture-3",
+   "type": "true_false",
+   "subject": "R3.01",
+   "notion": "R3.01 · Architecture MVC",
+   "explanation": "Ça casse la séparation des rôles : le SQL reste dans le modèle.",
+   "statement": "Une vue peut contenir des requêtes SQL si c'est plus pratique.",
+   "answer": false
+  },
+  {
+   "id": "r301-architecture-4",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Architecture MVC",
+   "explanation": "Souvent index.php, avec controller et action dans l'URL.",
+   "question": "Un contrôleur frontal, c'est…",
+   "choices": [
+    "un contrôleur par page",
+    "un point d'entrée unique qui aiguille toutes les requêtes",
+    "un pare-feu",
+    "une vue spéciale"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-architecture-5",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Architecture MVC",
+   "explanation": "On modifie une couche sans casser les autres.",
+   "question": "Avantage principal de MVC :",
+   "choices": [
+    "Le site est plus rapide",
+    "Séparer données, logique et affichage",
+    "Plus besoin de base",
+    "Plus besoin de sessions"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-architecture-6",
+   "type": "order",
+   "subject": "R3.01",
+   "notion": "R3.01 · Architecture MVC",
+   "explanation": "Requête → contrôleur → modèle → contrôleur → vue.",
+   "diagram": "mvc",
+   "prompt": "Remets dans l'ordre le traitement d'une requête en MVC.",
+   "lines": [
+    "Le contrôleur frontal reçoit la requête",
+    "Il appelle l'action du bon contrôleur",
+    "Le contrôleur demande les données au modèle",
+    "Le modèle interroge la base avec PDO",
+    "Le contrôleur passe les données à la vue",
+    "La vue produit le HTML"
+   ]
+  },
+  {
+   "id": "r301-methodetpnot-1",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Méthode TP noté",
+   "explanation": "Une page blanche cache presque toujours une erreur PHP.",
+   "question": "Ta page est blanche après l'envoi du formulaire. Premier réflexe ?",
+   "choices": [
+    "Tout réécrire",
+    "Afficher les erreurs PHP (display_errors) et relire le message",
+    "Vider le cache",
+    "Changer de navigateur"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-methodetpnot-2",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Méthode TP noté",
+   "explanation": "echo d'un tableau affiche seulement « Array ». print_r ou var_dump montrent le contenu.",
+   "question": "Pour voir tout ce que le formulaire envoie :",
+   "choices": [
+    "echo $_POST;",
+    "print_r($_POST);",
+    "echo POST;",
+    "var_dump(POST)"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-methodetpnot-3",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Méthode TP noté",
+   "explanation": "Utilise print_r ou var_dump pour un tableau.",
+   "code": "$t = ['a', 'b'];\necho $t;",
+   "question": "Qu'affiche ce code ?",
+   "choices": [
+    "Le contenu du tableau",
+    "Array (avec un avertissement)",
+    "Rien",
+    "Une erreur fatale"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-methodetpnot-4",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Méthode TP noté",
+   "explanation": "Sans exit, le script continue et peut afficher ou exécuter du code non voulu.",
+   "code": "if ($ok) {\n    header('Location: liste.php');\n}\necho '<h1>Formulaire</h1>';",
+   "question": "Quel bug contient ce traitement ?",
+   "choices": [
+    "Aucun",
+    "Il manque exit après header",
+    "Il faut GET",
+    "Il faut fetch()"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-methodetpnot-5",
+   "type": "order",
+   "subject": "R3.01",
+   "notion": "R3.01 · Méthode TP noté",
+   "explanation": "Connexion, traitement du POST (valider, enregistrer, rediriger), sinon affichage.",
+   "prompt": "Remets dans l'ordre la structure d'une page « ajout ».",
+   "lines": [
+    "require_once 'connexion.php';",
+    "if ($_SERVER['REQUEST_METHOD'] === 'POST') {",
+    "    $nom = trim($_POST['nom'] ?? '');",
+    "    // valider, INSERT préparé, header + exit",
+    "}",
+    "// afficher le formulaire (échappé) et les erreurs"
+   ]
+  },
+  {
+   "id": "r301-methodetpnot-6",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Méthode TP noté",
+   "explanation": "Ligne 3 : nom affiché sans htmlspecialchars, faille XSS.",
+   "code": "$stmt = $pdo->prepare('SELECT nom FROM users WHERE id = ?');  // 1\n$stmt->execute([$_GET['id']]);                              // 2\necho 'Bonjour ' . $stmt->fetch()['nom'];                     // 3",
+   "question": "Quelle ligne contient une faille ?",
+   "choices": [
+    "Ligne 1",
+    "Ligne 2",
+    "Ligne 3",
+    "Aucune"
+   ],
+   "answer": 2
+  }
+ ],
+ "lessons": [
+  {
+   "id": "web-http",
+   "subject": "R3.01",
+   "title": "Client, serveur et HTTP",
+   "notion": "R3.01 · Client, serveur et HTTP",
+   "sections": [
+    {
+     "heading": "Qui fait quoi ?",
+     "text": "Le **navigateur** (client) envoie une **requête HTTP**. Le **serveur** web exécute le script PHP, qui peut interroger la base, et renvoie une **réponse** : le plus souvent du HTML.\n\nPHP s'exécute **uniquement sur le serveur** : le navigateur ne voit jamais le code PHP, seulement ce qu'il a produit (le HTML).",
+     "diagram": "http_request"
+    },
+    {
+     "heading": "Une requête, une réponse",
+     "text": "Une requête a une **méthode** (`GET` pour lire, `POST` pour envoyer des données qui modifient quelque chose), une URL, des en-têtes et éventuellement un corps.\n\nLa réponse a un **code de statut** : `200` OK, `302` redirection, `404` page introuvable, `500` erreur du serveur (souvent une erreur PHP)."
+    },
+    {
+     "heading": "HTTP est sans état",
+     "text": "Le serveur **oublie tout** entre deux requêtes : la page 2 ne sait pas ce qui s'est passé sur la page 1. Pour garder une mémoire (utilisateur connecté, panier), on utilise les **sessions** (côté serveur) et les **cookies** (côté client)."
+    }
+   ]
+  },
+  {
+   "id": "web-php",
+   "subject": "R3.01",
+   "title": "Bases de PHP",
+   "notion": "R3.01 · Bases de PHP",
+   "sections": [
+    {
+     "heading": "Variables et types",
+     "text": "Une variable commence par `$`. Le type est déduit de la valeur : entier, flottant, chaîne, booléen, tableau, `null`.\n\n`==` compare les valeurs après conversion, `===` compare valeur **et** type. Prends le réflexe `===`.",
+     "code": "$age = 20;          // int\n$nom = \"Léo\";      // string\nvar_dump(\"5\" == 5);   // bool(true)\nvar_dump(\"5\" === 5);  // bool(false)"
+    },
+    {
+     "heading": "Chaînes",
+     "text": "Entre **guillemets doubles**, les variables sont remplacées ; entre **apostrophes**, rien n'est interprété. On concatène avec le **point**.\n\nFonctions utiles : `strlen`, `trim`, `strtolower`, `explode` (chaîne → tableau), `implode` (tableau → chaîne), `str_contains`.",
+     "code": "$nom = 'Léo';\necho \"Bonjour $nom\";   // Bonjour Léo\necho 'Bonjour $nom';   // Bonjour $nom\necho 'Bonjour ' . $nom; // Bonjour Léo"
+    },
+    {
+     "heading": "Tableaux",
+     "text": "Tableau **indexé** (`[0 => …]`) ou **associatif** (clés texte). `count($t)` donne la taille, `$t[] = x` ajoute à la fin, `isset($t['cle'])` teste une clé.",
+     "code": "$notes = [12, 15, 9];\n$notes[] = 18;              // ajoute 18\n$user = ['nom' => 'Léo', 'age' => 20];\nforeach ($user as $cle => $valeur) {\n    echo \"$cle : $valeur<br>\";\n}"
+    },
+    {
+     "heading": "Fonctions, inclusion, affichage",
+     "text": "`function total(array $t): int { … }` déclare une fonction typée.\n\n`require 'connexion.php';` inclut un fichier : **erreur fatale** s'il manque. `include` ne donne qu'un avertissement. Les versions `_once` n'incluent qu'une seule fois.\n\n`<?= $x ?>` est le raccourci de `<?php echo $x; ?>`, pratique dans le HTML."
+    }
+   ]
+  },
+  {
+   "id": "web-forms",
+   "subject": "R3.01",
+   "title": "Formulaires GET et POST",
+   "notion": "R3.01 · Formulaires GET et POST",
+   "sections": [
+    {
+     "heading": "Le formulaire",
+     "text": "`action` = script qui reçoit les données (sans `action`, la page elle-même). `method` = `get` ou `post`. Chaque champ envoyé doit avoir un **`name`** : c'est la clé dans `$_GET` ou `$_POST`, jamais l'`id`.",
+     "code": "<form action=\"ajout.php\" method=\"post\">\n  <label for=\"nom\">Nom</label>\n  <input type=\"text\" id=\"nom\" name=\"nom\">\n  <select name=\"ville\">\n    <option value=\"rodez\">Rodez</option>\n  </select>\n  <input type=\"hidden\" name=\"id\" value=\"12\">\n  <button type=\"submit\">Ajouter</button>\n</form>"
+    },
+    {
+     "heading": "GET ou POST ?",
+     "text": "**GET** : les données sont dans l'URL (`liste.php?ville=rodez`). On peut mettre la page en favori, la partager, la recharger. Pour **lire** : recherche, filtre, numéro de page.\n\n**POST** : les données sont dans le corps de la requête. Pour **modifier** : connexion, ajout, suppression, mot de passe."
+    },
+    {
+     "heading": "Les pièges",
+     "text": "Une case à cocher **non cochée** n'envoie **rien** : la clé est absente. Pour plusieurs cases d'un même groupe, `name=\"options[]\"` donne un tableau.\n\nUn `<select>` envoie l'attribut `value` de l'option choisie, pas son texte.\n\nPour savoir si le formulaire a été envoyé : `$_SERVER['REQUEST_METHOD'] === 'POST'`.",
+     "code": "$options = $_POST['options'] ?? [];   // tableau, vide si rien coché\n$cgu = isset($_POST['cgu']);          // true si cochée"
+    }
+   ]
+  },
+  {
+   "id": "web-valid",
+   "subject": "R3.01",
+   "title": "Valider et afficher sans risque",
+   "notion": "R3.01 · Valider et afficher sans risque",
+   "sections": [
+    {
+     "heading": "Tester l'existence",
+     "text": "`isset($x)` : la variable ou la clé existe et ne vaut pas `null`.\n\n`empty($x)` : absente **ou** « vide » : `\"\"`, `\"0\"`, `0`, `[]`, `false`, `null`. Piège : `empty(\"0\")` est vrai.\n\n`$x ?? 'défaut'` donne une valeur par défaut sans avertissement."
+    },
+    {
+     "heading": "Valider",
+     "text": "On collecte les erreurs dans un tableau, et on n'enregistre que s'il est vide. La validation HTML (`required`, `type=\"email\"`) se contourne : on **revalide toujours en PHP**.",
+     "code": "$erreurs = [];\n$nom = trim($_POST['nom'] ?? '');\nif ($nom === '') {\n    $erreurs['nom'] = 'Nom obligatoire';\n}\n$email = filter_var($_POST['email'] ?? '', FILTER_VALIDATE_EMAIL);\nif ($email === false) {\n    $erreurs['email'] = 'E-mail invalide';\n}\nif (count($erreurs) === 0) {\n    // enregistrer, puis rediriger\n}"
+    },
+    {
+     "heading": "Afficher sans risque",
+     "text": "Tout ce qui vient de l'utilisateur ou de la base passe par `htmlspecialchars` **au moment de l'affichage**. On re-remplit le formulaire en cas d'erreur pour ne pas tout faire retaper.",
+     "code": "<input name=\"nom\" value=\"<?= htmlspecialchars($nom) ?>\">\n<?php if (isset($erreurs['nom'])): ?>\n  <p class=\"erreur\"><?= $erreurs['nom'] ?></p>\n<?php endif; ?>"
+    }
+   ]
+  },
+  {
+   "id": "web-session",
+   "subject": "R3.01",
+   "title": "Sessions",
+   "notion": "R3.01 · Sessions",
+   "sections": [
+    {
+     "heading": "Le principe",
+     "text": "La session garde des données **côté serveur** entre les pages. Le navigateur ne reçoit qu'un **identifiant** dans un cookie (`PHPSESSID`). À chaque requête, PHP retrouve les données grâce à cet identifiant.",
+     "diagram": "php_session"
+    },
+    {
+     "heading": "Démarrer et utiliser",
+     "text": "`session_start()` en **haut de chaque page** qui utilise `$_SESSION`, **avant tout affichage** (il envoie un en-tête HTTP). Sinon : « headers already sent ». Un espace ou une ligne vide avant `<?php` suffit à le provoquer. Le tampon de sortie de PHP masque parfois l'erreur : ne compte pas dessus.",
+     "code": "<?php\nsession_start();\n$_SESSION['user_id'] = 42;       // écrire\n$id = $_SESSION['user_id'] ?? null; // lire\nunset($_SESSION['panier']);      // retirer une clé"
+    },
+    {
+     "heading": "Protéger une page",
+     "text": "On vérifie la session **sur chaque page protégée**, côté serveur. Cacher un lien ne protège rien.",
+     "code": "<?php\nsession_start();\nif (!isset($_SESSION['user_id'])) {\n    header('Location: connexion.php');\n    exit;\n}"
+    },
+    {
+     "heading": "Connexion et déconnexion",
+     "text": "À la connexion réussie, `session_regenerate_id(true)` change l'identifiant (contre la **fixation de session**), puis on range l'utilisateur en session.\n\nÀ la déconnexion : `session_start()`, vider `$_SESSION`, `session_destroy()`, rediriger.",
+     "code": "// deconnexion.php\nsession_start();\n$_SESSION = [];\nsession_destroy();\nheader('Location: index.php');\nexit;"
+    },
+    {
+     "heading": "Message flash",
+     "text": "Un message affiché **une seule fois** après une redirection : on l'écrit en session, puis la page suivante l'affiche et le supprime.",
+     "code": "$_SESSION['flash'] = 'Produit ajouté';  // avant la redirection\n\n// sur la page suivante\nif (isset($_SESSION['flash'])) {\n    echo htmlspecialchars($_SESSION['flash']);\n    unset($_SESSION['flash']);\n}"
+    }
+   ]
+  },
+  {
+   "id": "web-cookie",
+   "subject": "R3.01",
+   "title": "Cookies",
+   "notion": "R3.01 · Cookies",
+   "sections": [
+    {
+     "heading": "Poser, lire, supprimer",
+     "text": "Un cookie est une petite donnée **stockée chez le client** et renvoyée à chaque requête. `setcookie` envoie un en-tête : **avant tout affichage**.",
+     "code": "setcookie('theme', 'sombre', time() + 30 * 24 * 3600); // 30 jours\n$theme = $_COOKIE['theme'] ?? 'clair';\nsetcookie('theme', '', time() - 3600);               // supprimer"
+    },
+    {
+     "heading": "À savoir",
+     "text": "`$_COOKIE` ne contient **pas encore** un cookie qu'on vient de poser : il arrive avec la **requête suivante**.\n\nL'utilisateur peut lire et **modifier** ses cookies : jamais de mot de passe, de rôle ou de prix dedans.\n\nOptions de sécurité : `httponly` (illisible en JavaScript), `secure` (HTTPS seulement), `samesite`."
+    },
+    {
+     "heading": "Session ou cookie ?",
+     "text": "**Session** : données sur le serveur, fiables, durée courte (utilisateur connecté, panier). **Cookie** : petite préférence chez le client, durée choisie (thème, langue, « se souvenir de moi » avec un jeton)."
+    }
+   ]
+  },
+  {
+   "id": "web-redirect",
+   "subject": "R3.01",
+   "title": "Redirections et PRG",
+   "notion": "R3.01 · Redirections et PRG",
+   "sections": [
+    {
+     "heading": "Rediriger",
+     "text": "`header('Location: …')` envoie un en-tête (donc **avant tout affichage**) et le code 302. `header` **n'arrête pas** le script : on écrit toujours `exit;` juste après.",
+     "code": "header('Location: liste.php');\nexit;"
+    },
+    {
+     "heading": "Post / Redirect / Get",
+     "text": "Après un POST **réussi**, on redirige vers une page en GET. Si l'utilisateur recharge, il recharge la page GET : le formulaire n'est pas renvoyé une deuxième fois (pas de double insertion).\n\nSi la validation **échoue**, on ne redirige pas : on réaffiche le formulaire avec les erreurs et la saisie.",
+     "diagram": "prg"
+    }
+   ]
+  },
+  {
+   "id": "web-secu",
+   "subject": "R3.01",
+   "title": "Sécurité",
+   "notion": "R3.01 · Sécurité",
+   "sections": [
+    {
+     "heading": "XSS : échapper l'affichage",
+     "text": "Si on affiche tel quel un texte saisi, un visiteur peut y glisser du JavaScript exécuté chez les autres. Parade : `htmlspecialchars()` sur **tout** affichage de donnée externe (`<` devient `&lt;`).",
+     "code": "echo htmlspecialchars($commentaire);"
+    },
+    {
+     "heading": "Injection SQL : requêtes préparées",
+     "text": "Concaténer une saisie dans du SQL permet de modifier la requête (`' OR 1=1 --`). Parade : **requête préparée**, les valeurs passent à part.",
+     "code": "// DANGEREUX\n$sql = \"SELECT * FROM users WHERE login = '$login'\";\n\n// CORRECT\n$stmt = $pdo->prepare('SELECT * FROM users WHERE login = ?');\n$stmt->execute([$login]);"
+    },
+    {
+     "heading": "Mots de passe",
+     "text": "Jamais en clair, jamais `md5`/`sha1`. À l'inscription `password_hash`, à la connexion `password_verify`. Colonne `VARCHAR(255)`.",
+     "code": "$hash = password_hash($mdp, PASSWORD_DEFAULT);\nif (password_verify($saisi, $user['mdp_hash'])) { /* ok */ }"
+    },
+    {
+     "heading": "CSRF",
+     "text": "Un autre site peut faire envoyer un formulaire à ton site par un utilisateur connecté. Parade : un **jeton aléatoire** en session, recopié en champ caché, comparé à la soumission.",
+     "code": "$_SESSION['csrf'] ??= bin2hex(random_bytes(32));\n// dans le formulaire :\n// <input type=\"hidden\" name=\"csrf\" value=\"<?= $_SESSION['csrf'] ?>\">\nif (!hash_equals($_SESSION['csrf'], $_POST['csrf'] ?? '')) {\n    exit('Requête refusée');\n}"
+    }
+   ]
+  },
+  {
+   "id": "web-pdo",
+   "subject": "R3.01",
+   "title": "PDO et base de données",
+   "notion": "R3.01 · PDO et base de données",
+   "sections": [
+    {
+     "heading": "Se connecter",
+     "text": "Une seule connexion, dans un fichier inclus partout avec `require_once`. Mode exceptions pour que chaque erreur SQL soit visible.",
+     "code": "try {\n    $pdo = new PDO(\n        'mysql:host=localhost;dbname=boutique;charset=utf8mb4',\n        'root', '',\n        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,\n         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]\n    );\n} catch (PDOException $e) {\n    exit('Connexion impossible');\n}"
+    },
+    {
+     "heading": "Lire",
+     "text": "`prepare` puis `execute` avec les valeurs. `fetch()` renvoie **une** ligne (ou `false` s'il n'y en a plus), `fetchAll()` **toutes** les lignes.",
+     "code": "$stmt = $pdo->prepare('SELECT id, nom, prix FROM produits WHERE prix < :max');\n$stmt->execute(['max' => $max]);\nforeach ($stmt->fetchAll() as $p) {\n    echo htmlspecialchars($p['nom']) . ' : ' . $p['prix'] . ' €<br>';\n}"
+    },
+    {
+     "heading": "Écrire",
+     "text": "`rowCount()` donne le nombre de lignes touchées par INSERT, UPDATE, DELETE. `lastInsertId()` l'identifiant auto-incrémenté qui vient d'être créé.",
+     "code": "$stmt = $pdo->prepare('INSERT INTO produits (nom, prix) VALUES (?, ?)');\n$stmt->execute([$nom, $prix]);\n$id = $pdo->lastInsertId();\n\n$stmt = $pdo->prepare('DELETE FROM produits WHERE id = ?');\n$stmt->execute([$id]);\necho $stmt->rowCount(); // 1 si supprimé"
+    },
+    {
+     "heading": "Pièges",
+     "text": "Les marqueurs (`?` ou `:nom`) remplacent des **valeurs**, jamais un nom de table ou de colonne (pour un tri, on choisit dans une liste autorisée).\n\nPour un `LIKE`, les `%` vont dans la valeur : `execute(['%' . $q . '%'])`."
+    }
+   ]
+  },
+  {
+   "id": "web-upload",
+   "subject": "R3.01",
+   "title": "Envoi de fichiers",
+   "notion": "R3.01 · Envoi de fichiers",
+   "sections": [
+    {
+     "heading": "Le formulaire",
+     "text": "Obligatoire : `method=\"post\"` **et** `enctype=\"multipart/form-data\"`. Sans l'enctype, le fichier n'est pas transmis.",
+     "code": "<form method=\"post\" enctype=\"multipart/form-data\">\n  <input type=\"file\" name=\"photo\">\n  <button>Envoyer</button>\n</form>"
+    },
+    {
+     "heading": "Le traitement",
+     "text": "Le fichier arrive dans `$_FILES['photo']` : `name`, `tmp_name`, `size`, `error`. On vérifie l'erreur, la taille et le type réel, on génère un nom sûr, puis on déplace avec `move_uploaded_file`.",
+     "code": "$f = $_FILES['photo'];\nif ($f['error'] === UPLOAD_ERR_OK && $f['size'] < 2_000_000) {\n    $type = mime_content_type($f['tmp_name']);\n    if (in_array($type, ['image/jpeg', 'image/png'], true)) {\n        $nom = bin2hex(random_bytes(8)) . ($type === 'image/png' ? '.png' : '.jpg');\n        move_uploaded_file($f['tmp_name'], __DIR__ . '/uploads/' . $nom);\n    }\n}"
+    }
+   ]
+  },
+  {
+   "id": "web-mvc",
+   "subject": "R3.01",
+   "title": "Architecture MVC",
+   "notion": "R3.01 · Architecture MVC",
+   "sections": [
+    {
+     "heading": "Trois rôles",
+     "text": "**Modèle** : les données et les règles (requêtes PDO, calculs). **Vue** : l'affichage HTML, sans requête SQL. **Contrôleur** : reçoit la requête, appelle le modèle, choisit la vue et lui passe les données.",
+     "diagram": "mvc"
+    },
+    {
+     "heading": "Contrôleur frontal",
+     "text": "Toutes les requêtes passent par **un seul point d'entrée** (`index.php`), qui lit par exemple `controller` et `action` dans l'URL et appelle la bonne méthode. Avantages : un seul endroit pour la session, la connexion, la sécurité.",
+     "code": "// index.php?controller=produits&action=liste\n$action = $_GET['action'] ?? 'liste';\n$ctrl = new ProduitsController($pdo);\n$vue = $ctrl->$action();   // en vrai : vérifier que l'action est autorisée"
+    },
+    {
+     "heading": "Pourquoi ?",
+     "text": "Séparer les responsabilités : on change le HTML sans toucher au SQL, on teste le modèle sans navigateur, plusieurs personnes travaillent en parallèle. Les spécificités du framework vu en cours (YASMF) sont dans tes supports."
+    }
+   ]
+  },
+  {
+   "id": "web-tp",
+   "subject": "R3.01",
+   "title": "Méthode TP noté",
+   "notion": "R3.01 · Méthode TP noté",
+   "sections": [
+    {
+     "heading": "Avant de coder (5 min)",
+     "text": "Lis tout le sujet. Liste les pages et pour chacune : GET ou POST, ce qu'elle lit, ce qu'elle écrit, où elle redirige. Vérifie la structure de la base (noms exacts des colonnes)."
+    },
+    {
+     "heading": "La recette d'une page avec formulaire",
+     "text": "1. `require_once` de la connexion PDO (et `session_start()` si besoin).\n\n2. Si POST : récupérer avec `??`, `trim`, valider dans `$erreurs`.\n\n3. Si pas d'erreur : requête **préparée**, puis `header('Location: …'); exit;`.\n\n4. Sinon (ou en GET) : afficher le formulaire, re-rempli et **échappé**, avec les erreurs.",
+     "diagram": "prg"
+    },
+    {
+     "heading": "Déboguer vite",
+     "text": "Active les erreurs en début de fichier pendant le TP. `var_dump($x)` pour voir une valeur et son type, `print_r($_POST)` pour voir ce que le formulaire envoie. Une page blanche = erreur PHP : regarde le message ou le journal.",
+     "code": "ini_set('display_errors', '1');\nerror_reporting(E_ALL);\n\necho '<pre>';\nprint_r($_POST);\necho '</pre>';"
+    },
+    {
+     "heading": "Checklist avant de rendre",
+     "text": "Chaque page protégée vérifie la session. Chaque saisie est validée en PHP. Chaque requête avec une donnée externe est préparée. Chaque affichage de donnée est échappé. Chaque `header('Location')` est suivi de `exit`. Les mots de passe sont hachés. Retire les `var_dump` de débogage."
+    }
+   ]
   }
  ]
 }

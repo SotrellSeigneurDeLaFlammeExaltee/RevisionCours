@@ -16,6 +16,30 @@ class DiagramRegistry {
     'qcd_triangle': (_) => const _QcdTriangle(),
     'project_paradox': (_) => const _ProjectParadox(),
     's_curve': (_) => const _SCurve(),
+    'http_request': (_) => const _Flow([
+      ('Navigateur', 'requête GET / POST', _blue),
+      ('Serveur PHP', 'exécute le script', _violet),
+      ('Base MySQL', 'via PDO', RevizzColors.success),
+      ('Navigateur', 'reçoit du HTML', _blue),
+    ]),
+    'php_session': (_) => const _Flow([
+      ('session_start()', 'crée ou reprend', RevizzColors.fox),
+      ('Cookie PHPSESSID', 'seul l\'id voyage', _blue),
+      (r'$_SESSION', 'données sur le serveur', _violet),
+      ('session_destroy()', 'à la déconnexion', RevizzColors.night),
+    ]),
+    'prg': (_) => const _Flow([
+      ('POST', 'formulaire envoyé', RevizzColors.fox),
+      ('Traitement', 'valider, enregistrer', _violet),
+      ('302 Location', 'redirection', RevizzColors.flame),
+      ('GET', 'page de résultat', RevizzColors.success),
+    ]),
+    'mvc': (_) => const _Flow([
+      ('Requête', 'index.php?action=…', _blue),
+      ('Contrôleur', 'chef d\'orchestre', RevizzColors.fox),
+      ('Modèle', 'données, PDO', RevizzColors.success),
+      ('Vue', 'HTML seulement', _violet),
+    ]),
   });
 
   final Map<String, WidgetBuilder> _builders;

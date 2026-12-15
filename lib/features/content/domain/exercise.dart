@@ -10,6 +10,7 @@ abstract class Exercise {
     required this.notion,
     required this.explanation,
     this.diagram,
+    this.code,
   });
 
   final String id;
@@ -24,6 +25,9 @@ abstract class Exercise {
   /// Optional id of a course diagram drawn above the question, e.g.
   /// "scrum_cycle". An id the app does not know is simply not drawn.
   final String? diagram;
+
+  /// Optional code snippet shown under the question, in a monospace font.
+  final String? code;
 }
 
 /// Multiple choice question with exactly one right answer.
@@ -34,6 +38,7 @@ class McqExercise extends Exercise {
     required super.notion,
     required super.explanation,
     super.diagram,
+    super.code,
     required this.question,
     required this.choices,
     required this.answerIndex,
@@ -54,6 +59,7 @@ class TrueFalseExercise extends Exercise {
     required super.notion,
     required super.explanation,
     super.diagram,
+    super.code,
     required this.statement,
     required this.answer,
   });
@@ -62,4 +68,32 @@ class TrueFalseExercise extends Exercise {
   final bool answer;
 
   bool isCorrect(bool value) => value == answer;
+}
+
+/// Lines of code or steps to put back in the right order.
+///
+/// [lines] holds the expected order; the view shuffles them.
+class OrderExercise extends Exercise {
+  const OrderExercise({
+    required super.id,
+    required super.subjectId,
+    required super.notion,
+    required super.explanation,
+    super.diagram,
+    super.code,
+    required this.prompt,
+    required this.lines,
+  });
+
+  final String prompt;
+  final List<String> lines;
+
+  /// Compares texts, so two identical lines (e.g. `}`) are interchangeable.
+  bool isCorrect(List<String> answer) {
+    if (answer.length != lines.length) return false;
+    for (var i = 0; i < lines.length; i++) {
+      if (answer[i] != lines[i]) return false;
+    }
+    return true;
+  }
 }

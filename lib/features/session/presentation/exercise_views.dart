@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme.dart';
 import '../../content/domain/exercise.dart';
+import '../../content/presentation/content_widgets.dart';
 import '../../diagrams/presentation/diagrams.dart';
+import 'order_view.dart';
 
 typedef ExerciseViewBuilder = Widget Function(
   Exercise exercise,
@@ -20,6 +22,8 @@ class ExerciseViewRegistry {
         McqExercise: (e, done) => McqView(e as McqExercise, onAnswered: done),
         TrueFalseExercise: (e, done) =>
             TrueFalseView(e as TrueFalseExercise, onAnswered: done),
+        OrderExercise: (e, done) =>
+            OrderView(e as OrderExercise, onAnswered: done),
       });
 
   final Map<Type, ExerciseViewBuilder> _builders;
@@ -55,9 +59,10 @@ class _McqViewState extends State<McqView> {
   @override
   Widget build(BuildContext context) {
     final e = widget.exercise;
-    return _Question(
+    return QuestionLayout(
       text: e.question,
       diagram: e.diagram,
+      code: e.code,
       answers: [
         for (var i = 0; i < e.choices.length; i++)
           AnswerTile(
@@ -96,9 +101,10 @@ class _TrueFalseViewState extends State<TrueFalseView> {
   }
 
   @override
-  Widget build(BuildContext context) => _Question(
+  Widget build(BuildContext context) => QuestionLayout(
     text: widget.exercise.statement,
     diagram: widget.exercise.diagram,
+    code: widget.exercise.code,
     caption: 'Vrai ou faux ?',
     answers: [
       for (final value in [true, false])
@@ -117,16 +123,19 @@ class _TrueFalseViewState extends State<TrueFalseView> {
   }
 }
 
-class _Question extends StatelessWidget {
-  const _Question({
+class QuestionLayout extends StatelessWidget {
+  const QuestionLayout({
     required this.text,
     required this.answers,
     this.caption,
     this.diagram,
+    this.code,
+    super.key,
   });
 
   final String text;
   final String? diagram;
+  final String? code;
   final String? caption;
   final List<Widget> answers;
 
@@ -148,7 +157,8 @@ class _Question extends StatelessWidget {
             ),
           ),
         const SizedBox(height: 8),
-        Text(text, style: theme.textTheme.titleLarge),
+        MarkedText(text, style: theme.textTheme.titleLarge),
+        if (code != null) ...[const SizedBox(height: 14), CodeBlock(code!)],
         const SizedBox(height: 24),
         for (final a in answers)
           Padding(padding: const EdgeInsets.only(bottom: 12), child: a),
@@ -198,7 +208,7 @@ class AnswerTile extends StatelessWidget {
             onTap: state == AnswerState.idle ? onTap : null,
             child: Padding(
               padding: const EdgeInsets.all(18),
-              child: Text(label, style: const TextStyle(fontSize: 17)),
+              child: MarkedText(label, style: const TextStyle(fontSize: 17)),
             ),
           ),
         ),

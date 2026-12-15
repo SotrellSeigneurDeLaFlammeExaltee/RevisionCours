@@ -53,6 +53,21 @@ void main() {
       expect(pack.exercises.single.diagram, 's_curve');
     });
 
+    test('reads code, order exercises and lessons', () {
+      final pack = parser.parse(
+        '{"schemaVersion":1,"version":"v","subjects":[{"id":"A","name":"A",'
+        '"color":"#112233"}],"exercises":[{"id":"1","type":"order",'
+        '"subject":"A","notion":"n","explanation":"e","code":"x = 1",'
+        '"prompt":"p","lines":["a","b","c"]}],"lessons":[{"id":"l","subject":'
+        '"A","title":"t","notion":"n","sections":[{"heading":"h","text":"x"}]}]}',
+      );
+      final order = pack.exercises.single as OrderExercise;
+      expect(order.code, 'x = 1');
+      expect(order.isCorrect(['a', 'b', 'c']), isTrue);
+      expect(order.isCorrect(['b', 'a', 'c']), isFalse);
+      expect(pack.lessonsOf('A').single.sections.single.heading, 'h');
+    });
+
     for (final (reason, exercise) in [
       (
         'unknown type',
@@ -69,6 +84,10 @@ void main() {
       (
         'missing field',
         '{"id":"1","type":"true_false","subject":"A","notion":"n","explanation":"e","answer":true}',
+      ),
+      (
+        'too few lines to order',
+        '{"id":"1","type":"order","subject":"A","notion":"n","explanation":"e","prompt":"p","lines":["a","b"]}',
       ),
       (
         'malformed diagram id',
@@ -169,6 +188,27 @@ void main() {
       );
       expect(planned.single.id, 'b');
     });
+  });
+
+  test('SessionPlanner can focus on one lesson notion', () {
+    final pool = [
+      tf('1'),
+      TrueFalseExercise(
+        id: '2',
+        subjectId: 'A',
+        notion: 'sessions',
+        explanation: 'e',
+        statement: 's',
+        answer: true,
+      ),
+    ];
+    final plan = SessionPlanner().plan(
+      pool: pool,
+      cards: {},
+      now: DateTime.utc(2026),
+      notion: 'sessions',
+    );
+    expect(plan.map((e) => e.id), ['2']);
   });
 
   test('Memory schedules a right answer later than a wrong one', () {

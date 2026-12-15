@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import '../domain/content_pack.dart';
 import '../domain/exercise.dart';
+import '../domain/lesson.dart';
 
 /// Fields every exercise has, already validated.
 typedef ExerciseBase = ({
@@ -10,6 +11,7 @@ typedef ExerciseBase = ({
   String notion,
   String explanation,
   String? diagram,
+  String? code,
 });
 
 typedef ExerciseFactory = Exercise Function(Json json, ExerciseBase base);
@@ -20,7 +22,11 @@ class ExerciseRegistry {
   ExerciseRegistry(this._factories);
 
   ExerciseRegistry.defaults()
-    : this({'mcq': _parseMcq, 'true_false': _parseTrueFalse});
+    : this({
+        'mcq': _parseMcq,
+        'true_false': _parseTrueFalse,
+        'order': _parseOrder,
+      });
 
   final Map<String, ExerciseFactory> _factories;
 
@@ -48,6 +54,7 @@ class ExerciseRegistry {
       notion: base.notion,
       explanation: base.explanation,
       diagram: base.diagram,
+      code: base.code,
       question: readText(json, 'question'),
       choices: [for (final c in choices) _text(c, base.id)],
       answerIndex: answer,
@@ -61,9 +68,27 @@ class ExerciseRegistry {
         notion: base.notion,
         explanation: base.explanation,
         diagram: base.diagram,
+        code: base.code,
         statement: readText(json, 'statement'),
         answer: read<bool>(json, 'answer'),
       );
+
+  static Exercise _parseOrder(Json json, ExerciseBase base) {
+    final lines = read<List<dynamic>>(json, 'lines');
+    if (lines.length < 3 || lines.length > 8) {
+      throw FormatException('${base.id} : 3 à 8 lignes attendues');
+    }
+    return OrderExercise(
+      id: base.id,
+      subjectId: base.subjectId,
+      notion: base.notion,
+      explanation: base.explanation,
+      diagram: base.diagram,
+      code: base.code,
+      prompt: readText(json, 'prompt'),
+      lines: [for (final l in lines) _text(l, base.id)],
+    );
+  }
 }
 
 /// Turns untrusted JSON into a [ContentPack], or throws [FormatException].
@@ -93,7 +118,8 @@ class ContentPackParser {
         subjectId: readText(raw, 'subject'),
         notion: readText(raw, 'notion'),
         explanation: readText(raw, 'explanation'),
-        diagram: _diagram(raw),
+        diagram: _diagram(raw['diagram']),
+        code: _optionalText(raw['code'], 'code', _maxCodeLength),
       );
       if (!subjectIds.contains(base.subjectId)) {
         throw FormatException('${base.id} : matière inconnue');
@@ -101,15 +127,54 @@ class ContentPackParser {
       if (!ids.add(base.id)) throw FormatException('${base.id} : id en double');
       exercises.add(_registry.parse(raw, base));
     }
+    final lessonIds = <String>{};
+    final lessons = [
+      for (final raw in (root['lessons'] ?? const []) as List<dynamic>)
+        _lesson(raw, subjectIds),
+    ];
+    for (final l in lessons) {
+      if (!lessonIds.add(l.id)) throw FormatException('${l.id} : id en double');
+    }
     return ContentPack(
       version: readText(root, 'version'),
       subjects: subjects,
       exercises: exercises,
+      lessons: lessons,
     );
   }
 
-  String? _diagram(Json raw) {
-    final value = raw['diagram'];
+  Lesson _lesson(dynamic raw, Set<String> subjectIds) {
+    if (raw is! Json) throw const FormatException('Fiche invalide');
+    final id = readText(raw, 'id');
+    final subjectId = readText(raw, 'subject');
+    if (!subjectIds.contains(subjectId)) {
+      throw FormatException('$id : matière inconnue');
+    }
+    final sections = read<List<dynamic>>(raw, 'sections');
+    if (sections.isEmpty || sections.length > 12) {
+      throw FormatException('$id : 1 à 12 sections attendues');
+    }
+    return Lesson(
+      id: id,
+      subjectId: subjectId,
+      title: readText(raw, 'title'),
+      notion: readText(raw, 'notion'),
+      sections: [
+        for (final s in sections)
+          if (s is Json)
+            LessonSection(
+              heading: readText(s, 'heading'),
+              text: _optionalText(s['text'], 'text', _maxLessonText) ?? '',
+              code: _optionalText(s['code'], 'code', _maxCodeLength),
+              diagram: _diagram(s['diagram']),
+            )
+          else
+            throw FormatException('$id : section invalide'),
+      ],
+    );
+  }
+
+  String? _diagram(dynamic value) {
     if (value == null) return null;
     if (value is! String || !RegExp(r'^[a-z0-9_]{1,40}$').hasMatch(value)) {
       throw const FormatException('Schéma invalide');
@@ -131,8 +196,15 @@ class ContentPackParser {
   }
 }
 
-/// Upper bound on any text, so a bad pack cannot flood the UI.
+/// Upper bounds on texts, so a bad pack cannot flood the UI.
 const _maxTextLength = 600;
+const _maxCodeLength = 1500;
+const _maxLessonText = 2500;
+
+String? _optionalText(dynamic value, String context, int max) {
+  if (value == null) return null;
+  return _text(value, context, max: max);
+}
 
 T read<T>(Json json, String key) {
   final value = json[key];
@@ -142,11 +214,11 @@ T read<T>(Json json, String key) {
 
 String readText(Json json, String key) => _text(json[key], key);
 
-String _text(dynamic value, String context) {
+String _text(dynamic value, String context, {int max = _maxTextLength}) {
   if (value is! String || value.trim().isEmpty) {
     throw FormatException('Texte attendu : $context');
   }
-  if (value.length > _maxTextLength) {
+  if (value.length > max) {
     throw FormatException('Texte trop long : $context');
   }
   return value;

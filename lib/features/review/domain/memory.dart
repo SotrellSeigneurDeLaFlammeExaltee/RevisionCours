@@ -43,11 +43,14 @@ class SessionPlanner {
     required Map<String, Card> cards,
     required DateTime now,
     String? subjectId,
+    String? notion,
     int size = defaultSize,
   }) {
     final candidates = [
       for (final e in pool)
-        if (subjectId == null || e.subjectId == subjectId) e,
+        if ((subjectId == null || e.subjectId == subjectId) &&
+            (notion == null || e.notion == notion))
+          e,
     ];
     final fresh = [
       for (final e in candidates)

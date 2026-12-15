@@ -5,6 +5,7 @@ import '../../../core/providers.dart';
 import '../../../core/theme.dart';
 import '../../content/domain/content_pack.dart';
 import '../../progress/domain/progress.dart';
+import '../../lessons/presentation/subject_screen.dart';
 import '../../review/domain/memory.dart';
 import '../../session/presentation/session_screen.dart';
 
@@ -15,6 +16,7 @@ class HomeScreen extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref, {
     String? subjectId,
+    String? notion,
   }) async {
     final pack = await ref.read(contentPackProvider.future);
     final cards = await ref.read(localStoreProvider).loadAll();
@@ -23,6 +25,7 @@ class HomeScreen extends ConsumerWidget {
       cards: cards,
       now: ref.read(clockProvider)(),
       subjectId: subjectId,
+      notion: notion,
     );
     if (exercises.isEmpty || !context.mounted) return;
     await Navigator.of(context).push(
@@ -43,7 +46,8 @@ class HomeScreen extends ConsumerWidget {
             progress: p,
             pack: c,
             now: ref.watch(clockProvider)(),
-            onStart: (subjectId) => _start(context, ref, subjectId: subjectId),
+            onStart: ({subjectId, notion}) =>
+                _start(context, ref, subjectId: subjectId, notion: notion),
           ),
           (AsyncError(:final error), _) ||
           (_, AsyncError(:final error)) => Center(child: Text('Oups : $error')),
@@ -65,7 +69,7 @@ class _Home extends StatelessWidget {
   final Progress progress;
   final ContentPack pack;
   final DateTime now;
-  final void Function(String? subjectId) onStart;
+  final StartSession onStart;
 
   @override
   Widget build(BuildContext context) {
@@ -80,7 +84,7 @@ class _Home extends StatelessWidget {
         _Mascot(message: _mascotLine(status, streak)),
         const SizedBox(height: 24),
         FilledButton.icon(
-          onPressed: () => onStart(null),
+          onPressed: onStart,
           icon: const Icon(Icons.bolt),
           label: Text(
             status == StreakStatus.safe
@@ -90,12 +94,21 @@ class _Home extends StatelessWidget {
         ),
         const SizedBox(height: 28),
         Text(
-          'Cibler une matière',
+          'Matières et fiches',
           style: Theme.of(context).textTheme.titleLarge,
         ),
         const SizedBox(height: 12),
         for (final s in pack.subjects)
-          _SubjectTile(subject: s, onTap: () => onStart(s.id)),
+          _SubjectTile(
+            subject: s,
+            lessons: pack.lessonsOf(s.id).length,
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    SubjectScreen(subject: s, pack: pack, onStart: onStart),
+              ),
+            ),
+          ),
       ],
     );
   }
@@ -195,9 +208,14 @@ class _Mascot extends StatelessWidget {
 }
 
 class _SubjectTile extends StatelessWidget {
-  const _SubjectTile({required this.subject, required this.onTap});
+  const _SubjectTile({
+    required this.subject,
+    required this.lessons,
+    required this.onTap,
+  });
 
   final Subject subject;
+  final int lessons;
   final VoidCallback onTap;
 
   @override
@@ -220,7 +238,11 @@ class _SubjectTile extends StatelessWidget {
           subject.name,
           style: const TextStyle(fontWeight: FontWeight.w800),
         ),
-        subtitle: Text(subject.id),
+        subtitle: Text(
+          lessons == 0
+              ? subject.id
+              : '${subject.id} · $lessons fiche${lessons > 1 ? 's' : ''}',
+        ),
         trailing: const Icon(Icons.chevron_right),
       ),
     );

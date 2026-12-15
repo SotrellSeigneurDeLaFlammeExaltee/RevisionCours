@@ -34,3 +34,10 @@ Journal court des choix structurants. Une ligne = une décision, avec le pourquo
 - Les schémas sont des widgets Flutter (`lib/features/diagrams`), pas des images : légers, nets, adaptés au thème clair/sombre, et aucun fichier externe à valider.
 - Un nouveau schéma = une entrée de plus dans `DiagramRegistry`. Un identifiant inconnu (pack plus récent que l'app) n'affiche rien au lieu de planter.
 - Schémas disponibles : `scrum_cycle`, `five_processes`, `planning_chain`, `qcd_triangle`, `project_paradox`, `s_curve`.
+
+## Fiches de cours et nouveaux exercices (15/12/2026)
+- Le pack peut contenir des `lessons` (fiches) : sections avec texte, code et schéma. Une fiche est reliée à ses exercices par le champ `notion`.
+- Le texte des fiches accepte seulement `**gras**` et `` `code` `` : pas de Markdown complet, rien à interpréter de dangereux.
+- Un exercice peut porter un champ `code` (affiché en bloc). Nouveau type `order` : lignes à remettre dans l'ordre (3 à 8).
+- Le contenu d'une matière est généré par un script versionné (`tool/content/`) : on régénère au lieu d'éditer le JSON à la main.
+- Le pack est décodé à partir des octets : `loadString` confie les gros fichiers à un isolate, ce qui bloque les tests de widgets.

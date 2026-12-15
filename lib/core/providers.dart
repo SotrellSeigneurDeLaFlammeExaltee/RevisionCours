@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,7 +19,10 @@ final localStoreProvider = Provider<LocalStore>(
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
 final contentPackProvider = FutureProvider<ContentPack>((ref) async {
-  final source = await rootBundle.loadString('content/pack.json');
+  // Decoded here: loadString hands big files to an isolate, which is slower
+  // to start than this small decode and never completes in widget tests.
+  final bytes = await rootBundle.load('content/pack.json');
+  final source = utf8.decode(bytes.buffer.asUint8List());
   return ContentPackParser(ExerciseRegistry.defaults()).parse(source);
 });
 

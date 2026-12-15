@@ -1,4 +1,5 @@
 import 'exercise.dart';
+import 'lesson.dart';
 
 /// A course subject, e.g. "R3.04 – Qualité de développement".
 class Subject {
@@ -17,11 +18,18 @@ class ContentPack {
     required this.version,
     required this.subjects,
     required this.exercises,
+    this.lessons = const [],
   });
 
   final String version;
   final List<Subject> subjects;
   final List<Exercise> exercises;
+  final List<Lesson> lessons;
+
+  List<Lesson> lessonsOf(String subjectId) => [
+    for (final l in lessons)
+      if (l.subjectId == subjectId) l,
+  ];
 
   Subject? subject(String id) {
     for (final s in subjects) {
