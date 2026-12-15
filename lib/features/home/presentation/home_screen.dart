@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,13 +22,17 @@ class HomeScreen extends ConsumerWidget {
   }) async {
     final pack = await ref.read(contentPackProvider.future);
     final cards = await ref.read(localStoreProvider).loadAll();
-    final exercises = SessionPlanner().plan(
+    final generators = ref.read(generatorsProvider);
+    final random = Random();
+    final planned = SessionPlanner().plan(
       pool: pack.exercises,
       cards: cards,
       now: ref.read(clockProvider)(),
       subjectId: subjectId,
       notion: notion,
     );
+    // Generated exercises get new values every time they are played.
+    final exercises = [for (final e in planned) generators.refresh(e, random)];
     if (exercises.isEmpty || !context.mounted) return;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(

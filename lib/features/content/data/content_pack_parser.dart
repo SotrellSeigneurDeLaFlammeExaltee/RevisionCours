@@ -26,6 +26,10 @@ class ExerciseRegistry {
         'mcq': _parseMcq,
         'true_false': _parseTrueFalse,
         'order': _parseOrder,
+        'fill_blank': _parseFillBlank,
+        'find_bug': _parseFindBug,
+        'short_answer': _parseShortAnswer,
+        'match': _parseMatch,
       });
 
   final Map<String, ExerciseFactory> _factories;
@@ -88,6 +92,105 @@ class ExerciseRegistry {
       prompt: readText(json, 'prompt'),
       lines: [for (final l in lines) _text(l, base.id)],
     );
+  }
+
+  static Exercise _parseFillBlank(Json json, ExerciseBase base) {
+    final template = _text(json['template'], base.id, max: _maxCodeLength);
+    final blanks = FillBlankExercise.blankMarker.allMatches(template).length;
+    final answers = _texts(json, 'answers', base.id, 1, 6);
+    if (blanks != answers.length) {
+      throw FormatException('${base.id} : autant de réponses que de trous');
+    }
+    final distractors = json['distractors'] == null
+        ? const <String>[]
+        : _texts(json, 'distractors', base.id, 0, 6);
+    return FillBlankExercise(
+      id: base.id,
+      subjectId: base.subjectId,
+      notion: base.notion,
+      explanation: base.explanation,
+      diagram: base.diagram,
+      code: base.code,
+      prompt: readText(json, 'prompt'),
+      template: template,
+      answers: answers,
+      distractors: distractors,
+    );
+  }
+
+  static Exercise _parseFindBug(Json json, ExerciseBase base) {
+    final lines = _texts(json, 'lines', base.id, 3, 15);
+    final bug = read<int>(json, 'bug');
+    if (bug < 0 || bug >= lines.length) {
+      throw FormatException('${base.id} : ligne fautive hors du code');
+    }
+    return FindBugExercise(
+      id: base.id,
+      subjectId: base.subjectId,
+      notion: base.notion,
+      explanation: base.explanation,
+      diagram: base.diagram,
+      code: base.code,
+      prompt: readText(json, 'prompt'),
+      lines: lines,
+      bugIndex: bug,
+    );
+  }
+
+  static Exercise _parseShortAnswer(Json json, ExerciseBase base) {
+    final tolerance = json['tolerance'];
+    if (tolerance != null && (tolerance is! num || tolerance < 0)) {
+      throw FormatException('${base.id} : tolérance invalide');
+    }
+    return ShortAnswerExercise(
+      id: base.id,
+      subjectId: base.subjectId,
+      notion: base.notion,
+      explanation: base.explanation,
+      diagram: base.diagram,
+      code: base.code,
+      question: readText(json, 'question'),
+      answers: _texts(json, 'answers', base.id, 1, 8),
+      tolerance: (tolerance as num?)?.toDouble(),
+    );
+  }
+
+  static Exercise _parseMatch(Json json, ExerciseBase base) {
+    final raw = read<List<dynamic>>(json, 'pairs');
+    if (raw.length < 3 || raw.length > 6) {
+      throw FormatException('${base.id} : 3 à 6 paires attendues');
+    }
+    final pairs = [
+      for (final p in raw)
+        if (p is List && p.length == 2)
+          (_text(p[0], base.id), _text(p[1], base.id))
+        else
+          throw FormatException('${base.id} : paire invalide'),
+    ];
+    return MatchExercise(
+      id: base.id,
+      subjectId: base.subjectId,
+      notion: base.notion,
+      explanation: base.explanation,
+      diagram: base.diagram,
+      code: base.code,
+      prompt: readText(json, 'prompt'),
+      pairs: pairs,
+    );
+  }
+
+  static List<String> _texts(
+    Json json,
+    String key,
+    String id,
+    int min,
+    int max,
+  ) {
+    final list = read<List<dynamic>>(json, key);
+    if (list.length < min || list.length > max) {
+      throw FormatException('$id : $min à $max éléments dans « $key »');
+    }
+    return [for (final v in list) _text(v, id)];
   }
 }
 

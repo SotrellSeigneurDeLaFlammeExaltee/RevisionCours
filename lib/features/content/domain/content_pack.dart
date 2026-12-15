@@ -26,6 +26,14 @@ class ContentPack {
   final List<Exercise> exercises;
   final List<Lesson> lessons;
 
+  /// The same pack with [extra] exercises appended.
+  ContentPack withExercises(List<Exercise> extra) => ContentPack(
+    version: version,
+    subjects: subjects,
+    exercises: [...exercises, ...extra],
+    lessons: lessons,
+  );
+
   List<Lesson> lessonsOf(String subjectId) => [
     for (final l in lessons)
       if (l.subjectId == subjectId) l,

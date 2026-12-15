@@ -7,6 +7,7 @@ import '../../content/domain/exercise.dart';
 import '../../content/presentation/content_widgets.dart';
 import '../../diagrams/presentation/diagrams.dart';
 import 'order_view.dart';
+import 'practice_views.dart';
 
 typedef ExerciseViewBuilder = Widget Function(
   Exercise exercise,
@@ -26,6 +27,14 @@ class ExerciseViewRegistry {
             TrueFalseView(e as TrueFalseExercise, onAnswered: done),
         OrderExercise: (e, done) =>
             OrderView(e as OrderExercise, onAnswered: done),
+        FillBlankExercise: (e, done) =>
+            FillBlankView(e as FillBlankExercise, onAnswered: done),
+        FindBugExercise: (e, done) =>
+            FindBugView(e as FindBugExercise, onAnswered: done),
+        ShortAnswerExercise: (e, done) =>
+            ShortAnswerView(e as ShortAnswerExercise, onAnswered: done),
+        MatchExercise: (e, done) =>
+            MatchView(e as MatchExercise, onAnswered: done),
       });
 
   final Map<Type, ExerciseViewBuilder> _builders;

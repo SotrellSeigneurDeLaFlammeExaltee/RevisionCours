@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,6 +7,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../features/content/data/content_pack_parser.dart';
 import '../features/content/domain/content_pack.dart';
+import '../features/generators/domain/default_generators.dart';
+import '../features/generators/domain/exercise_generator.dart';
 import '../features/progress/data/local_store.dart';
 import '../features/progress/domain/progress.dart';
 import '../features/review/domain/memory.dart';
@@ -23,8 +26,17 @@ final contentPackProvider = FutureProvider<ContentPack>((ref) async {
   // to start than this small decode and never completes in widget tests.
   final bytes = await rootBundle.load('content/pack.json');
   final source = utf8.decode(bytes.buffer.asUint8List());
-  return ContentPackParser(ExerciseRegistry.defaults()).parse(source);
+  final pack = ContentPackParser(ExerciseRegistry.defaults()).parse(source);
+  final subjectIds = {for (final s in pack.subjects) s.id};
+  return pack.withExercises(
+    ref.read(generatorsProvider).sample(Random(), subjectIds),
+  );
 });
+
+/// Exercises made with new values each session (calculations, outputs).
+final generatorsProvider = Provider<GeneratorRegistry>(
+  (ref) => defaultGenerators(),
+);
 
 final progressProvider = AsyncNotifierProvider<ProgressNotifier, Progress>(
   ProgressNotifier.new,
