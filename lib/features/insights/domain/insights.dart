@@ -1,0 +1,206 @@
+import 'dart:math';
+
+import 'package:fsrs/fsrs.dart';
+
+import '../../content/domain/exercise.dart';
+
+/// How one notion went during a session.
+class NotionResult {
+  const NotionResult(this.notion, {required this.right, required this.total});
+
+  final String notion;
+  final int right;
+  final int total;
+
+  bool get mastered => right == total;
+}
+
+/// End-of-quiz summary: what went well, what to review.
+class SessionReport {
+  SessionReport._(this.notions);
+
+  /// Groups first attempts by notion, weakest notions first.
+  factory SessionReport.of(
+    List<Exercise> played,
+    Map<String, bool> firstAttempts,
+  ) {
+    final right = <String, int>{};
+    final total = <String, int>{};
+    for (final e in played) {
+      final ok = firstAttempts[e.id];
+      if (ok == null) continue;
+      total[e.notion] = (total[e.notion] ?? 0) + 1;
+      right[e.notion] = (right[e.notion] ?? 0) + (ok ? 1 : 0);
+    }
+    final notions = [
+      for (final n in total.keys)
+        NotionResult(n, right: right[n]!, total: total[n]!),
+    ]..sort((a, b) => (a.right / a.total).compareTo(b.right / b.total));
+    return SessionReport._(notions);
+  }
+
+  final List<NotionResult> notions;
+
+  List<NotionResult> get toReview => [
+    for (final n in notions)
+      if (!n.mastered) n,
+  ];
+
+  List<NotionResult> get mastered => [
+    for (final n in notions)
+      if (n.mastered) n,
+  ];
+}
+
+/// Exercises missed and not yet fixed, most recent first.
+class MistakeBook {
+  const MistakeBook([this.entries = const {}]);
+
+  /// Exercise id → when it was last missed.
+  final Map<String, DateTime> entries;
+
+  /// A miss enters the book; a right answer takes it out.
+  MistakeBook update(Map<String, bool> results, DateTime now) {
+    final next = {...entries};
+    for (final r in results.entries) {
+      r.value ? next.remove(r.key) : next[r.key] = now;
+    }
+    return MistakeBook(next);
+  }
+
+  int get length => entries.length;
+
+  /// The exercises of [pool] in the book, most recently missed first.
+  List<Exercise> exercises(List<Exercise> pool, {int? limit}) {
+    final found = [
+      for (final e in pool)
+        if (entries.containsKey(e.id)) e,
+    ]..sort((a, b) => entries[b.id]!.compareTo(entries[a.id]!));
+    return limit == null ? found : found.take(limit).toList();
+  }
+
+  Map<String, String> toJson() => {
+    for (final e in entries.entries) e.key: e.value.toIso8601String(),
+  };
+
+  factory MistakeBook.fromJson(Map<String, dynamic> json) => MistakeBook({
+    for (final e in json.entries) e.key: DateTime.parse(e.value as String),
+  });
+}
+
+enum MasteryLevel { none, started, ongoing, solid }
+
+/// How well a course sheet is known, from spaced-repetition memory.
+///
+/// An exercise counts fully once its memory holds three weeks
+/// ([solidDays]) and is still likely to be recalled today.
+class Mastery {
+  Mastery([Scheduler? scheduler]) : _scheduler = scheduler ?? Scheduler();
+
+  static const solidDays = 21.0;
+
+  final Scheduler _scheduler;
+
+  /// 0..1 for one exercise.
+  double ofCard(Card? card, DateTime now) {
+    if (card == null) return 0;
+    final stability = card.stability ?? 0;
+    final recall = _scheduler.getCardRetrievability(
+      card,
+      currentDateTime: now.toUtc(),
+    );
+    return min(1, stability / solidDays) * recall;
+  }
+
+  /// 0..1 average over the exercises of [notion].
+  double ofNotion(
+    String notion,
+    List<Exercise> pool,
+    Map<String, Card> cards,
+    DateTime now,
+  ) {
+    final scores = [
+      for (final e in pool)
+        if (e.notion == notion) ofCard(cards[e.id], now),
+    ];
+    if (scores.isEmpty) return 0;
+    return scores.reduce((a, b) => a + b) / scores.length;
+  }
+
+  static MasteryLevel level(double score) => switch (score) {
+    0 => MasteryLevel.none,
+    < 0.34 => MasteryLevel.started,
+    < 0.75 => MasteryLevel.ongoing,
+    _ => MasteryLevel.solid,
+  };
+}
+
+/// Exam dates per subject, set by the user.
+class ExamCalendar {
+  const ExamCalendar([this.dates = const {}]);
+
+  /// How many days before an exam the app focuses on its subject.
+  static const focusDays = 7;
+
+  /// Subject id → day of the exam.
+  final Map<String, DateTime> dates;
+
+  ExamCalendar set(String subjectId, DateTime? day) {
+    final next = {...dates};
+    day == null ? next.remove(subjectId) : next[subjectId] = _day(day);
+    return ExamCalendar(next);
+  }
+
+  /// Whole days from [now] to the exam of [subjectId], null if none or past.
+  int? daysUntil(String subjectId, DateTime now) {
+    final date = dates[subjectId];
+    if (date == null) return null;
+    final days = date.difference(_day(now)).inDays;
+    return days < 0 ? null : days;
+  }
+
+  /// The nearest exam within [focusDays], if any.
+  ({String subjectId, int days})? focus(DateTime now) {
+    ({String subjectId, int days})? best;
+    for (final id in dates.keys) {
+      final d = daysUntil(id, now);
+      if (d == null || d > focusDays) continue;
+      if (best == null || d < best.days) best = (subjectId: id, days: d);
+    }
+    return best;
+  }
+
+  static DateTime _day(DateTime t) => DateTime(t.year, t.month, t.day);
+
+  Map<String, String> toJson() => {
+    for (final e in dates.entries) e.key: e.value.toIso8601String(),
+  };
+
+  factory ExamCalendar.fromJson(Map<String, dynamic> json) => ExamCalendar({
+    for (final e in json.entries) e.key: DateTime.parse(e.value as String),
+  });
+}
+
+/// A timed mock exam graded out of 20.
+class MockExam {
+  const MockExam._();
+
+  static const questions = 20;
+
+  /// Time allowed per question.
+  static const perQuestion = Duration(seconds: 60);
+
+  /// [questions] random exercises of the subject (all if fewer).
+  static List<Exercise> pick(
+    List<Exercise> pool,
+    String subjectId,
+    Random random,
+  ) => ([
+    for (final e in pool)
+      if (e.subjectId == subjectId) e,
+  ]..shuffle(random)).take(questions).toList();
+
+  /// Grade out of 20, rounded to the half point.
+  static double grade(int right, int total) =>
+      total == 0 ? 0 : (right / total * 40).round() / 2;
+}

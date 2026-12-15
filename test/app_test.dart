@@ -1,13 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show Scrollable;
+import 'package:material_ui/material_ui.dart' hide Card;
 import 'package:fsrs/fsrs.dart';
 import 'package:revizz/core/providers.dart';
 import 'package:revizz/features/lessons/presentation/lesson_screen.dart';
+import 'package:revizz/features/insights/domain/insights.dart';
 import 'package:revizz/features/progress/data/local_store.dart';
 import 'package:revizz/features/progress/domain/progress.dart';
 import 'package:revizz/features/session/presentation/exercise_views.dart';
 import 'package:revizz/features/session/presentation/order_view.dart';
+import 'package:revizz/features/session/presentation/practice_views.dart';
 import 'package:revizz/main.dart';
 
 /// In-memory replacement for the device storage.
@@ -23,6 +25,69 @@ class FakeStore implements LocalStore {
   Future<Map<String, Card>> loadAll() async => {...cards};
   @override
   Future<void> saveAll(Map<String, Card> c) async => cards = c;
+
+  MistakeBook mistakes = const MistakeBook();
+  ExamCalendar exams = const ExamCalendar();
+
+  @override
+  Future<MistakeBook> loadMistakes() async => mistakes;
+  @override
+  Future<void> saveMistakes(MistakeBook b) async => mistakes = b;
+  @override
+  Future<ExamCalendar> loadExams() async => exams;
+  @override
+  Future<void> saveExams(ExamCalendar e) async => exams = e;
+}
+
+Future<void> tapText(WidgetTester tester, String text) async {
+  final target = find.text(text).first;
+  await tester.ensureVisible(target);
+  await tester.tap(target);
+  await tester.pumpAndSettle();
+}
+
+/// Answers the exercise on screen, whatever its kind.
+Future<void> answerCurrent(WidgetTester tester) async {
+  T? view<T extends Widget>() {
+    final found = find.byType(T);
+    return found.evaluate().isEmpty ? null : tester.widget<T>(found);
+  }
+
+  if (view<McqView>() != null || view<TrueFalseView>() != null) {
+    final options = find.byType(AnswerTile);
+    await tester.ensureVisible(options.first);
+    await tester.tap(options.first);
+  } else if (view<FindBugView>() != null) {
+    final line = find.byType(OrderLine).first;
+    await tester.ensureVisible(line);
+    await tester.tap(line);
+  } else if (view<ShortAnswerView>() case final v?) {
+    await tester.enterText(find.byType(TextField), v.exercise.answers.first);
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Valider');
+  } else if (view<FillBlankView>() case final v?) {
+    for (final word in v.exercise.answers) {
+      final chip = find.widgetWithText(ActionChip, word).first;
+      await tester.ensureVisible(chip);
+      await tester.tap(chip);
+      await tester.pumpAndSettle();
+    }
+    await tapText(tester, 'Valider');
+  } else if (view<MatchView>() case final v?) {
+    for (final (left, right) in v.exercise.pairs) {
+      await tapText(tester, left);
+      await tapText(tester, right);
+    }
+  } else {
+    while (find.text('Valider').evaluate().isEmpty) {
+      final waiting = find.byType(OrderLine).last;
+      await tester.ensureVisible(waiting);
+      await tester.tap(waiting);
+      await tester.pumpAndSettle();
+    }
+    await tapText(tester, 'Valider');
+  }
+  await tester.pumpAndSettle();
 }
 
 void main() {
@@ -40,24 +105,9 @@ void main() {
     await tester.tap(find.text('Session du jour'));
     await tester.pumpAndSettle();
 
-    // Answer every question with the first option until the end; for an
-    // ordering exercise, place the lines as they come, then check.
+    // Answer every question until the end, whatever its kind.
     while (find.text('Session terminée !').evaluate().isEmpty) {
-      final options = find.byType(AnswerTile);
-      if (options.evaluate().isNotEmpty) {
-        await tester.ensureVisible(options.first);
-        await tester.tap(options.first);
-      } else {
-        while (find.text('Valider').evaluate().isEmpty) {
-          final waiting = find.byType(OrderLine).last;
-          await tester.ensureVisible(waiting);
-          await tester.tap(waiting);
-          await tester.pumpAndSettle();
-        }
-        await tester.ensureVisible(find.text('Valider'));
-        await tester.tap(find.text('Valider'));
-      }
-      await tester.pumpAndSettle();
+      await answerCurrent(tester);
       await tester.tap(find.text('Continuer'));
       await tester.pumpAndSettle();
     }
@@ -87,8 +137,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Fiches de cours'), findsOneWidget);
 
-    await tester.tap(find.text('Sessions'));
-    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Sessions'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tapText(tester, 'Sessions');
     final practice = find.text('M\'entraîner sur cette fiche');
     await tester.scrollUntilVisible(
       practice,
@@ -101,5 +155,38 @@ void main() {
           .first,
     );
     expect(find.text('M\'entraîner sur cette fiche'), findsOneWidget);
+  });
+
+  testWidgets('a mock exam is graded and fills the mistake book', (
+    tester,
+  ) async {
+    final store = FakeStore();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          localStoreProvider.overrideWithValue(store),
+          examTimePerQuestionProvider.overrideWithValue(null),
+        ],
+        child: const RevizzApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final sql = find.text('SQL et programmation');
+    await tester.scrollUntilVisible(sql, 200);
+    await tapText(tester, 'SQL et programmation');
+    await tapText(tester, 'Mini-contrôle chronométré · noté sur 20');
+
+    for (var i = 0; i < 20; i++) {
+      await answerCurrent(tester);
+      await tapText(tester, i == 19 ? 'Voir ma note' : 'Question suivante');
+    }
+    expect(find.textContaining('/ 20'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Terminer'), 300);
+    await tapText(tester, 'Terminer');
+
+    expect(store.cards, hasLength(20));
+    expect(store.progress.streak, 1);
+    // Typed answers, blanks and pairs are answered right: not all missed.
+    expect(store.mistakes.length, lessThan(20));
   });
 }

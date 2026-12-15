@@ -1,4 +1,9 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../core/providers.dart';
+import '../../insights/domain/insights.dart';
+import '../../insights/presentation/report_widgets.dart';
 
 import '../../content/domain/content_pack.dart';
 import '../../content/domain/lesson.dart';
@@ -10,24 +15,49 @@ typedef StartSession = Future<void> Function({
   String? notion,
 });
 
-/// One subject: its quiz, then its course sheets.
-class SubjectScreen extends StatelessWidget {
+/// One subject: its quiz, its mock exam and exam date, then its sheets
+/// with how well each one is known.
+class SubjectScreen extends ConsumerWidget {
   const SubjectScreen({
     required this.subject,
     required this.pack,
     required this.onStart,
+    required this.onExam,
     super.key,
   });
 
   final Subject subject;
   final ContentPack pack;
   final StartSession onStart;
+  final VoidCallback onExam;
+
+  Future<void> _pickExamDate(BuildContext context, WidgetRef ref) async {
+    final now = ref.read(clockProvider)();
+    final current = ref.read(examsProvider).value?.dates[subject.id];
+    final day = await showDatePicker(
+      context: context,
+      initialDate: current != null && !current.isBefore(now) ? current : now,
+      firstDate: DateTime(now.year, now.month, now.day),
+      lastDate: now.add(const Duration(days: 365)),
+      helpText: 'Date du contrôle',
+    );
+    if (day != null) {
+      await ref.read(examsProvider.notifier).set(subject.id, day);
+    }
+  }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final color = Color(subject.color);
     final lessons = pack.lessonsOf(subject.id);
     final count = pack.exercises.where((e) => e.subjectId == subject.id).length;
+    final now = ref.watch(clockProvider)();
+    final cards = ref.watch(cardsProvider).value ?? const {};
+    final exams = ref.watch(examsProvider).value ?? const ExamCalendar();
+    final days = exams.daysUntil(subject.id, now);
+    final mastery = Mastery();
+    double masteryOf(String notion) =>
+        mastery.ofNotion(notion, pack.exercises, cards, now);
     return Scaffold(
       appBar: AppBar(title: Text(subject.name)),
       body: ListView(
@@ -38,6 +68,33 @@ class SubjectScreen extends StatelessWidget {
             onPressed: () => onStart(subjectId: subject.id),
             icon: const Icon(Icons.bolt),
             label: Text('Quiz de la matière · $count questions'),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: onExam,
+            icon: const Icon(Icons.timer_outlined),
+            label: const Text('Mini-contrôle chronométré · noté sur 20'),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.event),
+            title: Text(
+              days == null
+                  ? 'Date du contrôle : non définie'
+                  : 'Contrôle ${days == 0 ? 'aujourd\'hui' : 'dans $days jour${days > 1 ? 's' : ''}'}',
+            ),
+            subtitle: const Text(
+              'À 7 jours, tes sessions du jour se concentrent sur cette matière.',
+            ),
+            trailing: days == null
+                ? null
+                : IconButton(
+                    tooltip: 'Effacer la date',
+                    icon: const Icon(Icons.close),
+                    onPressed: () =>
+                        ref.read(examsProvider.notifier).set(subject.id, null),
+                  ),
+            onTap: () => _pickExamDate(context, ref),
           ),
           if (lessons.isNotEmpty) ...[
             const SizedBox(height: 28),
@@ -56,6 +113,7 @@ class SubjectScreen extends StatelessWidget {
                 questions: pack.exercises
                     .where((e) => e.notion == lesson.notion)
                     .length,
+                mastery: masteryOf(lesson.notion),
                 onOpen: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => LessonScreen(
@@ -80,6 +138,7 @@ class _LessonTile extends StatelessWidget {
     required this.index,
     required this.color,
     required this.questions,
+    required this.mastery,
     required this.onOpen,
   });
 
@@ -87,6 +146,7 @@ class _LessonTile extends StatelessWidget {
   final int index;
   final Color color;
   final int questions;
+  final double mastery;
   final VoidCallback onOpen;
 
   @override
@@ -112,7 +172,14 @@ class _LessonTile extends StatelessWidget {
         lesson.title,
         style: const TextStyle(fontWeight: FontWeight.w800),
       ),
-      subtitle: Text('$questions questions'),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('$questions questions'),
+          const SizedBox(height: 4),
+          MasteryBar(mastery),
+        ],
+      ),
       trailing: const Icon(Icons.menu_book_rounded),
     ),
   );

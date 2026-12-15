@@ -9,6 +9,7 @@ import '../features/content/data/content_pack_parser.dart';
 import '../features/content/domain/content_pack.dart';
 import '../features/generators/domain/default_generators.dart';
 import '../features/generators/domain/exercise_generator.dart';
+import '../features/insights/domain/insights.dart';
 import '../features/progress/data/local_store.dart';
 import '../features/progress/domain/progress.dart';
 import '../features/review/domain/memory.dart';
@@ -57,4 +58,63 @@ class ProgressNotifier extends AsyncNotifier<Progress> {
 
 final reviewRecorderProvider = Provider<ReviewRecorder>(
   (ref) => ReviewRecorder(ref.read(localStoreProvider)),
+);
+
+/// Spaced-repetition cards, reloaded after each session.
+final cardsProvider = FutureProvider(
+  (ref) => ref.read(localStoreProvider).loadAll(),
+);
+
+final mistakesProvider = AsyncNotifierProvider<MistakesNotifier, MistakeBook>(
+  MistakesNotifier.new,
+);
+
+class MistakesNotifier extends AsyncNotifier<MistakeBook> {
+  @override
+  Future<MistakeBook> build() => ref.read(localStoreProvider).loadMistakes();
+
+  Future<void> record(Map<String, bool> results) async {
+    final now = ref.read(clockProvider)();
+    final current = await future;
+    final next = current.update(results, now);
+    await ref.read(localStoreProvider).saveMistakes(next);
+    state = AsyncData(next);
+  }
+}
+
+final examsProvider = AsyncNotifierProvider<ExamsNotifier, ExamCalendar>(
+  ExamsNotifier.new,
+);
+
+class ExamsNotifier extends AsyncNotifier<ExamCalendar> {
+  @override
+  Future<ExamCalendar> build() => ref.read(localStoreProvider).loadExams();
+
+  Future<void> set(String subjectId, DateTime? day) async {
+    final next = (await future).set(subjectId, day);
+    await ref.read(localStoreProvider).saveExams(next);
+    state = AsyncData(next);
+  }
+}
+
+/// Saves everything a finished quiz or mock exam teaches the app.
+final sessionSaverProvider = Provider(SessionSaver.new);
+
+class SessionSaver {
+  SessionSaver(this._ref);
+
+  final Ref _ref;
+
+  Future<void> save(Map<String, bool> firstAttempts, int xp) async {
+    final now = _ref.read(clockProvider)();
+    await _ref.read(reviewRecorderProvider).record(firstAttempts, now);
+    await _ref.read(mistakesProvider.notifier).record(firstAttempts);
+    await _ref.read(progressProvider.notifier).completeSession(xp);
+    _ref.invalidate(cardsProvider);
+  }
+}
+
+/// Time allowed per question in a mock exam; null for no timer (tests).
+final examTimePerQuestionProvider = Provider<Duration?>(
+  (ref) => MockExam.perQuestion,
 );

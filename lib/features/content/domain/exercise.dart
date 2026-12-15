@@ -28,6 +28,9 @@ abstract class Exercise {
 
   /// Optional code snippet shown under the question, in a monospace font.
   final String? code;
+
+  /// The question as shown to the user, for summaries and corrections.
+  String get text;
 }
 
 /// Multiple choice question with exactly one right answer.
@@ -45,6 +48,9 @@ class McqExercise extends Exercise {
   });
 
   final String question;
+
+  @override
+  String get text => question;
   final List<String> choices;
   final int answerIndex;
 
@@ -65,6 +71,9 @@ class TrueFalseExercise extends Exercise {
   });
 
   final String statement;
+
+  @override
+  String get text => statement;
   final bool answer;
 
   bool isCorrect(bool value) => value == answer;
@@ -86,6 +95,9 @@ class OrderExercise extends Exercise {
   });
 
   final String prompt;
+
+  @override
+  String get text => prompt;
   final List<String> lines;
 
   /// Compares texts, so two identical lines (e.g. `}`) are interchangeable.
@@ -119,6 +131,9 @@ class FillBlankExercise extends Exercise {
   static const blankMarker = '___';
 
   final String prompt;
+
+  @override
+  String get text => prompt;
   final String template;
   final List<String> answers;
   final List<String> distractors;
@@ -157,6 +172,9 @@ class FindBugExercise extends Exercise {
   });
 
   final String prompt;
+
+  @override
+  String get text => prompt;
   final List<String> lines;
   final int bugIndex;
 
@@ -181,6 +199,9 @@ class ShortAnswerExercise extends Exercise {
   });
 
   final String question;
+
+  @override
+  String get text => question;
 
   /// Accepted answers; the first one is shown as the solution.
   final List<String> answers;
@@ -224,6 +245,9 @@ class MatchExercise extends Exercise {
   });
 
   final String prompt;
+
+  @override
+  String get text => prompt;
   final List<(String, String)> pairs;
 
   /// Compares texts, so two identical right items are interchangeable.

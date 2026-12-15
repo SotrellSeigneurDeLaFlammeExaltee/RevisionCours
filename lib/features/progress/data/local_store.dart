@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:fsrs/fsrs.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../insights/domain/insights.dart';
 import '../../review/domain/memory.dart';
 import '../domain/progress.dart';
 
@@ -14,6 +15,8 @@ class LocalStore implements CardStore {
 
   static const _progressKey = 'progress.v1';
   static const _cardsKey = 'cards.v1';
+  static const _mistakesKey = 'mistakes.v1';
+  static const _examsKey = 'exams.v1';
 
   final SharedPreferencesAsync _prefs;
 
@@ -51,4 +54,30 @@ class LocalStore implements CardStore {
     _cardsKey,
     jsonEncode({for (final e in cards.entries) e.key: e.value.toMap()}),
   );
+
+  Future<MistakeBook> loadMistakes() async =>
+      _read(_mistakesKey, MistakeBook.fromJson, const MistakeBook());
+
+  Future<void> saveMistakes(MistakeBook book) =>
+      _prefs.setString(_mistakesKey, jsonEncode(book.toJson()));
+
+  Future<ExamCalendar> loadExams() =>
+      _read(_examsKey, ExamCalendar.fromJson, const ExamCalendar());
+
+  Future<void> saveExams(ExamCalendar exams) =>
+      _prefs.setString(_examsKey, jsonEncode(exams.toJson()));
+
+  Future<T> _read<T>(
+    String key,
+    T Function(Map<String, dynamic>) parse,
+    T fallback,
+  ) async {
+    final raw = await _prefs.getString(key);
+    if (raw == null) return fallback;
+    try {
+      return parse(jsonDecode(raw) as Map<String, dynamic>);
+    } on Object {
+      return fallback;
+    }
+  }
 }

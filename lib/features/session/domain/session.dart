@@ -8,6 +8,7 @@ import '../../progress/domain/progress.dart';
 class Session {
   Session(List<Exercise> exercises, {this.xpRules = const XpRules()})
     : _queue = [...exercises],
+      played = List.unmodifiable(exercises),
       total = exercises.length;
 
   final XpRules xpRules;
@@ -16,6 +17,9 @@ class Session {
 
   /// Results of the first attempt of each exercise, for spaced repetition.
   final Map<String, bool> firstAttempts = {};
+
+  /// The exercises of the session, in their first order.
+  final List<Exercise> played;
 
   final int total;
   int combo = 0;

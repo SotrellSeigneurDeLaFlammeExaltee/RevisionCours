@@ -81,10 +81,12 @@ class _FillBlankViewState extends State<FillBlankView> {
                 icon: const Icon(Icons.backspace_outlined),
                 label: const Text('Effacer'),
               ),
-              const Spacer(),
-              FilledButton(
-                onPressed: _picked.length == _blanks ? _check : null,
-                child: const Text('Valider'),
+              const SizedBox(width: 12),
+              Expanded(
+                child: FilledButton(
+                  onPressed: _picked.length == _blanks ? _check : null,
+                  child: const Text('Valider'),
+                ),
               ),
             ],
           ),

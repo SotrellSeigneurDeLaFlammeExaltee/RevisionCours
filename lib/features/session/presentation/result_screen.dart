@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/providers.dart';
 import '../../../core/theme.dart';
+import '../../insights/domain/insights.dart';
+import '../../insights/presentation/report_widgets.dart';
 import '../../progress/domain/progress.dart';
 import '../domain/session.dart';
 
@@ -32,13 +34,9 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
 
   Future<void> _finish() async {
     setState(() => _saving = true);
-    final now = ref.read(clockProvider)();
     await ref
-        .read(reviewRecorderProvider)
-        .record(widget.session.firstAttempts, now);
-    await ref
-        .read(progressProvider.notifier)
-        .completeSession(_baseXp + (_chestXp ?? 0));
+        .read(sessionSaverProvider)
+        .save(widget.session.firstAttempts, _baseXp + (_chestXp ?? 0));
     if (mounted) Navigator.of(context).pop();
   }
 
@@ -52,23 +50,37 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
           padding: const EdgeInsets.all(24),
           child: Column(
             children: [
-              const Spacer(),
-              TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0, end: 1),
-                duration: const Duration(milliseconds: 700),
-                curve: Curves.elasticOut,
-                builder: (context, v, child) =>
-                    Transform.scale(scale: v, child: child),
-                child: const Text('🦊', style: TextStyle(fontSize: 96)),
+              Expanded(
+                child: ListView(
+                  children: [
+                    TweenAnimationBuilder<double>(
+                      tween: Tween(begin: 0, end: 1),
+                      duration: const Duration(milliseconds: 700),
+                      curve: Curves.elasticOut,
+                      builder: (context, v, child) =>
+                          Transform.scale(scale: v, child: child),
+                      child: const Center(
+                        child: Text('🦊', style: TextStyle(fontSize: 96)),
+                      ),
+                    ),
+                    Center(
+                      child: Text(
+                        'Session terminée !',
+                        style: theme.textTheme.headlineMedium,
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    _Stat('Bonnes réponses', '${s.correctCount} / ${s.total}'),
+                    _Stat('Meilleur combo', '🔥 ${s.bestCombo}'),
+                    _Stat('XP gagnés', '+$_baseXp'),
+                    const SizedBox(height: 24),
+                    _Chest(xp: _chestXp, onOpen: _openChest),
+                    const SizedBox(height: 24),
+                    ReportCard(SessionReport.of(s.played, s.firstAttempts)),
+                  ],
+                ),
               ),
-              Text('Session terminée !', style: theme.textTheme.headlineMedium),
-              const SizedBox(height: 24),
-              _Stat('Bonnes réponses', '${s.correctCount} / ${s.total}'),
-              _Stat('Meilleur combo', '🔥 ${s.bestCombo}'),
-              _Stat('XP gagnés', '+$_baseXp'),
-              const SizedBox(height: 24),
-              _Chest(xp: _chestXp, onOpen: _openChest),
-              const Spacer(),
+              const SizedBox(height: 12),
               FilledButton(
                 onPressed: _saving
                     ? null

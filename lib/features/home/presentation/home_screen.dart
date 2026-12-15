@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,43 +6,17 @@ import '../../../core/theme.dart';
 import '../../content/domain/content_pack.dart';
 import '../../progress/domain/progress.dart';
 import '../../lessons/presentation/subject_screen.dart';
-import '../../review/domain/memory.dart';
-import '../../session/presentation/session_screen.dart';
+import '../../insights/domain/insights.dart';
+import 'launcher.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
-
-  Future<void> _start(
-    BuildContext context,
-    WidgetRef ref, {
-    String? subjectId,
-    String? notion,
-  }) async {
-    final pack = await ref.read(contentPackProvider.future);
-    final cards = await ref.read(localStoreProvider).loadAll();
-    final generators = ref.read(generatorsProvider);
-    final random = Random();
-    final planned = SessionPlanner().plan(
-      pool: pack.exercises,
-      cards: cards,
-      now: ref.read(clockProvider)(),
-      subjectId: subjectId,
-      notion: notion,
-    );
-    // Generated exercises get new values every time they are played.
-    final exercises = [for (final e in planned) generators.refresh(e, random)];
-    if (exercises.isEmpty || !context.mounted) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => SessionScreen(exercises: exercises),
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressProvider);
     final pack = ref.watch(contentPackProvider);
+    final launcher = Launcher(context, ref);
     return Scaffold(
       body: SafeArea(
         child: switch ((progress, pack)) {
@@ -52,8 +24,9 @@ class HomeScreen extends ConsumerWidget {
             progress: p,
             pack: c,
             now: ref.watch(clockProvider)(),
-            onStart: ({subjectId, notion}) =>
-                _start(context, ref, subjectId: subjectId, notion: notion),
+            launcher: launcher,
+            mistakes: ref.watch(mistakesProvider).value?.length ?? 0,
+            exams: ref.watch(examsProvider).value ?? const ExamCalendar(),
           ),
           (AsyncError(:final error), _) ||
           (_, AsyncError(:final error)) => Center(child: Text('Oups : $error')),
@@ -69,13 +42,17 @@ class _Home extends StatelessWidget {
     required this.progress,
     required this.pack,
     required this.now,
-    required this.onStart,
+    required this.launcher,
+    required this.mistakes,
+    required this.exams,
   });
 
   final Progress progress;
   final ContentPack pack;
   final DateTime now;
-  final StartSession onStart;
+  final Launcher launcher;
+  final int mistakes;
+  final ExamCalendar exams;
 
   @override
   Widget build(BuildContext context) {
@@ -89,8 +66,14 @@ class _Home extends StatelessWidget {
         const SizedBox(height: 24),
         _Mascot(message: _mascotLine(status, streak)),
         const SizedBox(height: 24),
+        if (exams.focus(now) case final focus?)
+          _ExamBanner(
+            subject: pack.subject(focus.subjectId),
+            days: focus.days,
+            onExam: launcher.exam,
+          ),
         FilledButton.icon(
-          onPressed: onStart,
+          onPressed: launcher.session,
           icon: const Icon(Icons.bolt),
           label: Text(
             status == StreakStatus.safe
@@ -98,6 +81,14 @@ class _Home extends StatelessWidget {
                 : 'Session du jour',
           ),
         ),
+        if (mistakes > 0) ...[
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: launcher.mistakes,
+            icon: const Icon(Icons.menu_book_outlined),
+            label: Text('Carnet d\'erreurs · $mistakes à revoir'),
+          ),
+        ],
         const SizedBox(height: 28),
         Text(
           'Matières et fiches',
@@ -110,8 +101,12 @@ class _Home extends StatelessWidget {
             lessons: pack.lessonsOf(s.id).length,
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
-                builder: (_) =>
-                    SubjectScreen(subject: s, pack: pack, onStart: onStart),
+                builder: (_) => SubjectScreen(
+                  subject: s,
+                  pack: pack,
+                  onStart: launcher.session,
+                  onExam: () => launcher.exam(s),
+                ),
               ),
             ),
           ),
@@ -250,6 +245,55 @@ class _SubjectTile extends StatelessWidget {
               : '${subject.id} · $lessons fiche${lessons > 1 ? 's' : ''}',
         ),
         trailing: const Icon(Icons.chevron_right),
+      ),
+    );
+  }
+}
+
+/// Shown when an exam is less than a week away.
+class _ExamBanner extends StatelessWidget {
+  const _ExamBanner({
+    required this.subject,
+    required this.days,
+    required this.onExam,
+  });
+
+  final Subject? subject;
+  final int days;
+  final Future<void> Function(Subject) onExam;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = subject;
+    if (s == null) return const SizedBox.shrink();
+    final when = switch (days) {
+      0 => 'aujourd\'hui',
+      1 => 'demain',
+      _ => 'dans $days jours',
+    };
+    return Card(
+      margin: const EdgeInsets.only(bottom: 16),
+      color: RevizzColors.gold.withValues(alpha: 0.18),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '🎯 Contrôle de ${s.name} $when',
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              'Tes sessions du jour se concentrent sur cette matière.',
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton(
+              onPressed: () => onExam(s),
+              child: const Text('Mini-contrôle chronométré'),
+            ),
+          ],
+        ),
       ),
     );
   }

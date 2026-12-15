@@ -36,6 +36,9 @@ class SessionPlanner {
 
   static const defaultSize = 10;
 
+  /// Share of a session given to a subject whose exam is near.
+  static const focusShare = 0.6;
+
   final Random _random;
 
   List<Exercise> plan({
@@ -44,8 +47,30 @@ class SessionPlanner {
     required DateTime now,
     String? subjectId,
     String? notion,
+    String? focusSubjectId,
     int size = defaultSize,
   }) {
+    if (focusSubjectId != null && subjectId == null && notion == null) {
+      // Before an exam: most of the session on its subject, the rest as usual.
+      final focused = plan(
+        pool: pool,
+        cards: cards,
+        now: now,
+        subjectId: focusSubjectId,
+        size: (size * focusShare).ceil(),
+      );
+      final taken = {for (final e in focused) e.id};
+      final rest = plan(
+        pool: [
+          for (final e in pool)
+            if (!taken.contains(e.id)) e,
+        ],
+        cards: cards,
+        now: now,
+        size: size - focused.length,
+      );
+      return [...focused, ...rest]..shuffle(_random);
+    }
     final candidates = [
       for (final e in pool)
         if ((subjectId == null || e.subjectId == subjectId) &&
