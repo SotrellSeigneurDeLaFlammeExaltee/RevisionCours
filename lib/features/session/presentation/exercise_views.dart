@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme.dart';
@@ -48,6 +50,12 @@ class McqView extends StatefulWidget {
 }
 
 class _McqViewState extends State<McqView> {
+  /// Choices are shown in a random order, so the answer's position
+  /// in the pack never becomes a clue.
+  late final List<int> _order = List.generate(
+    widget.exercise.choices.length,
+    (i) => i,
+  )..shuffle(Random());
   int? _picked;
 
   void _pick(int index) {
@@ -64,7 +72,7 @@ class _McqViewState extends State<McqView> {
       diagram: e.diagram,
       code: e.code,
       answers: [
-        for (var i = 0; i < e.choices.length; i++)
+        for (final i in _order)
           AnswerTile(
             label: e.choices[i],
             state: _stateOf(i),

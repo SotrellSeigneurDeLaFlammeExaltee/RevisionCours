@@ -8,6 +8,10 @@ Session du jour ou par matière, QCM et vrai/faux, répétition espacée (FSRS),
 - Questions avec extrait de code, exercice « remettre dans l'ordre ».
 - R3.01 Développement web : 12 fiches, 91 exercices.
 
+## v0.2.0 — Tous les cours du S3 ✅
+- 14 matières, 88 fiches, 680 exercices : R3.01 (dont Yasmf), R3.02, R3.03, R3.04, R3.06, R3.07 SQL, R3.08, R3.09, R3.10, R3.12, R3.13, R3.14, SAE S3.01, Droit du numérique.
+- Choix des QCM mélangés à l'affichage.
+
 ## M2 — Rester accroché
 - Notification quotidienne à heure choisie + alerte du soir « série en danger ».
 - Widget Android : flamme, objectif du jour, module en cours.

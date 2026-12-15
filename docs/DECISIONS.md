@@ -41,3 +41,8 @@ Journal court des choix structurants. Une ligne = une décision, avec le pourquo
 - Un exercice peut porter un champ `code` (affiché en bloc). Nouveau type `order` : lignes à remettre dans l'ordre (3 à 8).
 - Le contenu d'une matière est généré par un script versionné (`tool/content/`) : on régénère au lieu d'éditer le JSON à la main.
 - Le pack est décodé à partir des octets : `loadString` confie les gros fichiers à un isolate, ce qui bloque les tests de widgets.
+
+## Toutes les matières du S3 (15/12/2026, v0.2.0)
+- Un script par matière dans `tool/content/` (`kit.py` en commun). Chaque script remplace sa matière dans le pack et rien d'autre.
+- Les exercices écrits avant les scripts (R3.03, R3.04, R3.10) sont gardés (`keep_legacy`) pour ne pas perdre leur historique de révision. Une fiche peut reprendre la notion exacte d'exercices existants (`notion=`).
+- Les choix des QCM sont mélangés à l'affichage : la position de la bonne réponse dans le pack ne doit jamais servir d'indice.

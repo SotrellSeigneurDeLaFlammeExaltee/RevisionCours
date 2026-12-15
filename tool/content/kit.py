@@ -27,8 +27,9 @@ class Kit:
         self.prefix = _slug(subject_id, 8)
         self.lessons, self.exercises, self._count = [], [], {}
 
-    def lesson(self, lid, title, sections):
-        notion = f"{self.subject['id']} · {title}"
+    def lesson(self, lid, title, sections, notion=None):
+        """Déclare une fiche ; `notion` sert à la relier à des exercices existants."""
+        notion = notion or f"{self.subject['id']} · {title}"
         self.lessons.append({"id": lid, "subject": self.subject["id"], "title": title,
                              "notion": notion, "sections": sections})
         return notion
@@ -59,12 +60,23 @@ class Kit:
         e.update(prompt=prompt, lines=lines)
         self.exercises.append(e)
 
-    def write(self, path="content/pack.json", version=None):
+    def write(self, path="content/pack.json", version=None, keep_legacy=False):
+        """Remplace la matière dans le pack.
+
+        keep_legacy garde les exercices écrits avant les scripts (notion sans
+        le préfixe « <matière> · »), pour ne pas perdre leur historique de révision.
+        """
         sid = self.subject["id"]
         with open(path, encoding="utf-8") as f:
             pack = json.load(f)
+
+        def kept(e):
+            if e["subject"] != sid:
+                return True
+            return keep_legacy and not e["notion"].startswith(f"{sid} · ")
+
         pack["subjects"] = [s for s in pack["subjects"] if s["id"] != sid] + [self.subject]
-        pack["exercises"] = [e for e in pack["exercises"] if e["subject"] != sid] + self.exercises
+        pack["exercises"] = [e for e in pack["exercises"] if kept(e)] + self.exercises
         pack["lessons"] = [l for l in pack.get("lessons", []) if l["subject"] != sid] + self.lessons
         if version:
             pack["version"] = version
