@@ -4,60 +4,11 @@ Contenu reformulé (programme PHP serveur classique : HTTP, formulaires,
 sessions, cookies, sécurité, PDO, MVC). Lancer depuis la racine du repo :
     python3 tool/content/r301_web.py
 """
-import json
-import unicodedata
 
-SUBJECT = {"id": "R3.01", "name": "Développement web", "color": "#10B981"}
-lessons, exercises = [], []
-_count = {}
+from kit import Kit, sec
 
-
-def lesson(lid, title, sections):
-    notion = f"R3.01 · {title}"
-    lessons.append({"id": lid, "subject": "R3.01", "title": title,
-                    "notion": notion, "sections": sections})
-    return notion
-
-
-def sec(heading, text="", code=None, diagram=None):
-    s = {"heading": heading, "text": text}
-    if code:
-        s["code"] = code
-    if diagram:
-        s["diagram"] = diagram
-    return s
-
-
-def _base(notion, kind, explanation, code, diagram):
-    key = notion.split("· ")[1]
-    _count[key] = _count.get(key, 0) + 1
-    ascii_key = unicodedata.normalize("NFKD", key).encode("ascii", "ignore").decode()
-    slug = "".join(c for c in ascii_key.lower() if c.isalnum())[:12]
-    e = {"id": f"r301-{slug}-{_count[key]}", "type": kind, "subject": "R3.01",
-         "notion": notion, "explanation": explanation}
-    if code:
-        e["code"] = code
-    if diagram:
-        e["diagram"] = diagram
-    return e
-
-
-def mcq(n, question, choices, answer, explanation, code=None, diagram=None):
-    e = _base(n, "mcq", explanation, code, diagram)
-    e.update(question=question, choices=choices, answer=answer)
-    exercises.append(e)
-
-
-def tf(n, statement, answer, explanation, code=None, diagram=None):
-    e = _base(n, "true_false", explanation, code, diagram)
-    e.update(statement=statement, answer=answer)
-    exercises.append(e)
-
-
-def order(n, prompt, lines, explanation, diagram=None):
-    e = _base(n, "order", explanation, None, diagram)
-    e.update(prompt=prompt, lines=lines)
-    exercises.append(e)
+K = Kit("R3.01", "Développement web", "#10B981")
+lesson, mcq, tf, order = K.lesson, K.mcq, K.tf, K.order
 
 
 # 1 ─────────────────────────────────────────────────────────────── HTTP
@@ -147,6 +98,12 @@ mcq(n, "`explode(',', 'a,b,c')` renvoie…", ["la chaîne 'abc'", "le tableau ['
 mcq(n, "Qu'affiche ce code ?", ["5", "6", "56", "Une erreur"], 0,
     "$i++ renvoie la valeur AVANT l'incrémentation ; ++$i renverrait 6.",
     code="$i = 5;\necho $i++;")
+mcq(n, "Que vaut `$a` après ces lignes ?", ["5", "6", "Une erreur", "null"], 1,
+    "Le & passe la variable par référence : la fonction modifie celle de l'appelant (vu en TP2 et dans verifUtilisateur du TP8).",
+    code="function plusUn(&$x) { $x++; }\n$a = 5;\nplusUn($a);")
+mcq(n, "Et sans le & ?", ["5", "6", "Une erreur", "null"], 0,
+    "Par défaut, PHP passe une copie : $a reste à 5.",
+    code="function plusUn($x) { $x++; }\n$a = 5;\nplusUn($a);")
 mcq(n, "Le fichier `connexion.php` n'existe pas. Quelle instruction arrête le script ?",
     ["include 'connexion.php';", "require 'connexion.php';"], 1,
     "require produit une erreur fatale, include un simple avertissement.")
@@ -204,6 +161,9 @@ mcq(n, "Pour savoir si la page reçoit un formulaire envoyé en POST :",
     ["if ($_POST)", "if ($_SERVER['REQUEST_METHOD'] === 'POST')",
      "if (isset($_GET))", "if (POST)"], 1,
     "C'est le test le plus clair : il dit exactement « le formulaire a été envoyé ».")
+mcq(n, "Pour que la liste déroulante garde le choix après envoi, on ajoute à la bonne option…",
+    ["checked", "selected", "value", "required"], 1,
+    "Comme dans les TP3-TP4 (MEDILOG) : if ($_POST['var1'] == $num) echo 'selected'.")
 mcq(n, "Un formulaire sans attribut action est envoyé…", ["nulle part", "à index.php",
     "à la page elle-même", "au serveur de la base"], 2,
     "Pratique pour afficher et traiter le formulaire dans un même script.")
@@ -418,8 +378,9 @@ n = lesson("web-secu", "Sécurité", [
              "// CORRECT\n$stmt = $pdo->prepare('SELECT * FROM users WHERE login = ?');\n"
              "$stmt->execute([$login]);"),
     sec("Mots de passe",
-        "Jamais en clair, jamais `md5`/`sha1`. À l'inscription `password_hash`, à la "
-        "connexion `password_verify`. Colonne `VARCHAR(255)`.",
+        "Jamais en clair, jamais `md5`/`sha1` (le TP8 de MEDILOG utilise `md5` : à ne pas "
+        "reproduire en vrai). À l'inscription `password_hash`, à la connexion `password_verify`. "
+        "Colonne `VARCHAR(255)`.",
         code="$hash = password_hash($mdp, PASSWORD_DEFAULT);\n"
              "if (password_verify($saisi, $user['mdp_hash'])) { /* ok */ }"),
     sec("CSRF",
@@ -518,6 +479,41 @@ order(n, "Écris le traitement d'une connexion.",
        "    session_regenerate_id(true);", "    $_SESSION['user_id'] = $user['id'];", "}"],
       "Chercher l'utilisateur, vérifier le hash, régénérer l'id puis ranger en session.")
 
+# 9b ───────────────────────────────────────────── recherche multicritère
+n = lesson("web-multi", "Recherche multicritère", [
+    sec("Le principe (MEDILOG, TP6)",
+        "La clause `WHERE` dépend des critères remplis. On ajoute un **morceau de SQL écrit "
+        "par le développeur** et la **valeur** correspondante seulement si le critère est "
+        "rempli. Les valeurs passent toujours par `?`.",
+        code="$sql = 'SELECT Id, Designation, Type, Labo FROM medicaments';\n$criteres = '';\n$valeurs = [];\n"
+             "if ($motRech != '') {\n    $criteres .= ' WHERE Designation LIKE ?';\n    $valeurs[] = '%' . $motRech . '%';\n}\n"
+             "if ($typeRech != 'TOUS') {\n    $criteres .= ($criteres != '' ? ' AND' : ' WHERE') . ' Type = ?';\n"
+             "    $valeurs[] = $typeRech;\n}\n$stmt = $cnx->prepare($sql . $criteres . ' ORDER BY Designation');\n$stmt->execute($valeurs);"),
+    sec("Tri choisi par l'utilisateur",
+        "On ne met **jamais** un nom de colonne venu de l'URL dans la requête : un `switch` sur "
+        "un code (`DU`, `DD`…) choisit un `ORDER BY` écrit en dur."),
+    sec("Listes déroulantes depuis la base",
+        "`SELECT DISTINCT Labo FROM medicaments ORDER BY Labo`, puis un `foreach` qui écrit les "
+        "`<option>`, avec une option `TOUS` en tête."),
+])
+mcq(n, "Seul le type est choisi (pas de mot). Quelle requête est construite ?",
+    ["... medicaments AND Type = ?", "... medicaments WHERE Type = ?", "... medicaments WHERE AND Type = ?", "... medicaments"], 1,
+    "Le premier critère rempli commence par WHERE, les suivants par AND.",
+    code="$criteres .= ($criteres != '' ? ' AND' : ' WHERE') . ' Type = ?';")
+mcq(n, "Où mettre les `%` d'une recherche « contient » ?", ["Dans le SQL : LIKE '%?%'",
+    "Dans la valeur : '%' . $mot . '%'", "Nulle part", "Dans un cookie"], 1, "Le ? reçoit la valeur complète.")
+mcq(n, "Pour trier selon la colonne cliquée par l'utilisateur :", ["ORDER BY ? avec la colonne en paramètre",
+    "concaténer $_GET['tri'] dans la requête", "un switch sur un code qui choisit un ORDER BY écrit en dur", "trier en JavaScript"], 2,
+    "Un marqueur ne peut pas remplacer un nom de colonne, et concaténer l'URL ouvre une injection.")
+mcq(n, "Que contient `$valeurs` si mot = 'dol' et type = 'TOUS' ?", ["['dol']", "['%dol%']", "['%dol%', 'TOUS']", "[]"], 1,
+    "Le type TOUS n'ajoute aucun critère.",
+    code="if ($motRech != '') { $valeurs[] = '%' . $motRech . '%'; }\nif ($typeRech != 'TOUS') { $valeurs[] = $typeRech; }")
+order(n, "Construis la recherche multicritère.",
+      ["$criteres = ''; $valeurs = [];", "if ($motRech != '') { $criteres .= ' WHERE Designation LIKE ?'; $valeurs[] = '%' . $motRech . '%'; }",
+       "$stmt = $cnx->prepare($sql . $criteres . ' ORDER BY Designation');", "$stmt->execute($valeurs);",
+       "foreach ($stmt->fetchAll() as $m) { /* afficher */ }"],
+      "Construire critères et valeurs, préparer, exécuter, afficher.")
+
 # 10 ──────────────────────────────────────────────────────────── upload
 n = lesson("web-upload", "Envoi de fichiers", [
     sec("Le formulaire",
@@ -548,44 +544,223 @@ mcq(n, "Où PHP place-t-il le fichier pendant le traitement ?", ["$_FILES['photo
     "$_FILES['photo']['tmp_name']", "$_POST['photo']", "uploads/"], 1,
     "C'est un fichier temporaire, supprimé à la fin du script si on ne le déplace pas.")
 
-# 11 ──────────────────────────────────────────────────────────────── MVC
-n = lesson("web-mvc", "Architecture MVC", [
-    sec("Trois rôles",
-        "**Modèle** : les données et les règles (requêtes PDO, calculs). **Vue** : "
-        "l'affichage HTML, sans requête SQL. **Contrôleur** : reçoit la requête, "
-        "appelle le modèle, choisit la vue et lui passe les données.",
+# 11 ─────────────────────────────────────────────── MVC et YASMF (M. Palosse)
+n = lesson("web-mvc", "MVC et Yasmf : vue d'ensemble", [
+    sec("Trois rôles, plus un routeur",
+        "**Modèle** : les données et les règles métier, l'accès à la base. **Vue** : "
+        "l'affichage. **Contrôleur** : lit la requête, appelle le modèle, choisit la vue.\n\n"
+        "En web, on ajoute un **routeur** : un point d'entrée unique (`index.php`) qui "
+        "reçoit chaque requête et l'envoie au bon contrôleur. Le cours parle de « 3 + 1 » niveaux.",
         diagram="mvc"),
-    sec("Contrôleur frontal",
-        "Toutes les requêtes passent par **un seul point d'entrée** (`index.php`), qui "
-        "lit par exemple `controller` et `action` dans l'URL et appelle la bonne "
-        "méthode. Avantages : un seul endroit pour la session, la connexion, la "
-        "sécurité.",
-        code="// index.php?controller=produits&action=liste\n"
-             "$action = $_GET['action'] ?? 'liste';\n$ctrl = new ProduitsController($pdo);\n"
-             "$vue = $ctrl->$action();   // en vrai : vérifier que l'action est autorisée"),
-    sec("Pourquoi ?",
-        "Séparer les responsabilités : on change le HTML sans toucher au SQL, on teste "
-        "le modèle sans navigateur, plusieurs personnes travaillent en parallèle. "
-        "Les spécificités du framework vu en cours (YASMF) sont dans tes supports."),
+    sec("Dans Yasmf",
+        "Yasmf (*Yet Another Simple MVC Framework*, de Franck Silvestre) range chaque rôle "
+        "dans un dossier : `services/` = modèle, `views/` = vues, `controllers/` = "
+        "contrôleurs, et `application/DefaultComponentFactory.php` = la fabrique propre à "
+        "l'appli. Les classes du framework : `Router`, `HttpHelper`, `DataSource`, `View`, "
+        "`ComponentFactory`.",
+        code="mon_appli/\n├─ application/DefaultComponentFactory.php\n├─ controllers/HomeController.php\n"
+             "├─ services/UsersService.php\n├─ views/all_users.php\n├─ lib/vendor/autoload.php\n└─ index.php"),
+    sec("Namespaces et autoload",
+        "Le **namespace** suit le dossier (`controllers\\\\HomeController`). On importe avec "
+        "`use`. L'autoload de **Composer** charge le bon fichier tout seul : un `use` oublié "
+        "donne « classe introuvable »."),
+    sec("Signes d'une mauvaise conception",
+        "Du SQL ou un objet `PDO` manipulé dans un contrôleur. Un seul fichier qui lit "
+        "`$_POST`, fait la requête et affiche le HTML. Une vue qui fait des requêtes. C'est "
+        "exactement ce qu'il fallait corriger dans le projet **Mezabi MVC**."),
 ])
-mcq(n, "Dans MVC, qui exécute les requêtes SQL ?", ["La vue", "Le modèle", "Le contrôleur frontal",
-    "Le navigateur"], 1, "La vue ne fait qu'afficher ce qu'on lui donne.", diagram="mvc")
-mcq(n, "Le rôle du contrôleur :", ["Afficher le HTML", "Stocker les données",
-    "Recevoir la requête, appeler le modèle, choisir la vue", "Hacher les mots de passe"], 2,
-    "C'est le chef d'orchestre.")
-tf(n, "Une vue peut contenir des requêtes SQL si c'est plus pratique.", False,
-   "Ça casse la séparation des rôles : le SQL reste dans le modèle.")
-mcq(n, "Un contrôleur frontal, c'est…", ["un contrôleur par page",
-    "un point d'entrée unique qui aiguille toutes les requêtes", "un pare-feu", "une vue spéciale"], 1,
-    "Souvent index.php, avec controller et action dans l'URL.")
-mcq(n, "Avantage principal de MVC :", ["Le site est plus rapide", "Séparer données, logique et affichage",
-    "Plus besoin de base", "Plus besoin de sessions"], 1,
-    "On modifie une couche sans casser les autres.")
-order(n, "Remets dans l'ordre le traitement d'une requête en MVC.",
-      ["Le contrôleur frontal reçoit la requête", "Il appelle l'action du bon contrôleur",
-       "Le contrôleur demande les données au modèle", "Le modèle interroge la base avec PDO",
-       "Le contrôleur passe les données à la vue", "La vue produit le HTML"],
-      "Requête → contrôleur → modèle → contrôleur → vue.", diagram="mvc")
+mcq(n, "Dans Yasmf, quel dossier joue le rôle du **modèle** ?", ["controllers/", "views/",
+    "services/", "application/"], 2, "Les services exécutent les requêtes SQL.", diagram="mvc")
+mcq(n, "Le « + 1 » des « 3 + 1 niveaux » du MVC web, c'est…", ["la base de données", "le routeur",
+    "le CSS", "la session"], 1, "Point d'entrée unique qui aiguille chaque requête.")
+mcq(n, "Que signifie Yasmf ?", ["Yet Another Simple MVC Framework", "Your Application Server MVC Factory",
+    "Yet Another Symfony Mini Fork", "Your Advanced SQL Model Framework"], 0, "Un mini-framework pédagogique écrit par Franck Silvestre.")
+mcq(n, "Ce contrôleur est mal conçu. Pourquoi ?", ["Il renvoie une View",
+    "Il contient du SQL : c'est le rôle du service", "Il est dans un namespace", "Il reçoit un PDO"], 1,
+    "Défaut repéré dans Mezabi : le SQL doit partir dans un service.",
+    code="public function index(PDO $pdo): View {\n    $stmt = $pdo->query('SELECT * FROM categories');\n"
+         "    $view = new View('views/home');\n    $view->setVar('stmt', $stmt);\n    return $view;\n}")
+mcq(n, "Erreur « Class \"controllers\\\\HomeController\" not found ». Cause la plus probable ?",
+    ["Une faute dans le SQL", "Un use ou un namespace manquant / incorrect", "La session n'est pas démarrée",
+     "Le CSS est absent"], 1, "Le namespace doit suivre le dossier et chaque classe utilisée doit être importée.")
+tf(n, "Dans une vue Yasmf, on peut faire une requête SQL si on a besoin d'une donnée de plus.", False,
+   "La vue affiche ce qu'on lui passe : la donnée doit venir du service, via le contrôleur.")
+
+n = lesson("web-yasmf-cycle", "Yasmf : cycle d'une requête", [
+    sec("Les 6 étapes",
+        "1. **`index.php`** reçoit toutes les requêtes : autoload, `DataSource`, `Router` "
+        "avec la fabrique, puis `route()`.\n\n"
+        "2. Le **routeur** lit `controller` et `action` avec `HttpHelper::getParam` "
+        "(défauts : `Home` et `index`).\n\n"
+        "3. La **fabrique** crée le contrôleur (`buildControllerByName`), déjà muni de son service.\n\n"
+        "4. Le routeur **appelle l'action** : `$controller->$action($pdo)`.\n\n"
+        "5. Le **contrôleur** demande les données au service et remplit une `View` avec `setVar`.\n\n"
+        "6. Le routeur appelle **`render()`** : la vue produit le HTML.",
+        diagram="mvc"),
+    sec("Le routeur",
+        "Il ne crée pas lui-même les contrôleurs : il délègue à la fabrique. Ajouter un "
+        "contrôleur ne demande donc pas de toucher au routeur.",
+        code="public function route(string $prefix = '', DataSource $dataSource = null): void {\n"
+             "    $controller = $this->createController();\n    $action = $this->createAction();\n"
+             "    if ($dataSource != null) {\n        $view = $controller->$action($dataSource->getPdo());\n"
+             "    } else {\n        $view = $controller->$action();\n    }\n    $view->render($prefix);\n}"),
+    sec("HttpHelper et DataSource",
+        "`HttpHelper::getParam('nom')` est **statique** : cherche dans `$_GET`, puis `$_POST`, "
+        "sinon renvoie `null` (type `?string`). On l'utilise avec `?:` pour une valeur par défaut.\n\n"
+        "`DataSource` garde hôte, port, base, utilisateur, mot de passe, encodage et fabrique "
+        "le `PDO` avec `getPdo()`. Le contrôleur ne voit jamais les identifiants.",
+        code="$name = HttpHelper::getParam('name') ?: 'no name';"),
+    sec("URL et formulaires",
+        "`?controller=Articles&action=index&code_categorie=3` appelle "
+        "`ArticlesController::index($pdo)`. Sans paramètre : `HomeController::index`. Dans un "
+        "formulaire, `controller` et `action` passent en champs cachés.",
+        code="<form action=\"index.php\" method=\"post\">\n  <input hidden name=\"controller\" value=\"HelloWorld\">\n"
+             "  <input hidden name=\"action\" value=\"sayHello\">\n  <input name=\"name\" type=\"text\">\n</form>"),
+])
+order(n, "Remets dans l'ordre le trajet d'une requête dans Yasmf.",
+      ["index.php crée la DataSource et le Router", "Le Router lit controller et action (HttpHelper)",
+       "La fabrique construit le contrôleur et son service", "Le Router appelle $controller->$action($pdo)",
+       "L'action interroge le service et remplit une View", "Le Router appelle render() sur la View"],
+      "index.php → Router → fabrique → action → service + View → render.", diagram="mvc")
+mcq(n, "URL `/mezabi/` sans paramètre : quelle action est appelée ?", ["ArticlesController::index",
+    "HomeController::index", "Router::route seulement", "Une erreur 404"], 1,
+    "Valeurs par défaut : controller = Home, action = index.")
+mcq(n, "`?controller=Articles&action=liste` appelle…", ["ArticlesController::index($pdo)",
+    "ArticlesController::liste($pdo)", "ListeController::articles($pdo)", "HomeController::liste($pdo)"], 1,
+    "Le routeur prend le contrôleur et l'action dans l'URL.")
+mcq(n, "Que fait `$controller->$action($pdo)` ?", ["Il appelle une méthode dont le nom est dans $action",
+    "Il crée un contrôleur", "Il exécute du SQL", "C'est une erreur de syntaxe"], 0,
+    "Appel dynamique : une action est une méthode publique du contrôleur.")
+mcq(n, "`HttpHelper::getParam('id')` quand ni `$_GET['id']` ni `$_POST['id']` n'existent :",
+    ["''", "0", "null", "une exception"], 2, "Son type de retour est ?string.")
+mcq(n, "Que vaut `$n` si le paramètre `name` est absent ?", ["null", "''", "'no name'", "false"], 2,
+    "?: (Elvis) prend la droite si la gauche est vide ou nulle.",
+    code="$n = HttpHelper::getParam('name') ?: 'no name';")
+mcq(n, "Le `::` dans `HttpHelper::getParam(...)` indique…", ["une méthode statique, appelée sur la classe",
+    "un namespace", "une constante", "un héritage"], 0, "Pas besoin de créer un objet HttpHelper.")
+mcq(n, "Qui fournit le `PDO` reçu par une action ?", ["Le contrôleur lui-même", "La vue",
+    "DataSource::getPdo(), appelé par le routeur", "HttpHelper"], 2,
+    "Les identifiants restent dans index.php / DataSource.")
+mcq(n, "Dans un formulaire Yasmf, comment choisir le contrôleur et l'action ?",
+    ["Avec l'attribut action du form uniquement", "Avec deux champs cachés controller et action",
+     "Avec un cookie", "Avec la session"], 1, "Le routeur les lit en GET ou en POST via HttpHelper.")
+tf(n, "Pour ajouter un nouveau contrôleur, il faut modifier la classe Router.", False,
+   "Le routeur délègue à la fabrique : c'est elle qu'on complète.")
+
+n = lesson("web-yasmf-ctrl", "Yasmf : contrôleurs et services", [
+    sec("Un contrôleur",
+        "Classe du namespace `controllers`. Chaque **méthode publique est une action** : "
+        "elle lit les paramètres, appelle le service, prépare une `View` et **la renvoie**. "
+        "Le service est **reçu dans le constructeur** (injection de dépendance) : le "
+        "contrôleur ne le crée pas.",
+        code="class HomeController {\n    private UsersService $usersService;\n\n"
+             "    public function __construct(UsersService $usersService) {\n"
+             "        $this->usersService = $usersService;\n    }\n\n"
+             "    public function index(PDO $pdo): View {\n"
+             "        $statusId = (int)HttpHelper::getParam('status_id') ?: 2;\n"
+             "        $stmt = $this->usersService->findUsersByStatus($pdo, $statusId);\n"
+             "        $view = new View('views/all_users');\n        $view->setVar('search_stmt', $stmt);\n"
+             "        return $view;\n    }\n}"),
+    sec("Un service (le modèle)",
+        "Classe du namespace `services`. Il **reçoit le `$pdo` en paramètre** (il ne crée pas "
+        "de connexion), utilise des **requêtes préparées** et renvoie le résultat. On nomme "
+        "les méthodes selon le métier (`findArticlesByCategorie`), pas selon l'écran.",
+        code="class UsersService {\n    public function findUsersByStatus(PDO $pdo, int $statusId): PDOStatement {\n"
+             "        $stmt = $pdo->prepare('SELECT id, username FROM users WHERE status_id = :id ORDER BY username');\n"
+             "        $stmt->execute(['id' => $statusId]);\n        return $stmt;   // la vue fera les fetch()\n    }\n}"),
+])
+mcq(n, "Qu'est-ce qu'une action dans Yasmf ?", ["Un fichier de vue", "Une méthode publique d'un contrôleur",
+    "Un paramètre de la DataSource", "Une requête SQL"], 1, "Le routeur l'appelle par son nom.")
+mcq(n, "Que doit **renvoyer** une action ?", ["Une chaîne HTML", "Un PDOStatement", "Une View", "Rien (void)"], 2,
+    "Le routeur appelle render() sur ce qu'elle renvoie : sans View, ça plante.")
+mcq(n, "Comment le contrôleur obtient-il son service ?", ["Il fait new UsersService() dans l'action",
+    "Il le reçoit dans son constructeur (injection de dépendance)", "Par une variable globale", "Par la session"], 1,
+    "C'est la fabrique qui construit et injecte le service.")
+mcq(n, "Le service reçoit-il le PDO ?", ["Non, il crée sa propre connexion", "Oui, en paramètre de sa méthode",
+    "Oui, par la session", "Non, il lit $_POST"], 1, "Une seule connexion, fournie par la DataSource.")
+mcq(n, "Quel nom de méthode de service est le plus conforme aux conseils du cours ?",
+    ["homeAction()", "findArticlesByCategorie()", "page2()", "doIt()"], 1, "On nomme selon le métier.")
+mcq(n, "Que manque-t-il à cette action ?", ["Un namespace", "return $view;", "Un echo", "Rien"], 1,
+    "Sans return, l'action renvoie null et render() échoue.",
+    code="public function index(PDO $pdo): View {\n    $view = new View('views/home');\n    $view->setVar('categories', $this->service->findAll($pdo));\n}")
+tf(n, "Pour respecter MVC, le service peut aussi générer le HTML du tableau.", False,
+   "L'affichage appartient à la vue.")
+order(n, "Écris une action qui affiche les articles d'une catégorie.",
+      ["public function index(PDO $pdo): View {",
+       "    $code = HttpHelper::getParam('code_categorie');",
+       "    $stmt = $this->mezabiService->findArticlesByCategorie($pdo, $code);",
+       "    $view = new View('views/all_articles');", "    $view->setVar('articles', $stmt);",
+       "    return $view;", "}"],
+      "Lire le paramètre, appeler le service, préparer la vue, la renvoyer.")
+
+n = lesson("web-yasmf-view", "Yasmf : vues", [
+    sec("La classe View",
+        "Un objet `View` connaît le chemin d'un fichier de vue (sans `.php`) et un tableau de "
+        "variables. `setVar` ajoute une variable et renvoie `$this` (on peut enchaîner).",
+        code="$view = new View('views/hello_you');\n$view->setVar('name', $name);\nreturn $view;"),
+    sec("render()",
+        "`extract($this->viewParams)` transforme `['name' => 'Léo']` en variable `$name`, puis "
+        "le fichier de vue est inclus avec `require_once`. **Le nom de la variable dans la vue "
+        "est la clé passée à `setVar`** : une faute de frappe donne une variable indéfinie."),
+    sec("Le fichier de vue",
+        "Du HTML avec un peu de PHP pour afficher : boucles, `echo`. Jamais de SQL. On échappe "
+        "ce qu'on affiche avec `htmlspecialchars`.",
+        code="<h1>Hello <?php echo htmlspecialchars($name) ?></h1>\n\n"
+             "<?php while ($row = $articles->fetch()) { ?>\n  <tr><td><?php echo htmlspecialchars($row['designation']) ?></td></tr>\n<?php } ?>"),
+])
+mcq(n, "`$view->setVar('categories', $stmt)` : dans le fichier de vue, la donnée s'appelle…",
+    ["$stmt", "$categories", "$view['categories']", "$this->categories"], 1,
+    "render() fait extract() : chaque clé devient une variable.")
+mcq(n, "Quelle fonction PHP transforme le tableau de variables en variables de la vue ?",
+    ["explode()", "extract()", "compact()", "include()"], 1, "extract(['name' => 'Léo']) crée $name.")
+mcq(n, "Notice « Undefined variable $article » dans la vue. Cause probable ?",
+    ["La base est vide", "setVar a été appelé avec une autre clé (ex. 'articles')", "Il manque session_start", "Le routeur est cassé"], 1,
+    "La clé de setVar doit être exactement le nom utilisé dans la vue.")
+mcq(n, "Le chemin passé à `new View(...)` s'écrit…", ["avec .php : 'views/home.php'", "sans .php : 'views/home'",
+    "avec le namespace", "avec l'URL complète"], 1, "render() ajoute .php lui-même.")
+tf(n, "`setVar` renvoie `$this`, donc on peut écrire `$view->setVar('a', 1)->setVar('b', 2);`.", True,
+   "Les appels s'enchaînent.")
+mcq(n, "Quelle ligne de vue est correcte et sûre ?", ["<?php $pdo->query(...) ?>",
+    "<td><?php echo htmlspecialchars($row['nom']) ?></td>", "<td><?php echo $_POST['nom'] ?></td>", "<?php require 'service.php' ?>"], 1,
+    "Une vue affiche les données reçues, échappées.")
+
+n = lesson("web-yasmf-factory", "Yasmf : la fabrique", [
+    sec("Le rôle de ComponentFactory",
+        "Interface du framework qui **construit contrôleurs et services à partir de leur nom**. "
+        "Chaque appli l'implémente dans `application/DefaultComponentFactory.php`. C'est le "
+        "patron **fabrique** : le routeur demande « Articles » sans savoir comment le construire.",
+        code="public function buildControllerByName(string $name): mixed {\n    return match ($name) {\n"
+             "        'Home'     => new HomeController($this->buildServiceByName('Mezabi')),\n"
+             "        'Articles' => new ArticlesController($this->buildServiceByName('Mezabi')),\n"
+             "        default    => throw new NoControllerAvailableForNameException($name)\n    };\n}"),
+    sec("Une seule instance du service",
+        "Le service est créé une seule fois par requête puis réutilisé (comme un singleton "
+        "local à la fabrique).",
+        code="private function buildMezabiService(): MezabiService {\n"
+             "    if ($this->mezabiService == null) {\n        $this->mezabiService = new MezabiService();\n    }\n"
+             "    return $this->mezabiService;\n}"),
+    sec("Checklist pour ajouter une fonctionnalité",
+        "1. Méthode dans le **service**. 2. **Contrôleur** (constructeur qui reçoit le service, "
+        "action qui renvoie une `View`). 3. **Vue**. 4. **Une ligne dans `buildControllerByName`**. "
+        "5. Le **`use`** en haut de la fabrique.\n\n"
+        "Oubli de l'étape 4 : `NoControllerAvailableForNameException`."),
+])
+mcq(n, "Tu as écrit EditCategorieController mais l'URL `?controller=EditCategorie` lève "
+    "NoControllerAvailableForNameException. Que manque-t-il ?",
+    ["Un fichier de vue", "La ligne 'EditCategorie' dans buildControllerByName", "Un session_start", "Un service"], 1,
+    "La fabrique ne connaît que les noms qu'on lui déclare.")
+mcq(n, "La fabrique Yasmf applique le patron…", ["Observateur", "Fabrique", "Décorateur", "Itérateur"], 1,
+    "Créer des objets sans que l'appelant connaisse leur classe concrète.")
+mcq(n, "Pourquoi `if ($this->mezabiService == null)` dans buildMezabiService ?",
+    ["Pour créer un service par contrôleur", "Pour ne créer qu'une seule instance par requête",
+     "Pour vider le cache", "Pour tester la base"], 1, "Les contrôleurs partagent le même service.")
+mcq(n, "En PHP 8, `match` …", ["est une boucle", "renvoie la valeur de la branche qui correspond",
+    "est une requête SQL", "remplace try/catch"], 1, "Comme un switch qui est une expression, comparaison stricte.")
+order(n, "Ajoute une fonctionnalité à une appli Yasmf : remets les étapes dans l'ordre.",
+      ["Écrire la méthode dans le service", "Écrire le contrôleur et son action qui renvoie une View",
+       "Écrire le fichier de vue", "Déclarer le contrôleur dans buildControllerByName", "Ajouter le use dans la fabrique"],
+      "Service, contrôleur, vue, fabrique, use.")
+tf(n, "Le routeur crée lui-même les contrôleurs avec `new`.", False, "Il délègue à la fabrique (buildControllerByName).")
 
 # 12 ──────────────────────────────────────────────────────── méthode TP
 n = lesson("web-tp", "Méthode TP noté", [
@@ -636,11 +811,4 @@ mcq(n, "Quelle ligne contient une faille ?", ["Ligne 1", "Ligne 2", "Ligne 3", "
          "$stmt->execute([$_GET['id']]);                              // 2\n"
          "echo 'Bonjour ' . $stmt->fetch()['nom'];                     // 3")
 
-# ─────────────────────────────────────────────────────────────── écriture
-pack = json.load(open("content/pack.json"))
-pack["subjects"] = [s for s in pack["subjects"] if s["id"] != "R3.01"] + [SUBJECT]
-pack["exercises"] = [e for e in pack["exercises"] if e["subject"] != "R3.01"] + exercises
-pack["lessons"] = [l for l in pack.get("lessons", []) if l["subject"] != "R3.01"] + lessons
-pack["version"] = "2026-12-15"
-json.dump(pack, open("content/pack.json", "w"), ensure_ascii=False, indent=1)
-print(len(lessons), "fiches,", len(exercises), "exercices R3.01")
+K.write(version="2026-12-15")

@@ -21,6 +21,11 @@
    "id": "R3.01",
    "name": "Développement web",
    "color": "#10B981"
+  },
+  {
+   "id": "R3.07",
+   "name": "SQL et programmation",
+   "color": "#F43F5E"
   }
  ],
  "exercises": [
@@ -1503,6 +1508,38 @@
    "type": "mcq",
    "subject": "R3.01",
    "notion": "R3.01 · Bases de PHP",
+   "explanation": "Le & passe la variable par référence : la fonction modifie celle de l'appelant (vu en TP2 et dans verifUtilisateur du TP8).",
+   "code": "function plusUn(&$x) { $x++; }\n$a = 5;\nplusUn($a);",
+   "question": "Que vaut `$a` après ces lignes ?",
+   "choices": [
+    "5",
+    "6",
+    "Une erreur",
+    "null"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-basesdephp-9",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Bases de PHP",
+   "explanation": "Par défaut, PHP passe une copie : $a reste à 5.",
+   "code": "function plusUn($x) { $x++; }\n$a = 5;\nplusUn($a);",
+   "question": "Et sans le & ?",
+   "choices": [
+    "5",
+    "6",
+    "Une erreur",
+    "null"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r301-basesdephp-10",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Bases de PHP",
    "explanation": "require produit une erreur fatale, include un simple avertissement.",
    "question": "Le fichier `connexion.php` n'existe pas. Quelle instruction arrête le script ?",
    "choices": [
@@ -1512,7 +1549,7 @@
    "answer": 1
   },
   {
-   "id": "r301-basesdephp-9",
+   "id": "r301-basesdephp-11",
    "type": "mcq",
    "subject": "R3.01",
    "notion": "R3.01 · Bases de PHP",
@@ -1527,7 +1564,7 @@
    "answer": 1
   },
   {
-   "id": "r301-basesdephp-10",
+   "id": "r301-basesdephp-12",
    "type": "mcq",
    "subject": "R3.01",
    "notion": "R3.01 · Bases de PHP",
@@ -1649,6 +1686,21 @@
    "type": "mcq",
    "subject": "R3.01",
    "notion": "R3.01 · Formulaires GET et POST",
+   "explanation": "Comme dans les TP3-TP4 (MEDILOG) : if ($_POST['var1'] == $num) echo 'selected'.",
+   "question": "Pour que la liste déroulante garde le choix après envoi, on ajoute à la bonne option…",
+   "choices": [
+    "checked",
+    "selected",
+    "value",
+    "required"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-formulairesg-9",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Formulaires GET et POST",
    "explanation": "Pratique pour afficher et traiter le formulaire dans un même script.",
    "question": "Un formulaire sans attribut action est envoyé…",
    "choices": [
@@ -1660,7 +1712,7 @@
    "answer": 2
   },
   {
-   "id": "r301-formulairesg-9",
+   "id": "r301-formulairesg-10",
    "type": "mcq",
    "subject": "R3.01",
    "notion": "R3.01 · Formulaires GET et POST",
@@ -1675,7 +1727,7 @@
    "answer": 1
   },
   {
-   "id": "r301-formulairesg-10",
+   "id": "r301-formulairesg-11",
    "type": "true_false",
    "subject": "R3.01",
    "notion": "R3.01 · Formulaires GET et POST",
@@ -2398,6 +2450,83 @@
    ]
   },
   {
+   "id": "r301-recherchemul-1",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Recherche multicritère",
+   "explanation": "Le premier critère rempli commence par WHERE, les suivants par AND.",
+   "code": "$criteres .= ($criteres != '' ? ' AND' : ' WHERE') . ' Type = ?';",
+   "question": "Seul le type est choisi (pas de mot). Quelle requête est construite ?",
+   "choices": [
+    "... medicaments AND Type = ?",
+    "... medicaments WHERE Type = ?",
+    "... medicaments WHERE AND Type = ?",
+    "... medicaments"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-recherchemul-2",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Recherche multicritère",
+   "explanation": "Le ? reçoit la valeur complète.",
+   "question": "Où mettre les `%` d'une recherche « contient » ?",
+   "choices": [
+    "Dans le SQL : LIKE '%?%'",
+    "Dans la valeur : '%' . $mot . '%'",
+    "Nulle part",
+    "Dans un cookie"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-recherchemul-3",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Recherche multicritère",
+   "explanation": "Un marqueur ne peut pas remplacer un nom de colonne, et concaténer l'URL ouvre une injection.",
+   "question": "Pour trier selon la colonne cliquée par l'utilisateur :",
+   "choices": [
+    "ORDER BY ? avec la colonne en paramètre",
+    "concaténer $_GET['tri'] dans la requête",
+    "un switch sur un code qui choisit un ORDER BY écrit en dur",
+    "trier en JavaScript"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "r301-recherchemul-4",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Recherche multicritère",
+   "explanation": "Le type TOUS n'ajoute aucun critère.",
+   "code": "if ($motRech != '') { $valeurs[] = '%' . $motRech . '%'; }\nif ($typeRech != 'TOUS') { $valeurs[] = $typeRech; }",
+   "question": "Que contient `$valeurs` si mot = 'dol' et type = 'TOUS' ?",
+   "choices": [
+    "['dol']",
+    "['%dol%']",
+    "['%dol%', 'TOUS']",
+    "[]"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-recherchemul-5",
+   "type": "order",
+   "subject": "R3.01",
+   "notion": "R3.01 · Recherche multicritère",
+   "explanation": "Construire critères et valeurs, préparer, exécuter, afficher.",
+   "prompt": "Construis la recherche multicritère.",
+   "lines": [
+    "$criteres = ''; $valeurs = [];",
+    "if ($motRech != '') { $criteres .= ' WHERE Designation LIKE ?'; $valeurs[] = '%' . $motRech . '%'; }",
+    "$stmt = $cnx->prepare($sql . $criteres . ' ORDER BY Designation');",
+    "$stmt->execute($valeurs);",
+    "foreach ($stmt->fetchAll() as $m) { /* afficher */ }"
+   ]
+  },
+  {
    "id": "r301-envoidefichi-1",
    "type": "mcq",
    "subject": "R3.01",
@@ -2453,91 +2582,522 @@
    "answer": 1
   },
   {
-   "id": "r301-architecture-1",
+   "id": "r301-mvcetyasmfvu-1",
    "type": "mcq",
    "subject": "R3.01",
-   "notion": "R3.01 · Architecture MVC",
-   "explanation": "La vue ne fait qu'afficher ce qu'on lui donne.",
+   "notion": "R3.01 · MVC et Yasmf : vue d'ensemble",
+   "explanation": "Les services exécutent les requêtes SQL.",
    "diagram": "mvc",
-   "question": "Dans MVC, qui exécute les requêtes SQL ?",
+   "question": "Dans Yasmf, quel dossier joue le rôle du **modèle** ?",
    "choices": [
-    "La vue",
-    "Le modèle",
-    "Le contrôleur frontal",
-    "Le navigateur"
-   ],
-   "answer": 1
-  },
-  {
-   "id": "r301-architecture-2",
-   "type": "mcq",
-   "subject": "R3.01",
-   "notion": "R3.01 · Architecture MVC",
-   "explanation": "C'est le chef d'orchestre.",
-   "question": "Le rôle du contrôleur :",
-   "choices": [
-    "Afficher le HTML",
-    "Stocker les données",
-    "Recevoir la requête, appeler le modèle, choisir la vue",
-    "Hacher les mots de passe"
+    "controllers/",
+    "views/",
+    "services/",
+    "application/"
    ],
    "answer": 2
   },
   {
-   "id": "r301-architecture-3",
+   "id": "r301-mvcetyasmfvu-2",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · MVC et Yasmf : vue d'ensemble",
+   "explanation": "Point d'entrée unique qui aiguille chaque requête.",
+   "question": "Le « + 1 » des « 3 + 1 niveaux » du MVC web, c'est…",
+   "choices": [
+    "la base de données",
+    "le routeur",
+    "le CSS",
+    "la session"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-mvcetyasmfvu-3",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · MVC et Yasmf : vue d'ensemble",
+   "explanation": "Un mini-framework pédagogique écrit par Franck Silvestre.",
+   "question": "Que signifie Yasmf ?",
+   "choices": [
+    "Yet Another Simple MVC Framework",
+    "Your Application Server MVC Factory",
+    "Yet Another Symfony Mini Fork",
+    "Your Advanced SQL Model Framework"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r301-mvcetyasmfvu-4",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · MVC et Yasmf : vue d'ensemble",
+   "explanation": "Défaut repéré dans Mezabi : le SQL doit partir dans un service.",
+   "code": "public function index(PDO $pdo): View {\n    $stmt = $pdo->query('SELECT * FROM categories');\n    $view = new View('views/home');\n    $view->setVar('stmt', $stmt);\n    return $view;\n}",
+   "question": "Ce contrôleur est mal conçu. Pourquoi ?",
+   "choices": [
+    "Il renvoie une View",
+    "Il contient du SQL : c'est le rôle du service",
+    "Il est dans un namespace",
+    "Il reçoit un PDO"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-mvcetyasmfvu-5",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · MVC et Yasmf : vue d'ensemble",
+   "explanation": "Le namespace doit suivre le dossier et chaque classe utilisée doit être importée.",
+   "question": "Erreur « Class \"controllers\\\\HomeController\" not found ». Cause la plus probable ?",
+   "choices": [
+    "Une faute dans le SQL",
+    "Un use ou un namespace manquant / incorrect",
+    "La session n'est pas démarrée",
+    "Le CSS est absent"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-mvcetyasmfvu-6",
    "type": "true_false",
    "subject": "R3.01",
-   "notion": "R3.01 · Architecture MVC",
-   "explanation": "Ça casse la séparation des rôles : le SQL reste dans le modèle.",
-   "statement": "Une vue peut contenir des requêtes SQL si c'est plus pratique.",
+   "notion": "R3.01 · MVC et Yasmf : vue d'ensemble",
+   "explanation": "La vue affiche ce qu'on lui passe : la donnée doit venir du service, via le contrôleur.",
+   "statement": "Dans une vue Yasmf, on peut faire une requête SQL si on a besoin d'une donnée de plus.",
    "answer": false
   },
   {
-   "id": "r301-architecture-4",
-   "type": "mcq",
-   "subject": "R3.01",
-   "notion": "R3.01 · Architecture MVC",
-   "explanation": "Souvent index.php, avec controller et action dans l'URL.",
-   "question": "Un contrôleur frontal, c'est…",
-   "choices": [
-    "un contrôleur par page",
-    "un point d'entrée unique qui aiguille toutes les requêtes",
-    "un pare-feu",
-    "une vue spéciale"
-   ],
-   "answer": 1
-  },
-  {
-   "id": "r301-architecture-5",
-   "type": "mcq",
-   "subject": "R3.01",
-   "notion": "R3.01 · Architecture MVC",
-   "explanation": "On modifie une couche sans casser les autres.",
-   "question": "Avantage principal de MVC :",
-   "choices": [
-    "Le site est plus rapide",
-    "Séparer données, logique et affichage",
-    "Plus besoin de base",
-    "Plus besoin de sessions"
-   ],
-   "answer": 1
-  },
-  {
-   "id": "r301-architecture-6",
+   "id": "r301-yasmfcycledu-1",
    "type": "order",
    "subject": "R3.01",
-   "notion": "R3.01 · Architecture MVC",
-   "explanation": "Requête → contrôleur → modèle → contrôleur → vue.",
+   "notion": "R3.01 · Yasmf : cycle d'une requête",
+   "explanation": "index.php → Router → fabrique → action → service + View → render.",
    "diagram": "mvc",
-   "prompt": "Remets dans l'ordre le traitement d'une requête en MVC.",
+   "prompt": "Remets dans l'ordre le trajet d'une requête dans Yasmf.",
    "lines": [
-    "Le contrôleur frontal reçoit la requête",
-    "Il appelle l'action du bon contrôleur",
-    "Le contrôleur demande les données au modèle",
-    "Le modèle interroge la base avec PDO",
-    "Le contrôleur passe les données à la vue",
-    "La vue produit le HTML"
+    "index.php crée la DataSource et le Router",
+    "Le Router lit controller et action (HttpHelper)",
+    "La fabrique construit le contrôleur et son service",
+    "Le Router appelle $controller->$action($pdo)",
+    "L'action interroge le service et remplit une View",
+    "Le Router appelle render() sur la View"
    ]
+  },
+  {
+   "id": "r301-yasmfcycledu-2",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : cycle d'une requête",
+   "explanation": "Valeurs par défaut : controller = Home, action = index.",
+   "question": "URL `/mezabi/` sans paramètre : quelle action est appelée ?",
+   "choices": [
+    "ArticlesController::index",
+    "HomeController::index",
+    "Router::route seulement",
+    "Une erreur 404"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-yasmfcycledu-3",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : cycle d'une requête",
+   "explanation": "Le routeur prend le contrôleur et l'action dans l'URL.",
+   "question": "`?controller=Articles&action=liste` appelle…",
+   "choices": [
+    "ArticlesController::index($pdo)",
+    "ArticlesController::liste($pdo)",
+    "ListeController::articles($pdo)",
+    "HomeController::liste($pdo)"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-yasmfcycledu-4",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : cycle d'une requête",
+   "explanation": "Appel dynamique : une action est une méthode publique du contrôleur.",
+   "question": "Que fait `$controller->$action($pdo)` ?",
+   "choices": [
+    "Il appelle une méthode dont le nom est dans $action",
+    "Il crée un contrôleur",
+    "Il exécute du SQL",
+    "C'est une erreur de syntaxe"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r301-yasmfcycledu-5",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : cycle d'une requête",
+   "explanation": "Son type de retour est ?string.",
+   "question": "`HttpHelper::getParam('id')` quand ni `$_GET['id']` ni `$_POST['id']` n'existent :",
+   "choices": [
+    "''",
+    "0",
+    "null",
+    "une exception"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "r301-yasmfcycledu-6",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : cycle d'une requête",
+   "explanation": "?: (Elvis) prend la droite si la gauche est vide ou nulle.",
+   "code": "$n = HttpHelper::getParam('name') ?: 'no name';",
+   "question": "Que vaut `$n` si le paramètre `name` est absent ?",
+   "choices": [
+    "null",
+    "''",
+    "'no name'",
+    "false"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "r301-yasmfcycledu-7",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : cycle d'une requête",
+   "explanation": "Pas besoin de créer un objet HttpHelper.",
+   "question": "Le `::` dans `HttpHelper::getParam(...)` indique…",
+   "choices": [
+    "une méthode statique, appelée sur la classe",
+    "un namespace",
+    "une constante",
+    "un héritage"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r301-yasmfcycledu-8",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : cycle d'une requête",
+   "explanation": "Les identifiants restent dans index.php / DataSource.",
+   "question": "Qui fournit le `PDO` reçu par une action ?",
+   "choices": [
+    "Le contrôleur lui-même",
+    "La vue",
+    "DataSource::getPdo(), appelé par le routeur",
+    "HttpHelper"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "r301-yasmfcycledu-9",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : cycle d'une requête",
+   "explanation": "Le routeur les lit en GET ou en POST via HttpHelper.",
+   "question": "Dans un formulaire Yasmf, comment choisir le contrôleur et l'action ?",
+   "choices": [
+    "Avec l'attribut action du form uniquement",
+    "Avec deux champs cachés controller et action",
+    "Avec un cookie",
+    "Avec la session"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-yasmfcycledu-10",
+   "type": "true_false",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : cycle d'une requête",
+   "explanation": "Le routeur délègue à la fabrique : c'est elle qu'on complète.",
+   "statement": "Pour ajouter un nouveau contrôleur, il faut modifier la classe Router.",
+   "answer": false
+  },
+  {
+   "id": "r301-yasmfcontrol-1",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : contrôleurs et services",
+   "explanation": "Le routeur l'appelle par son nom.",
+   "question": "Qu'est-ce qu'une action dans Yasmf ?",
+   "choices": [
+    "Un fichier de vue",
+    "Une méthode publique d'un contrôleur",
+    "Un paramètre de la DataSource",
+    "Une requête SQL"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-yasmfcontrol-2",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : contrôleurs et services",
+   "explanation": "Le routeur appelle render() sur ce qu'elle renvoie : sans View, ça plante.",
+   "question": "Que doit **renvoyer** une action ?",
+   "choices": [
+    "Une chaîne HTML",
+    "Un PDOStatement",
+    "Une View",
+    "Rien (void)"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "r301-yasmfcontrol-3",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : contrôleurs et services",
+   "explanation": "C'est la fabrique qui construit et injecte le service.",
+   "question": "Comment le contrôleur obtient-il son service ?",
+   "choices": [
+    "Il fait new UsersService() dans l'action",
+    "Il le reçoit dans son constructeur (injection de dépendance)",
+    "Par une variable globale",
+    "Par la session"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-yasmfcontrol-4",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : contrôleurs et services",
+   "explanation": "Une seule connexion, fournie par la DataSource.",
+   "question": "Le service reçoit-il le PDO ?",
+   "choices": [
+    "Non, il crée sa propre connexion",
+    "Oui, en paramètre de sa méthode",
+    "Oui, par la session",
+    "Non, il lit $_POST"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-yasmfcontrol-5",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : contrôleurs et services",
+   "explanation": "On nomme selon le métier.",
+   "question": "Quel nom de méthode de service est le plus conforme aux conseils du cours ?",
+   "choices": [
+    "homeAction()",
+    "findArticlesByCategorie()",
+    "page2()",
+    "doIt()"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-yasmfcontrol-6",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : contrôleurs et services",
+   "explanation": "Sans return, l'action renvoie null et render() échoue.",
+   "code": "public function index(PDO $pdo): View {\n    $view = new View('views/home');\n    $view->setVar('categories', $this->service->findAll($pdo));\n}",
+   "question": "Que manque-t-il à cette action ?",
+   "choices": [
+    "Un namespace",
+    "return $view;",
+    "Un echo",
+    "Rien"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-yasmfcontrol-7",
+   "type": "true_false",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : contrôleurs et services",
+   "explanation": "L'affichage appartient à la vue.",
+   "statement": "Pour respecter MVC, le service peut aussi générer le HTML du tableau.",
+   "answer": false
+  },
+  {
+   "id": "r301-yasmfcontrol-8",
+   "type": "order",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : contrôleurs et services",
+   "explanation": "Lire le paramètre, appeler le service, préparer la vue, la renvoyer.",
+   "prompt": "Écris une action qui affiche les articles d'une catégorie.",
+   "lines": [
+    "public function index(PDO $pdo): View {",
+    "    $code = HttpHelper::getParam('code_categorie');",
+    "    $stmt = $this->mezabiService->findArticlesByCategorie($pdo, $code);",
+    "    $view = new View('views/all_articles');",
+    "    $view->setVar('articles', $stmt);",
+    "    return $view;",
+    "}"
+   ]
+  },
+  {
+   "id": "r301-yasmfvues-1",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : vues",
+   "explanation": "render() fait extract() : chaque clé devient une variable.",
+   "question": "`$view->setVar('categories', $stmt)` : dans le fichier de vue, la donnée s'appelle…",
+   "choices": [
+    "$stmt",
+    "$categories",
+    "$view['categories']",
+    "$this->categories"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-yasmfvues-2",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : vues",
+   "explanation": "extract(['name' => 'Léo']) crée $name.",
+   "question": "Quelle fonction PHP transforme le tableau de variables en variables de la vue ?",
+   "choices": [
+    "explode()",
+    "extract()",
+    "compact()",
+    "include()"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-yasmfvues-3",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : vues",
+   "explanation": "La clé de setVar doit être exactement le nom utilisé dans la vue.",
+   "question": "Notice « Undefined variable $article » dans la vue. Cause probable ?",
+   "choices": [
+    "La base est vide",
+    "setVar a été appelé avec une autre clé (ex. 'articles')",
+    "Il manque session_start",
+    "Le routeur est cassé"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-yasmfvues-4",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : vues",
+   "explanation": "render() ajoute .php lui-même.",
+   "question": "Le chemin passé à `new View(...)` s'écrit…",
+   "choices": [
+    "avec .php : 'views/home.php'",
+    "sans .php : 'views/home'",
+    "avec le namespace",
+    "avec l'URL complète"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-yasmfvues-5",
+   "type": "true_false",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : vues",
+   "explanation": "Les appels s'enchaînent.",
+   "statement": "`setVar` renvoie `$this`, donc on peut écrire `$view->setVar('a', 1)->setVar('b', 2);`.",
+   "answer": true
+  },
+  {
+   "id": "r301-yasmfvues-6",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : vues",
+   "explanation": "Une vue affiche les données reçues, échappées.",
+   "question": "Quelle ligne de vue est correcte et sûre ?",
+   "choices": [
+    "<?php $pdo->query(...) ?>",
+    "<td><?php echo htmlspecialchars($row['nom']) ?></td>",
+    "<td><?php echo $_POST['nom'] ?></td>",
+    "<?php require 'service.php' ?>"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-yasmflafabri-1",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : la fabrique",
+   "explanation": "La fabrique ne connaît que les noms qu'on lui déclare.",
+   "question": "Tu as écrit EditCategorieController mais l'URL `?controller=EditCategorie` lève NoControllerAvailableForNameException. Que manque-t-il ?",
+   "choices": [
+    "Un fichier de vue",
+    "La ligne 'EditCategorie' dans buildControllerByName",
+    "Un session_start",
+    "Un service"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-yasmflafabri-2",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : la fabrique",
+   "explanation": "Créer des objets sans que l'appelant connaisse leur classe concrète.",
+   "question": "La fabrique Yasmf applique le patron…",
+   "choices": [
+    "Observateur",
+    "Fabrique",
+    "Décorateur",
+    "Itérateur"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-yasmflafabri-3",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : la fabrique",
+   "explanation": "Les contrôleurs partagent le même service.",
+   "question": "Pourquoi `if ($this->mezabiService == null)` dans buildMezabiService ?",
+   "choices": [
+    "Pour créer un service par contrôleur",
+    "Pour ne créer qu'une seule instance par requête",
+    "Pour vider le cache",
+    "Pour tester la base"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-yasmflafabri-4",
+   "type": "mcq",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : la fabrique",
+   "explanation": "Comme un switch qui est une expression, comparaison stricte.",
+   "question": "En PHP 8, `match` …",
+   "choices": [
+    "est une boucle",
+    "renvoie la valeur de la branche qui correspond",
+    "est une requête SQL",
+    "remplace try/catch"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r301-yasmflafabri-5",
+   "type": "order",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : la fabrique",
+   "explanation": "Service, contrôleur, vue, fabrique, use.",
+   "prompt": "Ajoute une fonctionnalité à une appli Yasmf : remets les étapes dans l'ordre.",
+   "lines": [
+    "Écrire la méthode dans le service",
+    "Écrire le contrôleur et son action qui renvoie une View",
+    "Écrire le fichier de vue",
+    "Déclarer le contrôleur dans buildControllerByName",
+    "Ajouter le use dans la fabrique"
+   ]
+  },
+  {
+   "id": "r301-yasmflafabri-6",
+   "type": "true_false",
+   "subject": "R3.01",
+   "notion": "R3.01 · Yasmf : la fabrique",
+   "explanation": "Il délègue à la fabrique (buildControllerByName).",
+   "statement": "Le routeur crée lui-même les contrôleurs avec `new`.",
+   "answer": false
   },
   {
    "id": "r301-methodetpnot-1",
@@ -2632,6 +3192,1627 @@
     "Aucune"
    ],
    "answer": 2
+  },
+  {
+   "id": "r307-creerlestabl-1",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Créer les tables",
+   "explanation": "DECIMAL est exact : pas d'erreur d'arrondi sur les montants.",
+   "question": "Quel type pour un prix ?",
+   "choices": [
+    "FLOAT",
+    "DECIMAL(10,2)",
+    "INT",
+    "VARCHAR(10)"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-creerlestabl-2",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Créer les tables",
+   "explanation": "Un INT perdrait le zéro en tête, et on ne calcule jamais avec un code postal.",
+   "question": "Quel type pour un code postal comme 09100 ?",
+   "choices": [
+    "INT",
+    "DECIMAL(5,0)",
+    "CHAR(5)",
+    "FLOAT"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "r307-creerlestabl-3",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Créer les tables",
+   "explanation": "Une clé primaire ne doit jamais changer : sinon il faudrait mettre à jour toutes les clés étrangères.",
+   "question": "Le code article peut être modifié par l'entreprise. Quelle clé primaire ?",
+   "choices": [
+    "CODE_ARTICLE",
+    "Un ID technique AUTO_INCREMENT, le code en UNIQUE",
+    "DESIGNATION",
+    "Pas de clé primaire"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-creerlestabl-4",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Créer les tables",
+   "explanation": "Une donnée va dans la table dont la clé détermine sa valeur.",
+   "question": "Le prix d'un article dépend de sa couleur et de sa taille. Où le ranger ?",
+   "choices": [
+    "Dans articles",
+    "Dans une table stocksPrix à clé (article, couleur, taille)",
+    "Dans couleurs",
+    "Dans tailles"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-creerlestabl-5",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Créer les tables",
+   "explanation": "L'utf8 historique de MySQL s'arrête à 3 octets par caractère.",
+   "question": "Pourquoi `utf8mb4` plutôt que `utf8` dans MySQL ?",
+   "choices": [
+    "C'est plus rapide",
+    "Il stocke tous les caractères Unicode, emojis compris",
+    "Il interdit les accents",
+    "Il compresse les données"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-creerlestabl-6",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Créer les tables",
+   "explanation": "En-tête (numéro, client, date) et une ligne par article facturé.",
+   "question": "Une facture contient plusieurs articles. Quel schéma ?",
+   "choices": [
+    "Une table factures avec ARTICLE1, ARTICLE2…",
+    "factures_entetes + factures_lignes",
+    "Une table par facture",
+    "Les articles dans une colonne texte séparée par des virgules"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-creerlestabl-7",
+   "type": "true_false",
+   "subject": "R3.07",
+   "notion": "R3.07 · Créer les tables",
+   "explanation": "C'est l'intégrité référentielle.",
+   "statement": "Une clé étrangère empêche d'insérer une catégorie qui n'existe pas dans la table des catégories.",
+   "answer": true
+  },
+  {
+   "id": "r307-requetesetag-1",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Requêtes et agrégats",
+   "explanation": "Sans WHERE, l'UPDATE touche toutes les lignes.",
+   "code": "UPDATE stocksprix SET PRIX = PRIX * 0.9;",
+   "question": "Que fait cette requête ?",
+   "choices": [
+    "Baisse le prix d'un article de 10 %",
+    "Baisse tous les prix de 10 %",
+    "Met tous les prix à 0,9",
+    "Erreur : WHERE obligatoire"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-requetesetag-2",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Requêtes et agrégats",
+   "explanation": "Un agrégat ne peut pas être dans un WHERE directement : on passe par une sous-requête.",
+   "question": "Comment trouver les articles les plus chers sans taper le prix en dur ?",
+   "choices": [
+    "WHERE PRIX = MAX(PRIX)",
+    "WHERE PRIX = (SELECT MAX(PRIX) FROM stocksprix)",
+    "ORDER BY PRIX LIMIT 0",
+    "GROUP BY MAX"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-requetesetag-3",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Requêtes et agrégats",
+   "explanation": "Toute colonne hors agrégat doit être dans le GROUP BY.",
+   "code": "SELECT E.NO_FCT, C.NOM_MAGASIN, SUM(L.QUANTITE * L.PRIX)\n  FROM factures_entetes E\n  JOIN clients C ON E.CLIENT = C.ID_CLIENT\n  JOIN factures_lignes L ON L.NO_FCT = E.NO_FCT\n GROUP BY E.NO_FCT;",
+   "question": "Pourquoi cette requête est-elle refusée (ou fausse) ?",
+   "choices": [
+    "SUM n'existe pas",
+    "C.NOM_MAGASIN est affiché mais absent du GROUP BY",
+    "Il manque ORDER BY",
+    "JOIN interdit avec SUM"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-requetesetag-4",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Requêtes et agrégats",
+   "explanation": "WHERE filtre les lignes avant le regroupement, HAVING filtre les groupes.",
+   "question": "Pour ne garder que les factures dont le total dépasse 1000 :",
+   "choices": [
+    "WHERE SUM(...) > 1000",
+    "HAVING SUM(L.QUANTITE * L.PRIX) > 1000",
+    "ORDER BY 1000",
+    "LIMIT 1000"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-requetesetag-5",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Requêtes et agrégats",
+   "explanation": "On supprime d'abord ce qui référence, sinon la clé étrangère bloque.",
+   "question": "Dans quel ordre supprimer un client et ses factures ?",
+   "choices": [
+    "Client, puis en-têtes, puis lignes",
+    "Lignes, puis en-têtes, puis client",
+    "N'importe lequel",
+    "En-têtes, puis client, puis lignes"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-requetesetag-6",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Requêtes et agrégats",
+   "explanation": "Un INSERT peut avoir plusieurs groupes de VALUES.",
+   "code": "INSERT INTO a_couleurs (DESIGNATION) VALUES ('Rouge'), ('Vert'), ('Bleu');",
+   "question": "Combien de lignes insère cette requête ?",
+   "choices": [
+    "1",
+    "3",
+    "0, erreur de syntaxe",
+    "Autant que de couleurs existantes"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-requetesetag-7",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Requêtes et agrégats",
+   "explanation": "JOIN ... ON A.CATEGORIE = C.ID_CATEGORIE.",
+   "question": "Pour afficher le nom de la catégorie à côté de chaque article :",
+   "choices": [
+    "Une sous-requête dans FROM uniquement",
+    "Une jointure articles ↔ a_categories sur l'ID de catégorie",
+    "GROUP BY CATEGORIE",
+    "UNION"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-requetesetag-8",
+   "type": "order",
+   "subject": "R3.07",
+   "notion": "R3.07 · Requêtes et agrégats",
+   "explanation": "SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY.",
+   "prompt": "Remets dans l'ordre la requête du total par facture.",
+   "lines": [
+    "SELECT E.NO_FCT, SUM(L.QUANTITE * L.PRIX) AS MONTANT",
+    "  FROM factures_entetes E",
+    "  JOIN factures_lignes L ON L.NO_FCT = E.NO_FCT",
+    " WHERE E.DATE_FCT >= '2026-01-01'",
+    " GROUP BY E.NO_FCT",
+    "HAVING MONTANT > 1000",
+    " ORDER BY MONTANT DESC;"
+   ]
+  },
+  {
+   "id": "r307-requetesetag-9",
+   "type": "true_false",
+   "subject": "R3.07",
+   "notion": "R3.07 · Requêtes et agrégats",
+   "explanation": "COUNT(*) compte les lignes ; COUNT(colonne) ignore les NULL de cette colonne.",
+   "statement": "`COUNT(*)` compte aussi les lignes qui contiennent des NULL.",
+   "answer": true
+  },
+  {
+   "id": "r307-fonctionssql-1",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Fonctions SQL utiles",
+   "explanation": "DIV est la division entière.",
+   "question": "Que vaut `83 DIV 10` ?",
+   "choices": [
+    "8.3",
+    "8",
+    "3",
+    "830"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-fonctionssql-2",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Fonctions SQL utiles",
+   "explanation": "Le reste de 83 divisé par 10.",
+   "question": "Que vaut `MOD(83, 10)` ?",
+   "choices": [
+    "8",
+    "3",
+    "0.3",
+    "830"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-fonctionssql-3",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Fonctions SQL utiles",
+   "explanation": "On part de la position 2 (B), sur 3 caractères.",
+   "question": "Que vaut `SUBSTRING('ABCDEF', 2, 3)` ?",
+   "choices": [
+    "'BCD'",
+    "'CDE'",
+    "'ABC'",
+    "'BC'"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r307-fonctionssql-4",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Fonctions SQL utiles",
+   "explanation": "Complète à gauche jusqu'à 5 caractères.",
+   "question": "Que vaut `LPAD(42, 5, '0')` ?",
+   "choices": [
+    "'42000'",
+    "'00042'",
+    "42",
+    "'0042'"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-fonctionssql-5",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Fonctions SQL utiles",
+   "explanation": "%Y année sur 4 chiffres, %m mois sur 2.",
+   "question": "Le 15 décembre 2026, `DATE_FORMAT(CURDATE(), '%Y%m')` vaut…",
+   "choices": [
+    "'2026-12'",
+    "'202612'",
+    "'122026'",
+    "'15/12/2026'"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-fonctionssql-6",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Fonctions SQL utiles",
+   "explanation": "x = NULL vaut toujours NULL, jamais vrai.",
+   "question": "Comment tester qu'une variable n'a pas de valeur ?",
+   "choices": [
+    "IF x = NULL THEN",
+    "IF x IS NULL THEN",
+    "IF x == '' THEN",
+    "IF NOT x THEN"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-fonctionssql-7",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Fonctions SQL utiles",
+   "explanation": "MAX(ID) peut renvoyer l'ID inséré par quelqu'un d'autre au même moment.",
+   "question": "Quelle fonction donne l'identifiant AUTO_INCREMENT qui vient d'être créé ?",
+   "choices": [
+    "MAX(ID)",
+    "LAST_INSERT_ID()",
+    "CURRENT_ID()",
+    "ROW_COUNT()"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-fonctionssql-8",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Fonctions SQL utiles",
+   "explanation": "Par exemple root@localhost.",
+   "question": "Quelle fonction donne l'utilisateur MySQL connecté (utile dans un journal) ?",
+   "choices": [
+    "USER_NAME()",
+    "CURRENT_USER()",
+    "WHOAMI()",
+    "SESSION_ID()"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-fonctionssql-9",
+   "type": "true_false",
+   "subject": "R3.07",
+   "notion": "R3.07 · Fonctions SQL utiles",
+   "explanation": "À partir de 1, contrairement à PHP ou Java.",
+   "statement": "En SQL, `SUBSTRING` numérote les caractères à partir de 0.",
+   "answer": false
+  },
+  {
+   "id": "r307-procedureset-1",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Procédures et fonctions stockées",
+   "explanation": "Une fonction s'utilise dans un SELECT, une procédure s'appelle avec CALL.",
+   "question": "Comment exécute-t-on une procédure stockée ?",
+   "choices": [
+    "SELECT maProc();",
+    "CALL maProc();",
+    "EXEC maProc;",
+    "RUN maProc();"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-procedureset-2",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Procédures et fonctions stockées",
+   "explanation": "CREATE FUNCTION ... RETURNS type, puis SELECT maFonction(...).",
+   "question": "Quelle différence principale entre fonction et procédure stockée ?",
+   "choices": [
+    "Aucune",
+    "La fonction renvoie une valeur (RETURN) et s'utilise dans une requête",
+    "La procédure est plus rapide",
+    "La fonction ne peut pas avoir de paramètre"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-procedureset-3",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Procédures et fonctions stockées",
+   "explanation": "On le remet ensuite avec DELIMITER ;",
+   "question": "À quoi sert `DELIMITER //` ?",
+   "choices": [
+    "À commenter le code",
+    "À ce que les ; du corps ne terminent pas la commande CREATE",
+    "À séparer deux bases",
+    "À déclarer une variable"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-procedureset-4",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Procédures et fonctions stockées",
+   "explanation": "MySQL exige les DECLARE en tête du bloc.",
+   "question": "Où doit-on placer les `DECLARE` de variables locales ?",
+   "choices": [
+    "N'importe où",
+    "Au début du bloc BEGIN … END",
+    "Après le END",
+    "Avant DELIMITER"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-procedureset-5",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Procédures et fonctions stockées",
+   "explanation": "Le @ marque une variable de session, qui vit tant que la connexion est ouverte.",
+   "question": "Quelle variable est **de session** ?",
+   "choices": [
+    "DECLARE total INT;",
+    "@total",
+    "total",
+    "OUT total"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-procedureset-6",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Procédures et fonctions stockées",
+   "explanation": "OUT : la procédure écrit dans @r.",
+   "code": "CREATE PROCEDURE carre(IN n INT, OUT res INT)\nBEGIN\n  SET res = n * n;\nEND\n\nCALL carre(7, @r);",
+   "question": "Après ces lignes, que vaut `@r` ?",
+   "choices": [
+    "7",
+    "14",
+    "49",
+    "NULL"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "r307-procedureset-7",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Procédures et fonctions stockées",
+   "explanation": "IN : la modification reste à l'intérieur de la procédure.",
+   "code": "CREATE PROCEDURE doubler(IN v INT)\nBEGIN\n  SET v = v * 2;\nEND\n\nSET @x = 5;\nCALL doubler(@x);",
+   "question": "Ce paramètre est modifié dans la procédure. Que vaut `@x` après l'appel ?",
+   "choices": [
+    "5",
+    "10",
+    "NULL",
+    "Erreur"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r307-procedureset-8",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Procédures et fonctions stockées",
+   "explanation": "INOUT : entrée et sortie.",
+   "question": "Quel mode pour un paramètre lu **et** modifié par la procédure ?",
+   "choices": [
+    "IN",
+    "OUT",
+    "INOUT",
+    "REF"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "r307-procedureset-9",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Procédures et fonctions stockées",
+   "explanation": "Il faut un WHERE (ou un agrégat) qui garantit une ligne.",
+   "question": "`SELECT PRIX INTO p FROM stockprix;` sur une table de 50 lignes :",
+   "choices": [
+    "p reçoit le premier prix",
+    "p reçoit la somme",
+    "Erreur : le SELECT INTO doit renvoyer une seule ligne",
+    "p reçoit une liste"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "r307-procedureset-10",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Procédures et fonctions stockées",
+   "explanation": "Une fonction s'utilise comme une fonction SQL native.",
+   "question": "Comment utiliser une fonction stockée `cherOuPas(prix)` ?",
+   "choices": [
+    "CALL cherOuPas(PRIX);",
+    "SELECT cherOuPas(S.PRIX) FROM stockprix S;",
+    "EXEC cherOuPas;",
+    "On ne peut pas l'utiliser en SQL"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-procedureset-11",
+   "type": "order",
+   "subject": "R3.07",
+   "notion": "R3.07 · Procédures et fonctions stockées",
+   "explanation": "Changer de délimiteur, supprimer l'ancienne version, créer, remettre le délimiteur.",
+   "prompt": "Remets dans l'ordre la création d'une procédure.",
+   "lines": [
+    "DELIMITER //",
+    "DROP PROCEDURE IF EXISTS compterPersonnes //",
+    "CREATE PROCEDURE compterPersonnes()",
+    "BEGIN",
+    "  SELECT COUNT(*) AS nb FROM personnes;",
+    "END //",
+    "DELIMITER ;"
+   ]
+  },
+  {
+   "id": "r307-procedureset-12",
+   "type": "true_false",
+   "subject": "R3.07",
+   "notion": "R3.07 · Procédures et fonctions stockées",
+   "explanation": "On l'affecte directement : SET @v = 1;",
+   "statement": "Une variable de session `@v` doit être déclarée avec `DECLARE`.",
+   "answer": false
+  },
+  {
+   "id": "r307-conditionsbo-1",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Conditions, boucles et curseurs",
+   "explanation": "REPEAT teste la condition à la fin.",
+   "question": "Quelle boucle s'exécute toujours au moins une fois ?",
+   "choices": [
+    "WHILE",
+    "REPEAT … UNTIL",
+    "FOR",
+    "Aucune"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-conditionsbo-2",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Conditions, boucles et curseurs",
+   "explanation": "UNTIL = jusqu'à ce que la condition soit vraie.",
+   "question": "`REPEAT … UNTIL cond` s'arrête quand…",
+   "choices": [
+    "cond est fausse",
+    "cond est vraie",
+    "après 10 tours",
+    "le curseur est fermé"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-conditionsbo-3",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Conditions, boucles et curseurs",
+   "explanation": "30 n'est pas > 100, mais est > 20.",
+   "code": "IF prix > 100 THEN SET res = 'cher';\nELSEIF prix > 20 THEN SET res = 'moyen';\nELSE SET res = 'pas cher';\nEND IF;",
+   "question": "Que vaut `res` pour un prix de 30 ?",
+   "choices": [
+    "'cher'",
+    "'moyen'",
+    "'pas cher'",
+    "NULL"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-conditionsbo-4",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Conditions, boucles et curseurs",
+   "explanation": "i vaut 1, 2, 3 puis 4 : la condition devient fausse.",
+   "code": "SET i = 1;\nWHILE i <= 3 DO\n  SET i = i + 1;\nEND WHILE;",
+   "question": "Combien de tours fait cette boucle ?",
+   "choices": [
+    "0",
+    "3",
+    "4",
+    "Infinie"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-conditionsbo-5",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Conditions, boucles et curseurs",
+   "explanation": "Sans SET i = i + 1, la condition reste vraie.",
+   "code": "SET i = 1;\nWHILE i <= 3 DO\n  SET total = total + i;\nEND WHILE;",
+   "question": "Cette boucle ne s'arrête jamais. Pourquoi ?",
+   "choices": [
+    "WHILE est mal écrit",
+    "i n'est jamais modifié dans la boucle",
+    "Il manque CLOSE",
+    "DO est en trop"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-conditionsbo-6",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Conditions, boucles et curseurs",
+   "explanation": "Le FETCH suivant la dernière ligne déclenche NOT FOUND.",
+   "question": "À quoi sert `DECLARE CONTINUE HANDLER FOR NOT FOUND SET fin = 1;` ?",
+   "choices": [
+    "À ignorer les erreurs SQL",
+    "À lever un drapeau quand le curseur n'a plus de ligne",
+    "À fermer la connexion",
+    "À créer un index"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-conditionsbo-7",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Conditions, boucles et curseurs",
+   "explanation": "Une ligne à chaque appel.",
+   "question": "Que fait `FETCH c INTO p;` ?",
+   "choices": [
+    "Ouvre le curseur",
+    "Lit la ligne suivante du curseur dans p",
+    "Compte les lignes",
+    "Ferme le curseur"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-conditionsbo-8",
+   "type": "order",
+   "subject": "R3.07",
+   "notion": "R3.07 · Conditions, boucles et curseurs",
+   "explanation": "Variables, curseur, handler (dans cet ordre de déclaration), puis OPEN, FETCH, CLOSE.",
+   "prompt": "Remets dans l'ordre l'utilisation d'un curseur.",
+   "lines": [
+    "DECLARE fin INT DEFAULT 0;",
+    "DECLARE c CURSOR FOR SELECT PRIX FROM stockprix;",
+    "DECLARE CONTINUE HANDLER FOR NOT FOUND SET fin = 1;",
+    "OPEN c;",
+    "FETCH c INTO p;  -- dans une boucle tant que fin = 0",
+    "CLOSE c;"
+   ]
+  },
+  {
+   "id": "r307-conditionsbo-9",
+   "type": "true_false",
+   "subject": "R3.07",
+   "notion": "R3.07 · Conditions, boucles et curseurs",
+   "explanation": "Le type 1 compare une seule valeur à des constantes.",
+   "statement": "Avec `CASE` de type 2, chaque `WHEN` contient une condition complète (`WHEN prix > 50 THEN`).",
+   "answer": true
+  },
+  {
+   "id": "r307-fonctionnume-1",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Fonction : numéro de facture",
+   "explanation": "maxi + 1.",
+   "question": "En décembre 2026, la plus grande facture du mois est 202612007. Numéro suivant ?",
+   "choices": [
+    "202612008",
+    "202701001",
+    "202612001",
+    "2026120071"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r307-fonctionnume-2",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Fonction : numéro de facture",
+   "explanation": "maxi est NULL, on part de 202701000, puis + 1.",
+   "question": "Première facture de janvier 2027 (aucune facture ce mois-ci) ?",
+   "choices": [
+    "202701000",
+    "202701001",
+    "202612001",
+    "1"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-fonctionnume-3",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Fonction : numéro de facture",
+   "explanation": "Le compteur repart à chaque nouveau mois.",
+   "question": "Pourquoi `LIKE CONCAT(prefixe, '%')` ?",
+   "choices": [
+    "Pour trier",
+    "Pour ne regarder que les factures du mois en cours",
+    "Pour concaténer les numéros",
+    "Pour éviter une injection"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-fonctionnume-4",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Fonction : numéro de facture",
+   "explanation": "NULL + 1 = NULL.",
+   "question": "Que se passe-t-il sans le bloc `IF maxi IS NULL` pour le premier mois ?",
+   "choices": [
+    "Le numéro vaut 1",
+    "maxi + 1 vaut NULL : facture sans numéro",
+    "Erreur de syntaxe",
+    "Rien de spécial"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-fonctionnume-5",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Fonction : numéro de facture",
+   "explanation": "Une fonction s'utilise dans un SELECT.",
+   "question": "Comment appelle-t-on cette fonction pour le client 1 ?",
+   "choices": [
+    "CALL genereFacture(1);",
+    "SELECT genereFacture(1);",
+    "EXEC genereFacture 1;",
+    "genereFacture(1);"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-fonctionnume-6",
+   "type": "order",
+   "subject": "R3.07",
+   "notion": "R3.07 · Fonction : numéro de facture",
+   "explanation": "Préfixe, maximum du mois, cas du premier numéro, insertion, retour.",
+   "prompt": "Remets dans l'ordre le corps de la fonction.",
+   "lines": [
+    "SET prefixe = DATE_FORMAT(CURDATE(), '%Y%m');",
+    "SELECT MAX(NO_FCT) INTO maxi FROM factures_entetes WHERE NO_FCT LIKE CONCAT(prefixe, '%');",
+    "IF maxi IS NULL THEN SET maxi = CONCAT(prefixe, '000'); END IF;",
+    "INSERT INTO factures_entetes(CLIENT, NO_FCT, DATE_FCT) VALUES (idClient, maxi + 1, CURDATE());",
+    "RETURN maxi + 1;"
+   ]
+  },
+  {
+   "id": "r307-codebarresea-1",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Code-barres EAN-13",
+   "explanation": "S = 16 ; (10 − 6) MOD 10 = 4.",
+   "question": "Clé du code `300012300001` ?",
+   "choices": [
+    "6",
+    "4",
+    "0",
+    "1"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-codebarresea-2",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Code-barres EAN-13",
+   "explanation": "(10 − 0) MOD 10 = 0 : c'est le rôle du dernier MOD.",
+   "question": "Si S = 40, que vaut la clé ?",
+   "choices": [
+    "10",
+    "0",
+    "4",
+    "6"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-codebarresea-3",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Code-barres EAN-13",
+   "explanation": "57 MOD 10 = 7 ; 10 − 7 = 3.",
+   "question": "Si S = 57, que vaut la clé ?",
+   "choices": [
+    "7",
+    "3",
+    "5",
+    "0"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-codebarresea-4",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Code-barres EAN-13",
+   "explanation": "Rangs pairs × 3, rangs impairs × 1.",
+   "question": "Quel coefficient pour le 2e chiffre ?",
+   "choices": [
+    "1",
+    "2",
+    "3",
+    "0"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "r307-codebarresea-5",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Code-barres EAN-13",
+   "explanation": "LPAD complète à gauche.",
+   "question": "Quelle fonction complète le numéro produit 42 en '00042' ?",
+   "choices": [
+    "CONCAT(42, '000')",
+    "LPAD(42, 5, '0')",
+    "LEFT(42, 5)",
+    "SUBSTRING(42, 1, 5)"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-codebarresea-6",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Code-barres EAN-13",
+   "explanation": "Un seul caractère à la position i.",
+   "question": "Que lit `SUBSTRING(code, i, 1)` ?",
+   "choices": [
+    "Les i premiers chiffres",
+    "Le i-ème chiffre",
+    "Le chiffre i fois",
+    "La clé"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-codebarresea-7",
+   "type": "true_false",
+   "subject": "R3.07",
+   "notion": "R3.07 · Code-barres EAN-13",
+   "explanation": "C'est un identifiant, pas un nombre : CHAR(13) garde les zéros de tête.",
+   "statement": "On stocke un code-barres EAN-13 dans une colonne `BIGINT`.",
+   "answer": false
+  },
+  {
+   "id": "r307-triggers-1",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Triggers",
+   "explanation": "La ligne supprimée est dans OLD.",
+   "question": "Dans un trigger `AFTER DELETE`, quelle pseudo-ligne existe ?",
+   "choices": [
+    "NEW",
+    "OLD",
+    "Les deux",
+    "Aucune"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-triggers-2",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Triggers",
+   "explanation": "Il n'y avait pas de ligne avant.",
+   "question": "Dans un trigger `AFTER INSERT`, quelle pseudo-ligne existe ?",
+   "choices": [
+    "NEW",
+    "OLD",
+    "Les deux",
+    "Aucune"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r307-triggers-3",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Triggers",
+   "explanation": "OLD = avant la modification.",
+   "question": "Dans un trigger sur `UPDATE`, l'ancien téléphone s'écrit…",
+   "choices": [
+    "NEW.TELEPHONE",
+    "OLD.TELEPHONE",
+    "@TELEPHONE",
+    "TELEPHONE_OLD"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-triggers-4",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Triggers",
+   "explanation": "Seul un BEFORE peut encore modifier NEW.",
+   "question": "Pour mettre automatiquement le nom en majuscules avant l'enregistrement :",
+   "choices": [
+    "AFTER INSERT avec UPDATE clients",
+    "BEFORE INSERT avec SET NEW.NOM = UPPER(NEW.NOM)",
+    "Une procédure appelée par PHP",
+    "AFTER DELETE"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-triggers-5",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Triggers",
+   "explanation": "Une fois par ligne touchée.",
+   "question": "Une requête UPDATE modifie 10 clients. Combien de fois s'exécute un trigger `FOR EACH ROW` ?",
+   "choices": [
+    "1",
+    "10",
+    "0",
+    "Ça dépend de l'index"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-triggers-6",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Triggers",
+   "explanation": "On ne l'appelle jamais.",
+   "question": "Comment exécute-t-on un trigger ?",
+   "choices": [
+    "CALL trg();",
+    "SELECT trg();",
+    "Il se déclenche seul sur l'événement",
+    "Depuis PDO avec exec()"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "r307-triggers-7",
+   "type": "true_false",
+   "subject": "R3.07",
+   "notion": "R3.07 · Triggers",
+   "explanation": "OLD est en lecture seule, NEW modifiable en BEFORE.",
+   "statement": "Dans un trigger `BEFORE UPDATE`, on peut lire OLD et modifier NEW.",
+   "answer": true
+  },
+  {
+   "id": "r307-triggerdhist-1",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Trigger d'historisation",
+   "explanation": "La ligne supprimée n'existe plus que dans OLD.",
+   "question": "Pour le trigger de **suppression**, on remplit la table journal avec…",
+   "choices": [
+    "NEW.",
+    "OLD.",
+    "@",
+    "LAST_INSERT_ID()"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-triggerdhist-2",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Trigger d'historisation",
+   "explanation": "Toute comparaison classique avec NULL donne NULL.",
+   "question": "Le téléphone passe de NULL à '0565000000'. `IF OLD.TELEPHONE != NEW.TELEPHONE` est…",
+   "choices": [
+    "vrai : on trace",
+    "NULL : on ne trace pas",
+    "faux : on ne trace pas",
+    "une erreur"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-triggerdhist-3",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Trigger d'historisation",
+   "explanation": "<=> est l'égalité qui accepte les NULL.",
+   "question": "Que vaut `NULL <=> NULL` ?",
+   "choices": [
+    "NULL",
+    "1 (vrai)",
+    "0 (faux)",
+    "Erreur"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-triggerdhist-4",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Trigger d'historisation",
+   "explanation": "C création, M modification, S suppression.",
+   "question": "Quel mode écrire dans le journal pour une modification ?",
+   "choices": [
+    "'C'",
+    "'M'",
+    "'S'",
+    "'U'"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-triggerdhist-5",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Trigger d'historisation",
+   "explanation": "Il n'y avait pas de valeur avant.",
+   "question": "Que vaut `ANCIENNE_VALEUR` dans le journal pour une création ?",
+   "choices": [
+    "La nouvelle valeur",
+    "NULL",
+    "''",
+    "0"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-triggerdhist-6",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Trigger d'historisation",
+   "explanation": "Si l'écriture échoue, rien n'est journalisé.",
+   "question": "Pourquoi un trigger `AFTER` plutôt que `BEFORE` pour historiser ?",
+   "choices": [
+    "BEFORE n'existe pas",
+    "On ne trace que ce qui a vraiment été écrit",
+    "AFTER est obligatoire avec INSERT",
+    "Pour modifier NEW"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-triggerdhist-7",
+   "type": "order",
+   "subject": "R3.07",
+   "notion": "R3.07 · Trigger d'historisation",
+   "explanation": "En-tête du trigger, FOR EACH ROW, test du changement, insertion dans le journal.",
+   "prompt": "Remets dans l'ordre le trigger de modification (une colonne).",
+   "lines": [
+    "CREATE TRIGGER trg_clients_upd AFTER UPDATE ON clients",
+    "FOR EACH ROW",
+    "BEGIN",
+    "  IF NOT (OLD.TELEPHONE <=> NEW.TELEPHONE) THEN",
+    "    INSERT INTO histo_modifs_clients(...) VALUES ('M', NEW.ID_CLIENT, 'TELEPHONE', OLD.TELEPHONE, NEW.TELEPHONE, CURDATE(), CURTIME(), CURRENT_USER());",
+    "  END IF;",
+    "END //"
+   ]
+  },
+  {
+   "id": "r307-pdoconnexion-1",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · PDO : connexion et lecture",
+   "explanation": "Indispensable pour les try/catch et les transactions.",
+   "question": "À quoi sert `PDO::ERRMODE_EXCEPTION` ?",
+   "choices": [
+    "À cacher les erreurs",
+    "À lever une exception à chaque erreur SQL",
+    "À accélérer les requêtes",
+    "À fermer la connexion"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-pdoconnexion-2",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · PDO : connexion et lecture",
+   "explanation": "FETCH_ASSOC donnerait $ligne['NOM'].",
+   "question": "Avec `FETCH_OBJ`, comment lire la colonne NOM ?",
+   "choices": [
+    "$ligne['NOM']",
+    "$ligne->NOM",
+    "$ligne.NOM",
+    "$ligne(NOM)"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-pdoconnexion-3",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · PDO : connexion et lecture",
+   "explanation": "Le charset de la connexion doit correspondre à celui de la base.",
+   "code": "$dsn = 'mysql:host=localhost;dbname=mezabi3';",
+   "question": "Que manque-t-il au DSN pour que les accents passent bien ?",
+   "choices": [
+    "port=3306",
+    "charset=utf8mb4",
+    "user=root",
+    "rien"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-pdoconnexion-4",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · PDO : connexion et lecture",
+   "explanation": "Le serveur reçoit le modèle et les valeurs séparément.",
+   "question": "Que fait `PDO::ATTR_EMULATE_PREPARES => false` ?",
+   "choices": [
+    "Désactive les requêtes préparées",
+    "Force de vraies requêtes préparées côté serveur",
+    "Active le cache",
+    "Désactive les exceptions"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-pdoconnexion-5",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · PDO : connexion et lecture",
+   "explanation": "PDOException hérite d'Exception.",
+   "question": "Quelle exception attraper autour de `new PDO(...)` ?",
+   "choices": [
+    "SQLException",
+    "PDOException",
+    "DBError",
+    "MysqlException"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-pdoconnexion-6",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · PDO : connexion et lecture",
+   "explanation": "C'est ce qui arrête la boucle while.",
+   "question": "Après `$res->fetch()` sur la dernière ligne, l'appel suivant renvoie…",
+   "choices": [
+    "la première ligne",
+    "false",
+    "null",
+    "une exception"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-pdoconnexion-7",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · PDO : connexion et lecture",
+   "explanation": "La fonction d'accès aux données ne s'occupe pas de l'affichage.",
+   "question": "Pourquoi `connecteBD()` relance-t-elle l'exception au lieu d'afficher un message ?",
+   "choices": [
+    "Par obligation de PHP",
+    "Pour laisser la page décider quoi afficher",
+    "Pour fermer la base",
+    "Pour éviter les injections"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-pdoconnexion-8",
+   "type": "order",
+   "subject": "R3.07",
+   "notion": "R3.07 · PDO : connexion et lecture",
+   "explanation": "DSN, options, puis création dans un try.",
+   "prompt": "Écris la connexion PDO.",
+   "lines": [
+    "$dsn = 'mysql:host=localhost;dbname=mezabi3;charset=utf8mb4';",
+    "$options = [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION];",
+    "try {",
+    "    $pdo = new PDO($dsn, $user, $pass, $options);",
+    "} catch (PDOException $e) {",
+    "    echo 'Base injoignable';",
+    "}"
+   ]
+  },
+  {
+   "id": "r307-requetesprep-1",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Requêtes préparées",
+   "explanation": "Le premier élément va dans le premier ?.",
+   "question": "Les `?` sont remplis…",
+   "choices": [
+    "par nom",
+    "dans l'ordre du tableau passé à execute()",
+    "au hasard",
+    "par type"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-requetesprep-2",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Requêtes préparées",
+   "explanation": "Un ? entre quotes n'est plus un emplacement, c'est le texte '?'.",
+   "question": "Recherche des noms qui commencent par 'Dup' :",
+   "choices": [
+    "prepare(\"... LIKE '?%'\") puis execute(['Dup'])",
+    "prepare('... LIKE ?') puis execute(['Dup%'])",
+    "query(\"... LIKE 'Dup%'\") avec la saisie concaténée",
+    "prepare('... = ?') puis execute(['Dup'])"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-requetesprep-3",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Requêtes préparées",
+   "explanation": "MAX(ID) peut renvoyer l'ID d'un autre utilisateur.",
+   "question": "Comment récupérer l'ID AUTO_INCREMENT du client qu'on vient d'insérer ?",
+   "choices": [
+    "$stmt->rowCount()",
+    "$pdo->lastInsertId()",
+    "SELECT MAX(ID)",
+    "$stmt->fetch()"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-requetesprep-4",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Requêtes préparées",
+   "explanation": "Utile pour vérifier qu'il y avait bien quelque chose à supprimer.",
+   "question": "Après un `DELETE` préparé, que donne `$stmt->rowCount()` ?",
+   "choices": [
+    "L'ID supprimé",
+    "Le nombre de lignes supprimées",
+    "true ou false",
+    "Le nombre de colonnes"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-requetesprep-5",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Requêtes préparées",
+   "explanation": "bindParam lie la variable : sa valeur est lue au moment d'execute().",
+   "code": "$nom = 'Alice';\n$stmt->bindParam('leNom', $nom);\n$nom = 'Bob';\n$stmt->execute();",
+   "question": "Que vaut le NOM inséré ?",
+   "choices": [
+    "'Alice'",
+    "'Bob'",
+    "NULL",
+    "Erreur"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-requetesprep-6",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Requêtes préparées",
+   "explanation": "Autant de valeurs que d'emplacements.",
+   "code": "$stmt = $pdo->prepare('SELECT * FROM personnes WHERE NOM = ? AND PRENOM = ?');\n$stmt->execute([$nom]);",
+   "question": "Ce code plante. Pourquoi ?",
+   "choices": [
+    "Il faut :leNom dans le tableau",
+    "Il manque une valeur : 2 emplacements, 1 valeur",
+    "prepare n'accepte pas AND",
+    "execute ne prend pas de tableau"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-requetesprep-7",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Requêtes préparées",
+   "explanation": "Au moins une ligne trouvée = elle existe.",
+   "code": "$stmt = $pdo->prepare('SELECT CODE_TYPE FROM c_types WHERE CODE_TYPE = :t');\n$stmt->execute(['t' => $categorie]);",
+   "question": "Vérifier qu'une catégorie existe dans `c_types` (TP5) :",
+   "choices": [
+    "return $stmt->fetchAll();",
+    "return $stmt->rowCount() > 0;",
+    "return $stmt;",
+    "return true;"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-requetesprep-8",
+   "type": "order",
+   "subject": "R3.07",
+   "notion": "R3.07 · Requêtes préparées",
+   "explanation": "Préparer, lier, exécuter, puis lire l'ID.",
+   "prompt": "Insère une personne et affiche son ID.",
+   "lines": [
+    "$stmt = $pdo->prepare('INSERT INTO personnes (NOM, PRENOM) VALUES (:n, :p)');",
+    "$stmt->bindParam('n', $nom);",
+    "$stmt->bindParam('p', $prenom);",
+    "$stmt->execute();",
+    "echo 'Créé avec l\\'ID ' . $pdo->lastInsertId();"
+   ]
+  },
+  {
+   "id": "r307-requetesprep-9",
+   "type": "true_false",
+   "subject": "R3.07",
+   "notion": "R3.07 · Requêtes préparées",
+   "explanation": "Les marqueurs ne remplacent que des valeurs. Pour trier par colonne, on choisit le SQL dans une liste fixe.",
+   "statement": "Un nom de colonne ou de table peut être passé par un `?`.",
+   "answer": false
+  },
+  {
+   "id": "r307-injectionsql-1",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Injection SQL",
+   "explanation": "Il neutralise la quote restante qui provoquerait une erreur.",
+   "question": "Dans l'attaque `Jean'; DELETE FROM personnes; -- `, à quoi sert `--` ?",
+   "choices": [
+    "À soustraire",
+    "À mettre la fin de la requête d'origine en commentaire",
+    "À fermer la quote",
+    "À rien"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-injectionsql-2",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Injection SQL",
+   "explanation": "Une valeur de l'URL est collée dans le SQL.",
+   "question": "Lequel de ces codes est vulnérable ?",
+   "choices": [
+    "prepare('... WHERE ID = ?') puis execute([$id])",
+    "query(\"SELECT * FROM clients WHERE ID = \" . $_GET['id'])",
+    "query('SELECT COUNT(*) FROM clients')",
+    "prepare('... :id') puis execute(['id' => $id])"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-injectionsql-3",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Injection SQL",
+   "explanation": "OR '1'='1' est vrai pour toutes les lignes.",
+   "question": "Saisie `' OR '1'='1` dans le mot de passe d'une requête concaténée :",
+   "choices": [
+    "Mot de passe refusé",
+    "Le WHERE devient toujours vrai : connexion sans mot de passe",
+    "Erreur PHP",
+    "La table est supprimée"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-injectionsql-4",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Injection SQL",
+   "explanation": "Contre l'injection SQL, ce sont les requêtes préparées.",
+   "question": "`htmlspecialchars` protège contre…",
+   "choices": [
+    "l'injection SQL",
+    "le XSS (HTML/JS injecté dans la page)",
+    "les transactions",
+    "les triggers"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-injectionsql-5",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Injection SQL",
+   "explanation": "Principe du moindre privilège.",
+   "question": "Pourquoi éviter de connecter l'appli avec le compte root ?",
+   "choices": [
+    "root est plus lent",
+    "En cas d'injection, l'attaquant aurait tous les droits",
+    "root n'accepte pas PDO",
+    "Pour l'encodage"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-injectionsql-6",
+   "type": "true_false",
+   "subject": "R3.07",
+   "notion": "R3.07 · Injection SQL",
+   "explanation": "Toute requête HTTP se forge : un attaquant envoie ce qu'il veut.",
+   "statement": "Une valeur venant d'une liste déroulante HTML est sûre et peut être concaténée dans le SQL.",
+   "answer": false
+  },
+  {
+   "id": "r307-transactions-1",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Transactions et appels de procédures",
+   "explanation": "Le rollBack annule aussi les 3 premières.",
+   "question": "La 4e insertion d'une boucle de 5 échoue dans une transaction. Combien de lignes restent en base ?",
+   "choices": [
+    "3",
+    "0",
+    "4",
+    "5"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-transactions-2",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Transactions et appels de procédures",
+   "explanation": "execute() renvoie juste false.",
+   "question": "Sans `ERRMODE_EXCEPTION`, que se passe-t-il quand une insertion échoue dans le try ?",
+   "choices": [
+    "rollBack automatique",
+    "Pas d'exception : on arrive au commit avec des données partielles",
+    "PHP s'arrête",
+    "La transaction se répète"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-transactions-3",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Transactions et appels de procédures",
+   "explanation": "rollBack() fait l'inverse.",
+   "question": "Quelle méthode valide définitivement la transaction ?",
+   "choices": [
+    "save()",
+    "commit()",
+    "execute()",
+    "end()"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-transactions-4",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Transactions et appels de procédures",
+   "explanation": "Une facture sans ses lignes serait incohérente.",
+   "question": "Quel cas justifie le plus une transaction ?",
+   "choices": [
+    "Afficher une liste",
+    "Enregistrer un en-tête de facture et ses lignes",
+    "Compter les clients",
+    "Se connecter"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-transactions-5",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Transactions et appels de procédures",
+   "explanation": "Une valeur externe passe toujours par une requête préparée, même pour CALL.",
+   "question": "Comment appeler depuis PHP la procédure `creerPersonne` avec un nom saisi ?",
+   "choices": [
+    "query(\"CALL creerPersonne('$nom')\")",
+    "prepare('CALL creerPersonne(:nom)') puis execute",
+    "SELECT creerPersonne($nom)",
+    "exec('creerPersonne')"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-transactions-6",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Transactions et appels de procédures",
+   "explanation": "Le SELECT de la procédure renvoie un résultat normal.",
+   "question": "Comment lire le résultat de `CALL combienDePersonnes()` qui fait `SELECT x AS nbP` ?",
+   "choices": [
+    "$pdo->lastInsertId()",
+    "->fetchAll() puis [0]['nbP']",
+    "$stmt->rowCount()",
+    "On ne peut pas"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-transactions-7",
+   "type": "order",
+   "subject": "R3.07",
+   "notion": "R3.07 · Transactions et appels de procédures",
+   "explanation": "beginTransaction, requêtes, commit ; rollBack dans le catch.",
+   "prompt": "Remets la transaction dans l'ordre.",
+   "lines": [
+    "try {",
+    "    $pdo->beginTransaction();",
+    "    $stmt->execute([...]);  // en-tête et lignes",
+    "    $pdo->commit();",
+    "} catch (Exception $e) {",
+    "    $pdo->rollBack();",
+    "}"
+   ]
+  },
+  {
+   "id": "r307-validerunfor-1",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Valider un formulaire avant insertion",
+   "explanation": "^ et $ ancrent le début et la fin.",
+   "question": "Que vérifie `/^[0-9]{10}$/` ?",
+   "choices": [
+    "Au moins 10 chiffres",
+    "Exactement 10 chiffres et rien d'autre",
+    "Un nombre inférieur à 10",
+    "10 caractères quelconques"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-validerunfor-2",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Valider un formulaire avant insertion",
+   "explanation": "Le département va de 01 à 98 : 00 et 99 sont refusés, et il faut 5 chiffres.",
+   "code": "/^(?:0[1-9]|[1-8]\\d|9[0-8])\\d{3}$/",
+   "question": "Lequel est accepté par la regex de code postal du TP5 ?",
+   "choices": [
+    "00500",
+    "12000",
+    "99000",
+    "1200"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-validerunfor-3",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Valider un formulaire avant insertion",
+   "explanation": "filter_var renvoie la valeur si elle est valide, false sinon.",
+   "question": "Comment valider un email en PHP ?",
+   "choices": [
+    "strpos($mail, '@')",
+    "filter_var($mail, FILTER_VALIDATE_EMAIL)",
+    "is_email($mail)",
+    "preg_match('/@/', $mail)"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-validerunfor-4",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Valider un formulaire avant insertion",
+   "explanation": "L'utilisateur ne doit pas tout retaper.",
+   "question": "Le formulaire contient une erreur. Que faire ?",
+   "choices": [
+    "Insérer quand même",
+    "Réafficher le formulaire avec les valeurs saisies et les erreurs",
+    "Vider le formulaire",
+    "Rediriger vers l'accueil"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-validerunfor-5",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Valider un formulaire avant insertion",
+   "explanation": "?? donne '' quand la clé n'existe pas.",
+   "question": "Pourquoi `?? ''` dans `htmlspecialchars($_POST['ville'] ?? '')` ?",
+   "choices": [
+    "Pour échapper",
+    "Pour éviter une alerte si le champ n'existe pas encore (premier affichage)",
+    "Pour vider le champ",
+    "Pour la sécurité SQL"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-validerunfor-6",
+   "type": "mcq",
+   "subject": "R3.07",
+   "notion": "R3.07 · Valider un formulaire avant insertion",
+   "explanation": "Le serveur ne fait confiance à rien de ce qu'il reçoit.",
+   "question": "L'attribut HTML `required` est présent. Le contrôle PHP est-il utile ?",
+   "choices": [
+    "Non",
+    "Oui : une requête peut être envoyée sans passer par le formulaire",
+    "Seulement sur mobile",
+    "Seulement pour les emails"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r307-validerunfor-7",
+   "type": "order",
+   "subject": "R3.07",
+   "notion": "R3.07 · Valider un formulaire avant insertion",
+   "explanation": "Pas envoyé → vide ; envoyé → contrôles ; erreurs → réaffichage ; sinon insertion et confirmation.",
+   "prompt": "Remets dans l'ordre le traitement de la page formulaire.",
+   "lines": [
+    "if (!isset($_POST['nom'])) { /* afficher le formulaire vide */ }",
+    "else { $erreurs = verifierChamps($_POST);",
+    "  if (count($erreurs) > 0) { /* réafficher avec erreurs et valeurs */ }",
+    "  else { $id = insererClient($pdo, $_POST);",
+    "    echo \"Client créé : $id\"; }",
+    "}"
+   ]
   }
  ],
  "lessons": [
@@ -2817,7 +4998,7 @@
     },
     {
      "heading": "Mots de passe",
-     "text": "Jamais en clair, jamais `md5`/`sha1`. À l'inscription `password_hash`, à la connexion `password_verify`. Colonne `VARCHAR(255)`.",
+     "text": "Jamais en clair, jamais `md5`/`sha1` (le TP8 de MEDILOG utilise `md5` : à ne pas reproduire en vrai). À l'inscription `password_hash`, à la connexion `password_verify`. Colonne `VARCHAR(255)`.",
      "code": "$hash = password_hash($mdp, PASSWORD_DEFAULT);\nif (password_verify($saisi, $user['mdp_hash'])) { /* ok */ }"
     },
     {
@@ -2855,6 +5036,27 @@
    ]
   },
   {
+   "id": "web-multi",
+   "subject": "R3.01",
+   "title": "Recherche multicritère",
+   "notion": "R3.01 · Recherche multicritère",
+   "sections": [
+    {
+     "heading": "Le principe (MEDILOG, TP6)",
+     "text": "La clause `WHERE` dépend des critères remplis. On ajoute un **morceau de SQL écrit par le développeur** et la **valeur** correspondante seulement si le critère est rempli. Les valeurs passent toujours par `?`.",
+     "code": "$sql = 'SELECT Id, Designation, Type, Labo FROM medicaments';\n$criteres = '';\n$valeurs = [];\nif ($motRech != '') {\n    $criteres .= ' WHERE Designation LIKE ?';\n    $valeurs[] = '%' . $motRech . '%';\n}\nif ($typeRech != 'TOUS') {\n    $criteres .= ($criteres != '' ? ' AND' : ' WHERE') . ' Type = ?';\n    $valeurs[] = $typeRech;\n}\n$stmt = $cnx->prepare($sql . $criteres . ' ORDER BY Designation');\n$stmt->execute($valeurs);"
+    },
+    {
+     "heading": "Tri choisi par l'utilisateur",
+     "text": "On ne met **jamais** un nom de colonne venu de l'URL dans la requête : un `switch` sur un code (`DU`, `DD`…) choisit un `ORDER BY` écrit en dur."
+    },
+    {
+     "heading": "Listes déroulantes depuis la base",
+     "text": "`SELECT DISTINCT Labo FROM medicaments ORDER BY Labo`, puis un `foreach` qui écrit les `<option>`, avec une option `TOUS` en tête."
+    }
+   ]
+  },
+  {
    "id": "web-upload",
    "subject": "R3.01",
    "title": "Envoi de fichiers",
@@ -2875,22 +5077,116 @@
   {
    "id": "web-mvc",
    "subject": "R3.01",
-   "title": "Architecture MVC",
-   "notion": "R3.01 · Architecture MVC",
+   "title": "MVC et Yasmf : vue d'ensemble",
+   "notion": "R3.01 · MVC et Yasmf : vue d'ensemble",
    "sections": [
     {
-     "heading": "Trois rôles",
-     "text": "**Modèle** : les données et les règles (requêtes PDO, calculs). **Vue** : l'affichage HTML, sans requête SQL. **Contrôleur** : reçoit la requête, appelle le modèle, choisit la vue et lui passe les données.",
+     "heading": "Trois rôles, plus un routeur",
+     "text": "**Modèle** : les données et les règles métier, l'accès à la base. **Vue** : l'affichage. **Contrôleur** : lit la requête, appelle le modèle, choisit la vue.\n\nEn web, on ajoute un **routeur** : un point d'entrée unique (`index.php`) qui reçoit chaque requête et l'envoie au bon contrôleur. Le cours parle de « 3 + 1 » niveaux.",
      "diagram": "mvc"
     },
     {
-     "heading": "Contrôleur frontal",
-     "text": "Toutes les requêtes passent par **un seul point d'entrée** (`index.php`), qui lit par exemple `controller` et `action` dans l'URL et appelle la bonne méthode. Avantages : un seul endroit pour la session, la connexion, la sécurité.",
-     "code": "// index.php?controller=produits&action=liste\n$action = $_GET['action'] ?? 'liste';\n$ctrl = new ProduitsController($pdo);\n$vue = $ctrl->$action();   // en vrai : vérifier que l'action est autorisée"
+     "heading": "Dans Yasmf",
+     "text": "Yasmf (*Yet Another Simple MVC Framework*, de Franck Silvestre) range chaque rôle dans un dossier : `services/` = modèle, `views/` = vues, `controllers/` = contrôleurs, et `application/DefaultComponentFactory.php` = la fabrique propre à l'appli. Les classes du framework : `Router`, `HttpHelper`, `DataSource`, `View`, `ComponentFactory`.",
+     "code": "mon_appli/\n├─ application/DefaultComponentFactory.php\n├─ controllers/HomeController.php\n├─ services/UsersService.php\n├─ views/all_users.php\n├─ lib/vendor/autoload.php\n└─ index.php"
     },
     {
-     "heading": "Pourquoi ?",
-     "text": "Séparer les responsabilités : on change le HTML sans toucher au SQL, on teste le modèle sans navigateur, plusieurs personnes travaillent en parallèle. Les spécificités du framework vu en cours (YASMF) sont dans tes supports."
+     "heading": "Namespaces et autoload",
+     "text": "Le **namespace** suit le dossier (`controllers\\\\HomeController`). On importe avec `use`. L'autoload de **Composer** charge le bon fichier tout seul : un `use` oublié donne « classe introuvable »."
+    },
+    {
+     "heading": "Signes d'une mauvaise conception",
+     "text": "Du SQL ou un objet `PDO` manipulé dans un contrôleur. Un seul fichier qui lit `$_POST`, fait la requête et affiche le HTML. Une vue qui fait des requêtes. C'est exactement ce qu'il fallait corriger dans le projet **Mezabi MVC**."
+    }
+   ]
+  },
+  {
+   "id": "web-yasmf-cycle",
+   "subject": "R3.01",
+   "title": "Yasmf : cycle d'une requête",
+   "notion": "R3.01 · Yasmf : cycle d'une requête",
+   "sections": [
+    {
+     "heading": "Les 6 étapes",
+     "text": "1. **`index.php`** reçoit toutes les requêtes : autoload, `DataSource`, `Router` avec la fabrique, puis `route()`.\n\n2. Le **routeur** lit `controller` et `action` avec `HttpHelper::getParam` (défauts : `Home` et `index`).\n\n3. La **fabrique** crée le contrôleur (`buildControllerByName`), déjà muni de son service.\n\n4. Le routeur **appelle l'action** : `$controller->$action($pdo)`.\n\n5. Le **contrôleur** demande les données au service et remplit une `View` avec `setVar`.\n\n6. Le routeur appelle **`render()`** : la vue produit le HTML.",
+     "diagram": "mvc"
+    },
+    {
+     "heading": "Le routeur",
+     "text": "Il ne crée pas lui-même les contrôleurs : il délègue à la fabrique. Ajouter un contrôleur ne demande donc pas de toucher au routeur.",
+     "code": "public function route(string $prefix = '', DataSource $dataSource = null): void {\n    $controller = $this->createController();\n    $action = $this->createAction();\n    if ($dataSource != null) {\n        $view = $controller->$action($dataSource->getPdo());\n    } else {\n        $view = $controller->$action();\n    }\n    $view->render($prefix);\n}"
+    },
+    {
+     "heading": "HttpHelper et DataSource",
+     "text": "`HttpHelper::getParam('nom')` est **statique** : cherche dans `$_GET`, puis `$_POST`, sinon renvoie `null` (type `?string`). On l'utilise avec `?:` pour une valeur par défaut.\n\n`DataSource` garde hôte, port, base, utilisateur, mot de passe, encodage et fabrique le `PDO` avec `getPdo()`. Le contrôleur ne voit jamais les identifiants.",
+     "code": "$name = HttpHelper::getParam('name') ?: 'no name';"
+    },
+    {
+     "heading": "URL et formulaires",
+     "text": "`?controller=Articles&action=index&code_categorie=3` appelle `ArticlesController::index($pdo)`. Sans paramètre : `HomeController::index`. Dans un formulaire, `controller` et `action` passent en champs cachés.",
+     "code": "<form action=\"index.php\" method=\"post\">\n  <input hidden name=\"controller\" value=\"HelloWorld\">\n  <input hidden name=\"action\" value=\"sayHello\">\n  <input name=\"name\" type=\"text\">\n</form>"
+    }
+   ]
+  },
+  {
+   "id": "web-yasmf-ctrl",
+   "subject": "R3.01",
+   "title": "Yasmf : contrôleurs et services",
+   "notion": "R3.01 · Yasmf : contrôleurs et services",
+   "sections": [
+    {
+     "heading": "Un contrôleur",
+     "text": "Classe du namespace `controllers`. Chaque **méthode publique est une action** : elle lit les paramètres, appelle le service, prépare une `View` et **la renvoie**. Le service est **reçu dans le constructeur** (injection de dépendance) : le contrôleur ne le crée pas.",
+     "code": "class HomeController {\n    private UsersService $usersService;\n\n    public function __construct(UsersService $usersService) {\n        $this->usersService = $usersService;\n    }\n\n    public function index(PDO $pdo): View {\n        $statusId = (int)HttpHelper::getParam('status_id') ?: 2;\n        $stmt = $this->usersService->findUsersByStatus($pdo, $statusId);\n        $view = new View('views/all_users');\n        $view->setVar('search_stmt', $stmt);\n        return $view;\n    }\n}"
+    },
+    {
+     "heading": "Un service (le modèle)",
+     "text": "Classe du namespace `services`. Il **reçoit le `$pdo` en paramètre** (il ne crée pas de connexion), utilise des **requêtes préparées** et renvoie le résultat. On nomme les méthodes selon le métier (`findArticlesByCategorie`), pas selon l'écran.",
+     "code": "class UsersService {\n    public function findUsersByStatus(PDO $pdo, int $statusId): PDOStatement {\n        $stmt = $pdo->prepare('SELECT id, username FROM users WHERE status_id = :id ORDER BY username');\n        $stmt->execute(['id' => $statusId]);\n        return $stmt;   // la vue fera les fetch()\n    }\n}"
+    }
+   ]
+  },
+  {
+   "id": "web-yasmf-view",
+   "subject": "R3.01",
+   "title": "Yasmf : vues",
+   "notion": "R3.01 · Yasmf : vues",
+   "sections": [
+    {
+     "heading": "La classe View",
+     "text": "Un objet `View` connaît le chemin d'un fichier de vue (sans `.php`) et un tableau de variables. `setVar` ajoute une variable et renvoie `$this` (on peut enchaîner).",
+     "code": "$view = new View('views/hello_you');\n$view->setVar('name', $name);\nreturn $view;"
+    },
+    {
+     "heading": "render()",
+     "text": "`extract($this->viewParams)` transforme `['name' => 'Léo']` en variable `$name`, puis le fichier de vue est inclus avec `require_once`. **Le nom de la variable dans la vue est la clé passée à `setVar`** : une faute de frappe donne une variable indéfinie."
+    },
+    {
+     "heading": "Le fichier de vue",
+     "text": "Du HTML avec un peu de PHP pour afficher : boucles, `echo`. Jamais de SQL. On échappe ce qu'on affiche avec `htmlspecialchars`.",
+     "code": "<h1>Hello <?php echo htmlspecialchars($name) ?></h1>\n\n<?php while ($row = $articles->fetch()) { ?>\n  <tr><td><?php echo htmlspecialchars($row['designation']) ?></td></tr>\n<?php } ?>"
+    }
+   ]
+  },
+  {
+   "id": "web-yasmf-factory",
+   "subject": "R3.01",
+   "title": "Yasmf : la fabrique",
+   "notion": "R3.01 · Yasmf : la fabrique",
+   "sections": [
+    {
+     "heading": "Le rôle de ComponentFactory",
+     "text": "Interface du framework qui **construit contrôleurs et services à partir de leur nom**. Chaque appli l'implémente dans `application/DefaultComponentFactory.php`. C'est le patron **fabrique** : le routeur demande « Articles » sans savoir comment le construire.",
+     "code": "public function buildControllerByName(string $name): mixed {\n    return match ($name) {\n        'Home'     => new HomeController($this->buildServiceByName('Mezabi')),\n        'Articles' => new ArticlesController($this->buildServiceByName('Mezabi')),\n        default    => throw new NoControllerAvailableForNameException($name)\n    };\n}"
+    },
+    {
+     "heading": "Une seule instance du service",
+     "text": "Le service est créé une seule fois par requête puis réutilisé (comme un singleton local à la fabrique).",
+     "code": "private function buildMezabiService(): MezabiService {\n    if ($this->mezabiService == null) {\n        $this->mezabiService = new MezabiService();\n    }\n    return $this->mezabiService;\n}"
+    },
+    {
+     "heading": "Checklist pour ajouter une fonctionnalité",
+     "text": "1. Méthode dans le **service**. 2. **Contrôleur** (constructeur qui reçoit le service, action qui renvoie une `View`). 3. **Vue**. 4. **Une ligne dans `buildControllerByName`**. 5. Le **`use`** en haut de la fabrique.\n\nOubli de l'étape 4 : `NoControllerAvailableForNameException`."
     }
    ]
   },
@@ -2917,6 +5213,330 @@
     {
      "heading": "Checklist avant de rendre",
      "text": "Chaque page protégée vérifie la session. Chaque saisie est validée en PHP. Chaque requête avec une donnée externe est préparée. Chaque affichage de donnée est échappé. Chaque `header('Location')` est suivi de `exit`. Les mots de passe sont hachés. Retire les `var_dump` de débogage."
+    }
+   ]
+  },
+  {
+   "id": "sql-ldd",
+   "subject": "R3.07",
+   "title": "Créer les tables",
+   "notion": "R3.07 · Créer les tables",
+   "sections": [
+    {
+     "heading": "Base et encodage",
+     "text": "On crée la base en **`utf8mb4`** : il gère tous les caractères, accents et emojis compris (l'ancien `utf8` de MySQL ne les gère pas tous).",
+     "code": "CREATE DATABASE mezabi CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
+    },
+    {
+     "heading": "Clés",
+     "text": "Une **clé primaire** identifie une ligne et ne doit jamais changer. Si un code métier peut être modifié (code article), on ajoute un **identifiant technique** `INT AUTO_INCREMENT PRIMARY KEY` et on garde le code en `UNIQUE`.\n\nUne **clé étrangère** (`FOREIGN KEY ... REFERENCES`) oblige la valeur à exister dans l'autre table.",
+     "code": "CREATE TABLE articles (\n  ID_ARTICLE   INT AUTO_INCREMENT PRIMARY KEY,\n  CODE_ARTICLE VARCHAR(15) NOT NULL UNIQUE,\n  DESIGNATION  VARCHAR(30) NOT NULL,\n  CATEGORIE    INT NOT NULL,\n  FOREIGN KEY (CATEGORIE) REFERENCES a_categories(ID_CATEGORIE)\n);"
+    },
+    {
+     "heading": "Bien choisir les types",
+     "text": "**Prix** : `DECIMAL(10,2)`, jamais `FLOAT` (erreurs d'arrondi). **Code-barres, code postal, téléphone** : `CHAR`/`VARCHAR`, ce ne sont pas des nombres (zéros en tête, aucun calcul).\n\nSi une donnée dépend de plusieurs choses (le prix dépend de l'article, de la couleur **et** de la taille), on crée une table à **clé composée** sur ces trois colonnes.\n\nDevis et factures : une table **en-tête** (numéro, client, date) et une table **lignes** (article, quantité, prix)."
+    }
+   ]
+  },
+  {
+   "id": "sql-lmd",
+   "subject": "R3.07",
+   "title": "Requêtes et agrégats",
+   "notion": "R3.07 · Requêtes et agrégats",
+   "sections": [
+    {
+     "heading": "Écrire",
+     "text": "`INSERT` peut ajouter **plusieurs lignes** d'un coup. `UPDATE` sans `WHERE` touche **toutes** les lignes. Pour supprimer, on commence par les tables qui **référencent** (lignes, stocks), puis les tables référencées.",
+     "code": "INSERT INTO a_couleurs (DESIGNATION) VALUES ('Rouge'), ('Vert'), ('Bleu');\nUPDATE stocksprix SET PRIX = PRIX * 0.9;   -- -10 % sur tout\nDELETE FROM stocksprix WHERE STOCK = 0;"
+    },
+    {
+     "heading": "Lire",
+     "text": "**Jointure** pour afficher un libellé au lieu d'un ID. **Sous-requête** pour ne pas taper une valeur en dur. Une expression peut être nommée avec `AS`.",
+     "code": "SELECT A.CODE_ARTICLE, C.DESIGNATION\n  FROM articles A\n  JOIN a_categories C ON A.CATEGORIE = C.ID_CATEGORIE;\n\nSELECT * FROM stocksprix WHERE PRIX = (SELECT MAX(PRIX) FROM stocksprix);"
+    },
+    {
+     "heading": "Agréger",
+     "text": "`SUM`, `COUNT`, `MAX`, `MIN`, `AVG` résument plusieurs lignes. Avec `GROUP BY`, on obtient un résultat **par groupe**. Règle : **toute colonne affichée hors agrégat doit être dans le `GROUP BY`**. Pour filtrer sur un agrégat : `HAVING`, pas `WHERE`.",
+     "code": "SELECT E.NO_FCT, C.NOM_MAGASIN, SUM(L.QUANTITE * L.PRIX) AS MONTANT\n  FROM factures_entetes E\n  JOIN clients C ON E.CLIENT = C.ID_CLIENT\n  JOIN factures_lignes L ON L.NO_FCT = E.NO_FCT\n GROUP BY E.NO_FCT, C.NOM_MAGASIN;"
+    }
+   ]
+  },
+  {
+   "id": "sql-fonctions",
+   "subject": "R3.07",
+   "title": "Fonctions SQL utiles",
+   "notion": "R3.07 · Fonctions SQL utiles",
+   "sections": [
+    {
+     "heading": "Dates et contexte",
+     "text": "`CURDATE()` date du jour, `CURTIME()` heure, `CURRENT_USER()` utilisateur connecté. `DATE_FORMAT(d, '%d/%m/%Y')` formate une date ; `'%Y%m'` donne par exemple `202612`."
+    },
+    {
+     "heading": "Calculs",
+     "text": "`DIV` : division entière (`83 DIV 10` = 8). `MOD` : reste (`MOD(83, 10)` = 3, s'écrit aussi `83 MOD 10`). Utiles pour découper un nombre chiffre par chiffre."
+    },
+    {
+     "heading": "Chaînes",
+     "text": "`SUBSTRING(ch, depart, longueur)` : **les positions commencent à 1**. `CONCAT(a, b, …)` colle des chaînes. `LEFT(ch, n)` : les n premiers caractères. `LPAD(ch, n, '0')` complète à gauche (`LPAD(42, 5, '0')` = `00042`).",
+     "code": "SELECT SUBSTRING('300012', 2, 3);   -- '000'\nSELECT LPAD(7, 3, '0');            -- '007'\nSELECT CONCAT('2026', '12', '001'); -- '202612001'"
+    },
+    {
+     "heading": "NULL et dernier ID",
+     "text": "On teste l'absence de valeur avec **`IS NULL`**, jamais `= NULL` (toujours inconnu). `LAST_INSERT_ID()` donne l'ID `AUTO_INCREMENT` créé par le dernier `INSERT` de la connexion."
+    }
+   ]
+  },
+  {
+   "id": "sql-stock",
+   "subject": "R3.07",
+   "title": "Procédures et fonctions stockées",
+   "notion": "R3.07 · Procédures et fonctions stockées",
+   "sections": [
+    {
+     "heading": "Procédure ou fonction ?",
+     "text": "Une **procédure** (`CREATE PROCEDURE`) s'appelle avec **`CALL`** ; elle peut faire des `SELECT` et a des paramètres `IN`, `OUT`, `INOUT`.\n\nUne **fonction** (`CREATE FUNCTION ... RETURNS type`) renvoie **une valeur** avec `RETURN` et s'utilise **dans une requête** : `SELECT cherOuPas(PRIX) FROM stockprix;`."
+    },
+    {
+     "heading": "DELIMITER",
+     "text": "Le corps contient des `;`. On change donc de délimiteur avant la création pour que le client n'envoie pas la commande au premier `;`, puis on le remet. On place un `DROP ... IF EXISTS` avant chaque création.",
+     "code": "DELIMITER //\nDROP PROCEDURE IF EXISTS compterPersonnes //\nCREATE PROCEDURE compterPersonnes()\nBEGIN\n  DECLARE x INT;\n  SELECT COUNT(*) INTO x FROM personnes;\n  SELECT x AS nbP;\nEND //\nDELIMITER ;\n\nCALL compterPersonnes();"
+    },
+    {
+     "heading": "Variables",
+     "text": "**Locales** : `DECLARE x INT DEFAULT 2;` **au début** du `BEGIN`, puis `SET x = …;`. Elles disparaissent à la fin du bloc.\n\n**De session** : `SET @total = 0;`, sans `DECLARE`, avec `@`. Elles durent toute la connexion.\n\n`SELECT col INTO var FROM … WHERE …;` range un résultat dans une variable : la requête doit renvoyer **une seule ligne**."
+    },
+    {
+     "heading": "Paramètres",
+     "text": "`IN` (par défaut) : valeur d'entrée, une modification ne sort pas. `OUT` : la procédure écrit le résultat dedans. `INOUT` : les deux. À l'appel, on passe des variables de session pour récupérer les sorties.",
+     "code": "CREATE PROCEDURE carre(IN n INT, OUT res INT)\nBEGIN\n  SET res = n * n;\nEND\n\nCALL carre(7, @r);\nSELECT @r;   -- 49"
+    }
+   ]
+  },
+  {
+   "id": "sql-controle",
+   "subject": "R3.07",
+   "title": "Conditions, boucles et curseurs",
+   "notion": "R3.07 · Conditions, boucles et curseurs",
+   "sections": [
+    {
+     "heading": "Conditions",
+     "text": "`IF … THEN … ELSEIF … THEN … ELSE … END IF;`\n\n`CASE` type 1 compare une valeur : `CASE v WHEN 100 THEN … END CASE;`. Type 2 teste des conditions : `CASE WHEN prix > 50 THEN … ELSE … END CASE;`.",
+     "code": "IF prix > 100 THEN\n  SET res = 'cher';\nELSEIF prix > 20 THEN\n  SET res = 'moyen';\nELSE\n  SET res = 'pas cher';\nEND IF;"
+    },
+    {
+     "heading": "Boucles",
+     "text": "`WHILE cond DO … END WHILE;` teste **avant** : peut ne jamais s'exécuter.\n\n`REPEAT … UNTIL cond END REPEAT;` teste **après** : s'exécute **au moins une fois**, et s'arrête quand la condition devient vraie.",
+     "code": "SET i = 1;\nWHILE i <= 12 DO\n  SET i = i + 1;\nEND WHILE;"
+    },
+    {
+     "heading": "Curseurs",
+     "text": "Un **curseur** parcourt ligne par ligne le résultat d'un `SELECT`. Ordre : déclarer les variables, le curseur, puis le **handler** qui lève un drapeau quand il n'y a plus de ligne. Ensuite `OPEN`, boucle de `FETCH`, `CLOSE`.",
+     "code": "DECLARE fin INT DEFAULT 0;\nDECLARE p DECIMAL(10,2);\nDECLARE c CURSOR FOR SELECT PRIX FROM stockprix;\nDECLARE CONTINUE HANDLER FOR NOT FOUND SET fin = 1;\nOPEN c;\nFETCH c INTO p;\nWHILE fin = 0 DO\n  -- traiter p\n  FETCH c INTO p;\nEND WHILE;\nCLOSE c;"
+    }
+   ]
+  },
+  {
+   "id": "sql-facture",
+   "subject": "R3.07",
+   "title": "Fonction : numéro de facture",
+   "notion": "R3.07 · Fonction : numéro de facture",
+   "sections": [
+    {
+     "heading": "Le besoin (TP3)",
+     "text": "Créer l'en-tête d'une facture et renvoyer son numéro au format **`AAAAMMXXX`** : année, mois, puis un compteur sur 3 chiffres qui **repart à 001 chaque mois**."
+    },
+    {
+     "heading": "L'algorithme",
+     "text": "1. Préfixe du mois : `DATE_FORMAT(CURDATE(), '%Y%m')`.\n\n2. Plus grand numéro qui commence par ce préfixe : `MAX` avec `LIKE CONCAT(prefixe, '%')`.\n\n3. Aucun (`IS NULL`) : partir de `AAAAMM000`.\n\n4. Ajouter 1, insérer l'en-tête, renvoyer le numéro.",
+     "code": "CREATE FUNCTION genereFacture(idClient INT) RETURNS INT\nBEGIN\n  DECLARE maxi INT;\n  DECLARE prefixe VARCHAR(6);\n  SET prefixe = DATE_FORMAT(CURDATE(), '%Y%m');\n  SELECT MAX(NO_FCT) INTO maxi FROM factures_entetes\n   WHERE NO_FCT LIKE CONCAT(prefixe, '%');\n  IF maxi IS NULL THEN\n    SET maxi = CONCAT(prefixe, '000');\n  END IF;\n  INSERT INTO factures_entetes(CLIENT, NO_FCT, DATE_FCT)\n       VALUES (idClient, maxi + 1, CURDATE());\n  RETURN maxi + 1;\nEND"
+    },
+    {
+     "heading": "À savoir",
+     "text": "On l'appelle dans une requête : `SELECT genereFacture(1);`. Si MySQL refuse de créer une fonction (journal binaire actif), on lance une fois `SET GLOBAL log_bin_trust_function_creators = 1;`."
+    }
+   ]
+  },
+  {
+   "id": "sql-ean13",
+   "subject": "R3.07",
+   "title": "Code-barres EAN-13",
+   "notion": "R3.07 · Code-barres EAN-13",
+   "sections": [
+    {
+     "heading": "Structure",
+     "text": "13 chiffres : 7 pour le pays et le fabricant (300 à 379 = France), 5 pour le produit, et une **clé de contrôle** qui détecte une erreur de lecture."
+    },
+    {
+     "heading": "Calcul de la clé",
+     "text": "Sur les 12 premiers chiffres, de gauche à droite : rang **impair × 1**, rang **pair × 3**. On additionne (somme S), puis **clé = (10 − S MOD 10) MOD 10**.\n\nExemple `300012300001` : S = 3+0+0+0+1+6+3+0+0+0+0+3 = 16, clé = (10 − 6) MOD 10 = **4**.\n\nLe dernier `MOD 10` sert quand S est multiple de 10 : la clé vaut 0, pas 10."
+    },
+    {
+     "heading": "En SQL (TP3)",
+     "text": "`genereCodeBarre()` lit le début du code et le dernier numéro dans une table `parametres`, incrémente ce numéro, le complète à 5 chiffres, puis calcule la clé dans une boucle `WHILE` avec `SUBSTRING`.",
+     "code": "SET i = 1; SET s = 0;\nWHILE i <= 12 DO\n  IF MOD(i, 2) = 1 THEN\n    SET s = s + SUBSTRING(code, i, 1);\n  ELSE\n    SET s = s + 3 * SUBSTRING(code, i, 1);\n  END IF;\n  SET i = i + 1;\nEND WHILE;\nSET cle = MOD(10 - MOD(s, 10), 10);"
+    }
+   ]
+  },
+  {
+   "id": "sql-trigger",
+   "subject": "R3.07",
+   "title": "Triggers",
+   "notion": "R3.07 · Triggers",
+   "sections": [
+    {
+     "heading": "Principe",
+     "text": "Un **trigger** (déclencheur) s'exécute **tout seul** quand une ligne d'une table est insérée, modifiée ou supprimée. On ne l'appelle jamais.\n\n**Moment** : `BEFORE` (corriger ou refuser la donnée) ou `AFTER` (tracer). **Événement** : `INSERT`, `UPDATE` ou `DELETE`. `FOR EACH ROW` : une exécution par ligne touchée.",
+     "code": "DELIMITER //\nDROP TRIGGER IF EXISTS trg_clients_upd //\nCREATE TRIGGER trg_clients_upd AFTER UPDATE ON clients\nFOR EACH ROW\nBEGIN\n  -- instructions\nEND //\nDELIMITER ;"
+    },
+    {
+     "heading": "OLD et NEW",
+     "text": "`INSERT` : seulement **NEW** (la ligne créée). `UPDATE` : **OLD** (avant) et **NEW** (après). `DELETE` : seulement **OLD** (la ligne supprimée).\n\nOn lit une colonne avec `OLD.TELEPHONE`, `NEW.TELEPHONE`. Dans un `BEFORE`, on peut modifier la ligne avant écriture : `SET NEW.NOM = UPPER(NEW.NOM);`."
+    },
+    {
+     "heading": "Usages",
+     "text": "Historiser les modifications, tenir un stock ou un total à jour, interdire une opération."
+    }
+   ]
+  },
+  {
+   "id": "sql-histo",
+   "subject": "R3.07",
+   "title": "Trigger d'historisation",
+   "notion": "R3.07 · Trigger d'historisation",
+   "sections": [
+    {
+     "heading": "La table journal (TP6)",
+     "text": "`histo_modifs_clients` garde qui a changé quoi et quand : `MODE` ('C', 'M' ou 'S'), `ID_CLIENT`, `NOM_COLONNE`, `ANCIENNE_VALEUR` (NULL à la création), `NOUVELLE_VALEUR` (NULL à la suppression), `LADATE` (`CURDATE()`), `LHEURE` (`CURTIME()`), `UTILISATEUR` (`CURRENT_USER()`)."
+    },
+    {
+     "heading": "Trois triggers",
+     "text": "**Création** (`AFTER INSERT`) : une ligne de journal par colonne, avec `NEW.` et 'C'.\n\n**Modification** (`AFTER UPDATE`) : pour chaque colonne, on n'écrit **que si elle a changé**.\n\n**Suppression** (`AFTER DELETE`) : une ligne par colonne, avec `OLD.` et 'S'.",
+     "code": "IF NOT (OLD.TELEPHONE <=> NEW.TELEPHONE) THEN\n  INSERT INTO histo_modifs_clients(MODE, ID_CLIENT, NOM_COLONNE, ANCIENNE_VALEUR,\n              NOUVELLE_VALEUR, LADATE, LHEURE, UTILISATEUR)\n  VALUES ('M', NEW.ID_CLIENT, 'TELEPHONE', OLD.TELEPHONE, NEW.TELEPHONE,\n          CURDATE(), CURTIME(), CURRENT_USER());\nEND IF;"
+    },
+    {
+     "heading": "Le piège des NULL",
+     "text": "`OLD.col != NEW.col` vaut **NULL** si l'une des deux valeurs est NULL : le `IF` ne s'exécute pas et le changement n'est pas tracé. **`<=>`** compare aussi les NULL (`NULL <=> NULL` vaut vrai), d'où `NOT (OLD.col <=> NEW.col)`."
+    }
+   ]
+  },
+  {
+   "id": "sql-pdo",
+   "subject": "R3.07",
+   "title": "PDO : connexion et lecture",
+   "notion": "R3.07 · PDO : connexion et lecture",
+   "sections": [
+    {
+     "heading": "Se connecter",
+     "text": "PDO parle à MySQL, PostgreSQL… avec les mêmes méthodes. Le **DSN** décrit la base.",
+     "code": "$dsn = 'mysql:host=localhost;dbname=mezabi3;charset=utf8mb4';\n$options = [\n    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,\n    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,\n    PDO::ATTR_EMULATE_PREPARES => false\n];\ntry {\n    $pdo = new PDO($dsn, $user, $pass, $options);\n} catch (PDOException $e) {\n    echo 'Base injoignable : ' . $e->getMessage();\n}"
+    },
+    {
+     "heading": "Les trois options",
+     "text": "`ERRMODE_EXCEPTION` : une erreur SQL **lève une exception** (sinon elle passe en silence). `DEFAULT_FETCH_MODE` : forme des lignes lues. `EMULATE_PREPARES => false` : **vraies** requêtes préparées côté serveur."
+    },
+    {
+     "heading": "Lire",
+     "text": "Sans donnée externe : `query()`. Ligne par ligne : `while ($l = $res->fetch())`. Tout d'un coup : `fetchAll()`. `FETCH_ASSOC` → `$l['NOM']` ; `FETCH_OBJ` → `$l->NOM`. `rowCount()` : nombre de lignes touchées.",
+     "code": "$res = $pdo->query('SELECT ID, NOM FROM personnes ORDER BY NOM');\nwhile ($ligne = $res->fetch()) {\n    echo $ligne['NOM'];\n}"
+    },
+    {
+     "heading": "Ranger le code en fonctions",
+     "text": "Dans les TP, chaque accès est une fonction d'un fichier `..._fonctions.php` (`connecteBD()`, `verifCategorieClient($pdo, $cat)`…). La page n'a plus de SQL. `connecteBD` **relance** l'exception : c'est la page qui décide du message. C'est le « modèle » du MVC vu en R3.01."
+    }
+   ]
+  },
+  {
+   "id": "sql-prep",
+   "subject": "R3.07",
+   "title": "Requêtes préparées",
+   "notion": "R3.07 · Requêtes préparées",
+   "sections": [
+    {
+     "heading": "Le principe",
+     "text": "La requête part en deux temps : le **modèle** avec des emplacements, puis les **valeurs**. Le serveur ne mélange jamais les valeurs au code SQL : pas d'injection possible."
+    },
+    {
+     "heading": "? ou :nom",
+     "text": "Les `?` se remplissent **dans l'ordre**. Les paramètres nommés `:nom` sont plus lisibles quand il y en a beaucoup.",
+     "code": "$stmt = $pdo->prepare('SELECT * FROM personnes WHERE NOM = ? AND PRENOM = ?');\n$stmt->execute([$nom, $prenom]);\n\n$stmt = $pdo->prepare('SELECT * FROM personnes WHERE NOM = :leNom');\n$stmt->execute(['leNom' => $nom]);"
+    },
+    {
+     "heading": "bindParam et ID créé",
+     "text": "`bindParam` lie une **variable** : sa valeur est lue au moment de `execute()` (pratique pour réexécuter). Type optionnel : `PDO::PARAM_STR`, `PDO::PARAM_INT`. Après un `INSERT`, `$pdo->lastInsertId()` donne l'ID créé ; après `UPDATE`/`DELETE`, `rowCount()` donne le nombre de lignes modifiées.",
+     "code": "$stmt = $pdo->prepare('INSERT INTO personnes (NOM, PRENOM) VALUES (:leNom, :lePrenom)');\n$stmt->bindParam('leNom', $nom);\n$stmt->bindParam('lePrenom', $prenom);\n$stmt->execute();\n$id = $pdo->lastInsertId();"
+    },
+    {
+     "heading": "LIKE",
+     "text": "Le `%` va **dans la valeur**, pas dans le SQL : `$motif = 'Dup%';` puis `NOM LIKE ?`."
+    }
+   ]
+  },
+  {
+   "id": "sql-injection",
+   "subject": "R3.07",
+   "title": "Injection SQL",
+   "notion": "R3.07 · Injection SQL",
+   "sections": [
+    {
+     "heading": "Le mécanisme",
+     "text": "Une injection glisse du SQL dans une donnée saisie. Elle n'est possible que si la requête est **fabriquée en collant des chaînes**.",
+     "code": "$prenom = \"Jean'; DELETE FROM personnes; -- \";\n$sql = \"SELECT * FROM personnes WHERE PRENOM = '$prenom'\";\n// devient : ... WHERE PRENOM = 'Jean'; DELETE FROM personnes; -- '"
+    },
+    {
+     "heading": "Lecture de l'attaque",
+     "text": "La quote **ferme la chaîne**, `DELETE` devient une deuxième instruction, et `--` transforme la fin en **commentaire**. Autre classique : `' OR '1'='1` rend un `WHERE` toujours vrai et contourne une connexion."
+    },
+    {
+     "heading": "Se protéger",
+     "text": "**Requêtes préparées** pour toute valeur externe (formulaire, URL, cookie). Valider les champs côté serveur. Échapper à l'affichage avec `htmlspecialchars` (contre le XSS, une autre injection). Donner à l'utilisateur MySQL de l'appli **uniquement les droits utiles**."
+    }
+   ]
+  },
+  {
+   "id": "sql-transac",
+   "subject": "R3.07",
+   "title": "Transactions et appels de procédures",
+   "notion": "R3.07 · Transactions et appels de procédures",
+   "sections": [
+    {
+     "heading": "Transaction",
+     "text": "Plusieurs requêtes qui doivent réussir **ensemble** : `commit` enregistre tout, `rollBack` annule tout. Il faut `ERRMODE_EXCEPTION` pour sauter dans le `catch`. Cas typiques : une facture (en-tête + lignes), un virement (débit + crédit).",
+     "code": "try {\n    $pdo->beginTransaction();\n    $stmt = $pdo->prepare('INSERT INTO personnes (NOM, PRENOM) VALUES (?, ?)');\n    foreach ($personnes as $p) {\n        $stmt->execute([$p->getNom(), $p->getPrenom()]);\n    }\n    $pdo->commit();\n} catch (Exception $e) {\n    $pdo->rollBack();\n    echo 'Insertions annulées : ' . $e->getMessage();\n}"
+    },
+    {
+     "heading": "Appeler une procédure",
+     "text": "`CALL` s'envoie comme une requête. Si la procédure fait un `SELECT`, on lit son résultat avec `fetch()`. Avec des paramètres, on la prépare.",
+     "code": "$res = $pdo->query('CALL combienDePersonnes()')->fetchAll();\necho $res[0]['nbP'];\n\n$stmt = $pdo->prepare('CALL creerPersonne(:nom, :prenom)');\n$stmt->execute(['nom' => $nom, 'prenom' => $prenom]);\n$id = $stmt->fetch()['ID'];"
+    },
+    {
+     "heading": "Appeler une fonction",
+     "text": "Une fonction stockée s'utilise dans un `SELECT` : `$pdo->query('SELECT genereFacture(1) AS num')->fetch()['num']`."
+    }
+   ]
+  },
+  {
+   "id": "sql-form",
+   "subject": "R3.07",
+   "title": "Valider un formulaire avant insertion",
+   "notion": "R3.07 · Valider un formulaire avant insertion",
+   "sections": [
+    {
+     "heading": "La logique de la page (TP5)",
+     "text": "1. Formulaire pas envoyé : on l'affiche vide.\n\n2. Envoyé : on teste chaque champ et on note les erreurs.\n\n3. Erreurs : on réaffiche le formulaire, champs fautifs en rouge, valeurs reprises.\n\n4. Sinon : insertion par requête préparée et message avec l'ID créé, sans réafficher le formulaire."
+    },
+    {
+     "heading": "Les contrôles",
+     "text": "Textes : présents, non vides, `strlen($x) <= 35`. Téléphone : 10 chiffres. Email : `filter_var($mail, FILTER_VALIDATE_EMAIL)`. Code postal : regex française. Catégorie : doit exister en base.",
+     "code": "$ok = preg_match('/^[0-9]{10}$/', $tel);\n$ok = preg_match('/^(?:0[1-9]|[1-8]\\d|9[0-8])\\d{3}$/', $cp);\n$ok = filter_var($mail, FILTER_VALIDATE_EMAIL) !== false;\n$ok = isset($_POST['ville']) && trim($_POST['ville']) !== '' && strlen($_POST['ville']) <= 35;"
+    },
+    {
+     "heading": "Réafficher les valeurs",
+     "text": "On remet ce qui a été saisi, échappé.",
+     "code": "<input name=\"ville\" value=\"<?= htmlspecialchars($_POST['ville'] ?? '') ?>\">"
+    },
+    {
+     "heading": "Côté serveur obligatoire",
+     "text": "`required` ou `pattern` en HTML aident l'utilisateur mais se contournent : le contrôle PHP est obligatoire."
     }
    ]
   }
