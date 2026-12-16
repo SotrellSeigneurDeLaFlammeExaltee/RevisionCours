@@ -12,21 +12,18 @@ Session du jour ou par matière, QCM et vrai/faux, répétition espacée (FSRS),
 - 14 matières, 88 fiches, 680 exercices : R3.01 (dont Yasmf), R3.02, R3.03, R3.04, R3.06, R3.07 SQL, R3.08, R3.09, R3.10, R3.12, R3.13, R3.14, SAE S3.01, Droit du numérique.
 - Choix des QCM mélangés à l'affichage.
 
-## M2 — Rester accroché
-- Notification quotidienne à heure choisie + alerte du soir « série en danger ».
-- Widget Android : flamme, objectif du jour, module en cours.
-- Réparation de série sous 24 h.
+## v0.4.0 — Pratiquer, suivre, rester accroché ✅
+- Nouveaux exercices : textes à trous, ligne fautive, réponse tapée, paires ; 27 exercices générés aux valeurs aléatoires ; 837 exercices au total.
+- Bilan de fin de quiz, carnet d'erreurs, mini-contrôle chronométré noté /20, maîtrise par fiche, mode J-7.
+- Rappel quotidien à l'heure choisie + alerte « série en danger » à 20 h 30, widget Android.
+- Cours mis à jour sans réinstaller : packs signés Ed25519 téléchargés depuis GitHub.
 
-## M3 — Contenu à jour sans réinstaller
-- Mises à jour de contenu à la demande, dans la conversation Claude (Moodle, mails, vault).
-- L'app télécharge le pack depuis GitHub et vérifie sa signature Ed25519 (plus besoin de nouvel APK pour du contenu).
+## Ensuite
+- **Cas pratiques** : un scénario (ex. « la boutique Mezabi ») en plusieurs étapes enchaînées, chaque étape étant un exercice existant ; proposé à Léo, à valider.
+- Réparation de série sous 24 h.
+- Contenu : R3.05, annales, explications plus riches.
 
 ## M4 — Encore plus captivant
 - Ligue hebdo contre des adversaires simulés, défi de la semaine.
-- Nouveaux types : associations, textes à trous.
 - Mascotte animée, sons, particules.
 
-## Plus tard
-- Dates de contrôles et mode « J-7 ».
-- **Mini-contrôles** : épreuve chronométrée par matière, sans aide ni explication pendant l'épreuve, note sur 20 à la fin.
-- **Bilan de fin de quiz** : « tu es prêt / à retravailler » par fiche, avec les notions ratées et un lien direct vers la fiche concernée.

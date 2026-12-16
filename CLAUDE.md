@@ -17,3 +17,4 @@ App Flutter de révision (BUT Info S3). Lire `docs/DECISIONS.md` et `docs/ENGAGE
 - Mis à jour à la demande de Léo (pas de tâche planifiée) : lire Moodle, ses mails et le vault (`vaultObsidian`), puis compléter `content/pack.json`.
 - Jamais de copie des cours : uniquement des exercices reformulés.
 - Chaque question cite la notion et le chapitre d'origine.
+- Régénérer avec les scripts `tool/content/` (jamais le JSON à la main) ; `kit.py` pose la version (date du jour). Sur `main`, le workflow « Signer le pack » signe le pack et l'appli le télécharge sans réinstallation.
