@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -11,6 +12,8 @@ import '../features/generators/domain/default_generators.dart';
 import '../features/generators/domain/exercise_generator.dart';
 import '../features/insights/domain/insights.dart';
 import '../features/progress/data/local_store.dart';
+import '../features/reminders/data/device_reminders.dart';
+import '../features/reminders/domain/reminders.dart';
 import '../features/progress/domain/progress.dart';
 import '../features/review/domain/memory.dart';
 
@@ -111,6 +114,7 @@ class SessionSaver {
     await _ref.read(mistakesProvider.notifier).record(firstAttempts);
     await _ref.read(progressProvider.notifier).completeSession(xp);
     _ref.invalidate(cardsProvider);
+    await _ref.read(engagementSyncProvider).sync();
   }
 }
 
@@ -118,3 +122,70 @@ class SessionSaver {
 final examTimePerQuestionProvider = Provider<Duration?>(
   (ref) => MockExam.perQuestion,
 );
+
+final reminderSchedulerProvider = Provider<ReminderScheduler>(
+  (ref) => DeviceReminderScheduler(),
+);
+
+final widgetPublisherProvider = Provider<WidgetPublisher>(
+  (ref) => DeviceWidgetPublisher(),
+);
+
+final reminderSettingsProvider =
+    AsyncNotifierProvider<ReminderSettingsNotifier, ReminderSettings>(
+      ReminderSettingsNotifier.new,
+    );
+
+class ReminderSettingsNotifier extends AsyncNotifier<ReminderSettings> {
+  @override
+  Future<ReminderSettings> build() =>
+      ref.read(localStoreProvider).loadReminders();
+
+  Future<void> save(ReminderSettings settings) async {
+    await ref.read(localStoreProvider).saveReminders(settings);
+    state = AsyncData(settings);
+    await ref.read(engagementSyncProvider).sync();
+  }
+}
+
+/// Keeps notifications and the home-screen widget in step with progress.
+final engagementSyncProvider = Provider(EngagementSync.new);
+
+class EngagementSync {
+  EngagementSync(this._ref);
+
+  final Ref _ref;
+
+  /// Never throws: reminders and widget are a bonus, not a reason to crash.
+  Future<void> sync() async {
+    try {
+      final now = _ref.read(clockProvider)();
+      final progress = await _ref.read(progressProvider.future);
+      final settings = await _ref.read(reminderSettingsProvider.future);
+      const rules = ProgressRules();
+      final streak = rules.visibleStreak(progress, now);
+      await _ref
+          .read(reminderSchedulerProvider)
+          .replaceAll(
+            const ReminderPlanner().plan(
+              settings: settings,
+              now: now,
+              doneToday: rules.status(progress, now) == StreakStatus.safe,
+              streak: streak,
+            ),
+          );
+      final last = progress.lastSessionDay;
+      await _ref
+          .read(widgetPublisherProvider)
+          .publish(
+            WidgetSnapshot(
+              streak: progress.streak,
+              level: progress.level,
+              lastSessionDay: last == null ? null : WidgetSnapshot.day(last),
+            ),
+          );
+    } on Object catch (e) {
+      debugPrint('Rappels / widget non mis à jour : $e');
+    }
+  }
+}

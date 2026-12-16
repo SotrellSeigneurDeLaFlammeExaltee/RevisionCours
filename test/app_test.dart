@@ -7,6 +7,7 @@ import 'package:revizz/features/lessons/presentation/lesson_screen.dart';
 import 'package:revizz/features/insights/domain/insights.dart';
 import 'package:revizz/features/progress/data/local_store.dart';
 import 'package:revizz/features/progress/domain/progress.dart';
+import 'package:revizz/features/reminders/domain/reminders.dart';
 import 'package:revizz/features/session/presentation/exercise_views.dart';
 import 'package:revizz/features/session/presentation/order_view.dart';
 import 'package:revizz/features/session/presentation/practice_views.dart';
@@ -37,7 +38,44 @@ class FakeStore implements LocalStore {
   Future<ExamCalendar> loadExams() async => exams;
   @override
   Future<void> saveExams(ExamCalendar e) async => exams = e;
+
+  ReminderSettings reminders = const ReminderSettings();
+
+  @override
+  Future<ReminderSettings> loadReminders() async => reminders;
+  @override
+  Future<void> saveReminders(ReminderSettings r) async => reminders = r;
 }
+
+class FakeScheduler implements ReminderScheduler {
+  List<PlannedReminder> planned = [];
+
+  @override
+  Future<void> replaceAll(List<PlannedReminder> reminders) async =>
+      planned = reminders;
+}
+
+class FakePublisher implements WidgetPublisher {
+  WidgetSnapshot? last;
+
+  @override
+  Future<void> publish(WidgetSnapshot snapshot) async => last = snapshot;
+}
+
+/// The app with in-memory storage, notifications and widget.
+Widget testApp(
+  FakeStore store, {
+  FakeScheduler? scheduler,
+  FakePublisher? publisher,
+}) => ProviderScope(
+  overrides: [
+    localStoreProvider.overrideWithValue(store),
+    reminderSchedulerProvider.overrideWithValue(scheduler ?? FakeScheduler()),
+    widgetPublisherProvider.overrideWithValue(publisher ?? FakePublisher()),
+    examTimePerQuestionProvider.overrideWithValue(null),
+  ],
+  child: const RevizzApp(),
+);
 
 Future<void> tapText(WidgetTester tester, String text) async {
   final target = find.text(text).first;
@@ -93,11 +131,10 @@ Future<void> answerCurrent(WidgetTester tester) async {
 void main() {
   testWidgets('a full session updates streak, XP and memory', (tester) async {
     final store = FakeStore();
+    final scheduler = FakeScheduler();
+    final publisher = FakePublisher();
     await tester.pumpWidget(
-      ProviderScope(
-        overrides: [localStoreProvider.overrideWithValue(store)],
-        child: const RevizzApp(),
-      ),
+      testApp(store, scheduler: scheduler, publisher: publisher),
     );
     await tester.pumpAndSettle();
     expect(find.text('Session du jour'), findsOneWidget);
@@ -121,15 +158,20 @@ void main() {
     expect(store.progress.xp, greaterThan(Progress.initial.xp));
     expect(store.cards, hasLength(10));
     expect(find.text('Encore une session ?'), findsOneWidget);
+    // Today is done: no reminder left for today, the widget shows the streak.
+    final today = DateTime.now();
+    expect(
+      scheduler.planned.where(
+        (r) => r.at.day == today.day && r.at.month == today.month,
+      ),
+      isEmpty,
+    );
+    expect(scheduler.planned, isNotEmpty);
+    expect(publisher.last?.streak, 1);
   });
 
   testWidgets('a subject opens its course sheets', (tester) async {
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [localStoreProvider.overrideWithValue(FakeStore())],
-        child: const RevizzApp(),
-      ),
-    );
+    await tester.pumpWidget(testApp(FakeStore()));
     await tester.pumpAndSettle();
     final web = find.text('Développement web');
     await tester.scrollUntilVisible(web, 200);
@@ -161,15 +203,7 @@ void main() {
     tester,
   ) async {
     final store = FakeStore();
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          localStoreProvider.overrideWithValue(store),
-          examTimePerQuestionProvider.overrideWithValue(null),
-        ],
-        child: const RevizzApp(),
-      ),
-    );
+    await tester.pumpWidget(testApp(store));
     await tester.pumpAndSettle();
     final sql = find.text('SQL et programmation');
     await tester.scrollUntilVisible(sql, 200);

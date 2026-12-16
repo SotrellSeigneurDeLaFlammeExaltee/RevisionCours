@@ -1,13 +1,26 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/providers.dart';
 import 'core/theme.dart';
 import 'features/home/presentation/home_screen.dart';
 
 void main() => runApp(const ProviderScope(child: RevizzApp()));
 
-class RevizzApp extends StatelessWidget {
+class RevizzApp extends ConsumerStatefulWidget {
   const RevizzApp({super.key});
+
+  @override
+  ConsumerState<RevizzApp> createState() => _RevizzAppState();
+}
+
+class _RevizzAppState extends ConsumerState<RevizzApp> {
+  @override
+  void initState() {
+    super.initState();
+    // Reschedules reminders and refreshes the widget at each launch.
+    Future.microtask(() => ref.read(engagementSyncProvider).sync());
+  }
 
   @override
   Widget build(BuildContext context) => MaterialApp(

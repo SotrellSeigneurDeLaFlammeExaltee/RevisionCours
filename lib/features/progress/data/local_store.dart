@@ -4,6 +4,7 @@ import 'package:fsrs/fsrs.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../insights/domain/insights.dart';
+import '../../reminders/domain/reminders.dart';
 import '../../review/domain/memory.dart';
 import '../domain/progress.dart';
 
@@ -17,6 +18,7 @@ class LocalStore implements CardStore {
   static const _cardsKey = 'cards.v1';
   static const _mistakesKey = 'mistakes.v1';
   static const _examsKey = 'exams.v1';
+  static const _remindersKey = 'reminders.v1';
 
   final SharedPreferencesAsync _prefs;
 
@@ -66,6 +68,12 @@ class LocalStore implements CardStore {
 
   Future<void> saveExams(ExamCalendar exams) =>
       _prefs.setString(_examsKey, jsonEncode(exams.toJson()));
+
+  Future<ReminderSettings> loadReminders() =>
+      _read(_remindersKey, ReminderSettings.fromJson, const ReminderSettings());
+
+  Future<void> saveReminders(ReminderSettings settings) =>
+      _prefs.setString(_remindersKey, jsonEncode(settings.toJson()));
 
   Future<T> _read<T>(
     String key,
