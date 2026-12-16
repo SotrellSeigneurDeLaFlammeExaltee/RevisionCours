@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart' hide Card;
 import 'package:fsrs/fsrs.dart';
 import 'package:revizz/core/providers.dart';
 import 'package:revizz/features/lessons/presentation/lesson_screen.dart';
+import 'package:revizz/features/content/domain/pack_update.dart';
 import 'package:revizz/features/insights/domain/insights.dart';
 import 'package:revizz/features/progress/data/local_store.dart';
 import 'package:revizz/features/progress/domain/progress.dart';
@@ -62,6 +63,18 @@ class FakePublisher implements WidgetPublisher {
   Future<void> publish(WidgetSnapshot snapshot) async => last = snapshot;
 }
 
+class NoCache implements PackCache {
+  @override
+  Future<SignedPack?> read() async => null;
+  @override
+  Future<void> write(SignedPack pack) async {}
+}
+
+class NoRemote implements RemotePackSource {
+  @override
+  Future<SignedPack?> fetch() async => null;
+}
+
 /// The app with in-memory storage, notifications and widget.
 Widget testApp(
   FakeStore store, {
@@ -73,6 +86,8 @@ Widget testApp(
     reminderSchedulerProvider.overrideWithValue(scheduler ?? FakeScheduler()),
     widgetPublisherProvider.overrideWithValue(publisher ?? FakePublisher()),
     examTimePerQuestionProvider.overrideWithValue(null),
+    packCacheProvider.overrideWithValue(NoCache()),
+    remotePackSourceProvider.overrideWithValue(NoRemote()),
   ],
   child: const RevizzApp(),
 );
@@ -215,12 +230,27 @@ void main() {
       await tapText(tester, i == 19 ? 'Voir ma note' : 'Question suivante');
     }
     expect(find.textContaining('/ 20'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Terminer'), 300);
     await tapText(tester, 'Terminer');
+    expect(find.text('Terminer'), findsNothing, reason: 'écran fermé');
 
     expect(store.cards, hasLength(20));
     expect(store.progress.streak, 1);
     // Typed answers, blanks and pairs are answered right: not all missed.
     expect(store.mistakes.length, lessThan(20));
+  });
+
+  testWidgets('settings change the reminder plan', (tester) async {
+    final store = FakeStore();
+    final scheduler = FakeScheduler();
+    await tester.pumpWidget(testApp(store, scheduler: scheduler));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Réglages'), 300);
+    await tapText(tester, 'Réglages');
+    expect(find.textContaining('Version des cours'), findsOneWidget);
+    await tapText(tester, 'Me rappeler de réviser');
+    expect(store.reminders.enabled, isFalse);
+    expect(scheduler.planned, isEmpty);
+    await tapText(tester, 'Chercher de nouveaux cours');
+    expect(find.text('Tes cours sont déjà à jour.'), findsOneWidget);
   });
 }

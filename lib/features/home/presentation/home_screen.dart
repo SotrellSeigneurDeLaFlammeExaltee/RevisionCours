@@ -7,6 +7,7 @@ import '../../content/domain/content_pack.dart';
 import '../../progress/domain/progress.dart';
 import '../../lessons/presentation/subject_screen.dart';
 import '../../insights/domain/insights.dart';
+import '../../reminders/presentation/settings_screen.dart';
 import 'launcher.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -110,6 +111,15 @@ class _Home extends StatelessWidget {
               ),
             ),
           ),
+        const SizedBox(height: 12),
+        ListTile(
+          leading: const Icon(Icons.settings_outlined),
+          title: const Text('Réglages'),
+          subtitle: const Text('Rappels et mise à jour des cours'),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+          ),
+        ),
       ],
     );
   }

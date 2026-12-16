@@ -113,4 +113,4 @@ K.lesson("mgmt-events", "Scrum : événements", [
         "améliorer le **produit**. **Rétrospective** : entre membres de l'équipe → améliorer le **processus**."),
 ], notion=f"Scrum – événements {AG}")
 
-K.write(version="2026-12-15", keep_legacy=True)
+K.write(keep_legacy=True)

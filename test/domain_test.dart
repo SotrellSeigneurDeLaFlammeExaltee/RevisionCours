@@ -70,8 +70,8 @@ void main() {
 
     for (final (reason, exercise) in [
       (
-        'unknown type',
-        '{"id":"1","type":"x","subject":"A","notion":"n","explanation":"e"}',
+        'missing type',
+        '{"id":"1","subject":"A","notion":"n","explanation":"e"}',
       ),
       (
         'unknown subject',

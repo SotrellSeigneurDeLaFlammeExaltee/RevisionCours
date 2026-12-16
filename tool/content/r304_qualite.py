@@ -263,4 +263,4 @@ order(n, "Écris l'itérateur de Syracuse (méthodes clés).",
 import pratique_r304  # noqa: E402
 
 pratique_r304.add(K)
-K.write(version="2026-12-15", keep_legacy=True)
+K.write(keep_legacy=True)

@@ -3,6 +3,7 @@
 Chaque script crée un `Kit`, déclare fiches et exercices, puis appelle
 `write()`, qui remplace dans content/pack.json tout ce qui concerne la matière.
 """
+import datetime
 import json
 import unicodedata
 
@@ -10,6 +11,15 @@ import unicodedata
 def _slug(text, size=12):
     ascii_text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     return "".join(c for c in ascii_text.lower() if c.isalnum())[:size]
+
+
+def _next_version(current):
+    """Date du jour, suivie de .N si le pack a déjà changé aujourd'hui."""
+    today = datetime.date.today().isoformat()
+    if not current.startswith(today):
+        return today
+    revision = int(current.split(".")[1]) if "." in current else 1
+    return f"{today}.{revision + 1}"
 
 
 def sec(heading, text="", code=None, diagram=None):
@@ -109,8 +119,9 @@ class Kit:
         pack["subjects"] = [s for s in pack["subjects"] if s["id"] != sid] + [self.subject]
         pack["exercises"] = [e for e in pack["exercises"] if kept(e)] + self.exercises
         pack["lessons"] = [l for l in pack.get("lessons", []) if l["subject"] != sid] + self.lessons
-        if version:
-            pack["version"] = version
+        # La version (date du jour) doit croître : l'appli refuse un pack
+        # distant qui n'est pas plus récent que le sien.
+        pack["version"] = version or _next_version(pack.get("version", ""))
         with open(path, "w", encoding="utf-8") as f:
             json.dump(pack, f, ensure_ascii=False, indent=1)
         print(f"{sid} : {len(self.lessons)} fiches, {len(self.exercises)} exercices")

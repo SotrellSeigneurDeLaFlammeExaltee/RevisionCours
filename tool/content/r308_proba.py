@@ -173,4 +173,4 @@ tf(n, "Pour une chaîne régulière, la limite de πₙ dépend de l'état de d�
 import pratique_r308  # noqa: E402
 
 pratique_r308.add(K)
-K.write(version="2026-12-15")
+K.write()

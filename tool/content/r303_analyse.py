@@ -118,4 +118,4 @@ order(n, "Remets le scénario Gherkin dans l'ordre.",
 tf(n, "Il faut écrire au moins un scénario de cas d'erreur, pas seulement le cas nominal.", True, "Nominal, limites, erreurs.")
 
 
-K.write(version="2026-12-15", keep_legacy=True)
+K.write(keep_legacy=True)

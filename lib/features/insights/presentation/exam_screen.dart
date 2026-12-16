@@ -225,12 +225,16 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
                 ),
               ),
           ],
-          const SizedBox(height: 24),
-          FilledButton(
+        ],
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: FilledButton(
             onPressed: _saving ? null : _done,
             child: const Text('Terminer'),
           ),
-        ],
+        ),
       ),
     );
   }

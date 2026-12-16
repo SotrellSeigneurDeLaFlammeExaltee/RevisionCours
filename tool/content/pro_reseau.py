@@ -37,7 +37,7 @@ K.mcq(n, "Quand peut-on supprimer une ligne vers un réseau du LAN ?", ["Jamais"
       "Simplification vue en TD.")
 K.tf(n, "Le prochain saut doit être une adresse IP accessible directement depuis la machine.", True,
      "On ne peut envoyer qu'à un voisin sur un réseau relié.")
-K.write(version="2026-12-15")
+K.write()
 
 
 # ─────────────────────────────────────────────── R3.12 Anglais
@@ -68,7 +68,7 @@ K.mcq(n, "BUT Informatique :", ["Computer Science BUT", "University Technologica
 K.mcq(n, "What if you have no references to give ?", ["Leave the section empty", "References available upon request", "Remove the header", "Write « none »"], 1,
       "The section is never empty.")
 K.tf(n, "In the header, the postal address must end with « France ».", True, "The CV may be read abroad.")
-K.write(version="2026-12-15")
+K.write()
 
 
 # ─────────────────────────────────────────────── R3.13 Communication
@@ -111,7 +111,7 @@ K.mcq(n, "Qui rédige les comptes rendus de la commission ?", ["Le coordinateur"
       "Rôle dédié.")
 K.mcq(n, "Laquelle n'est pas une des 3 règles proposées pour une équipe info ?", ["Un tableau des tâches à jour", "Des rôles clairs",
       "Des points courts et réguliers", "Un seul développeur qui commite"], 3, "Au contraire : contribution équilibrée.")
-K.write(version="2026-12-15")
+K.write()
 
 
 # ─────────────────────────────────────────────── R3.14 PPP
@@ -155,4 +155,4 @@ K.mcq(n, "Pourquoi dire « je » plutôt que « on » dans l'Action ?", ["Par po
 K.mcq(n, "Un bon Résultat dans STAR est…", ["vague", "concret, idéalement chiffré, avec ce que tu en retiens", "une excuse", "une question"], 1, "Ex. : temps de chargement divisé par 2.")
 K.order(n, "Remets la méthode STAR dans l'ordre.", ["Situation", "Tâche", "Action", "Résultat"], "S, T, A, R.")
 K.tf(n, "Le pitch doit rester cohérent avec le CV et la lettre de motivation.", True, "Le recruteur compare les trois.")
-K.write(version="2026-12-15")
+K.write()

@@ -814,4 +814,4 @@ mcq(n, "Quelle ligne contient une faille ?", ["Ligne 1", "Ligne 2", "Ligne 3", "
 import pratique_r301  # noqa: E402
 
 pratique_r301.add(K)
-K.write(version="2026-12-15")
+K.write()

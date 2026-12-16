@@ -260,4 +260,4 @@ mcq(n, "Pourquoi les codes linéaires sont pratiques ?", ["Ils chiffrent", "d = 
 import pratique_r309  # noqa: E402
 
 pratique_r309.add(K)
-K.write(version="2026-12-15")
+K.write()

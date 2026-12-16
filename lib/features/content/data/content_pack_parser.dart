@@ -34,6 +34,8 @@ class ExerciseRegistry {
 
   final Map<String, ExerciseFactory> _factories;
 
+  bool knows(Object? type) => _factories.containsKey(type);
+
   Exercise parse(Json json, ExerciseBase base) {
     final type = read<String>(json, 'type');
     final factory = _factories[type];
@@ -216,6 +218,9 @@ class ContentPackParser {
     final exercises = <Exercise>[];
     for (final raw in read<List<dynamic>>(root, 'exercises')) {
       if (raw is! Json) throw const FormatException('Exercice invalide');
+      // A newer pack may bring kinds of exercise this version cannot play:
+      // they are skipped, the rest of the pack stays usable.
+      if (!_registry.knows(read<String>(raw, 'type'))) continue;
       final base = (
         id: readText(raw, 'id'),
         subjectId: readText(raw, 'subject'),

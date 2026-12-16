@@ -20,6 +20,8 @@ class _RevizzAppState extends ConsumerState<RevizzApp> {
     super.initState();
     // Reschedules reminders and refreshes the widget at each launch.
     Future.microtask(() => ref.read(engagementSyncProvider).sync());
+    // Fetches new signed course content in the background.
+    Future.microtask(() => ref.read(contentUpdateProvider).check());
   }
 
   @override

@@ -1,0 +1,36 @@
+name: Signer le pack de contenu
+
+# À chaque changement de content/pack.json sur main, signe le pack (Ed25519)
+# pour que l'appli l'accepte en mise à jour sans réinstaller l'APK.
+on:
+  push:
+    branches: [main]
+    paths: ["content/pack.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: sign-pack
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install "cryptography>=44,<47"
+      - name: Sign
+        env:
+          REVIZZ_PACK_SIGNING_KEY: ${{ secrets.REVIZZ_PACK_SIGNING_KEY }}
+        run: python3 tool/sign_pack.py
+      - name: Commit the signature
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/pack.json.sig
+          git diff --cached --quiet && exit 0
+          git commit -m "Signature du pack de contenu"
+          git push

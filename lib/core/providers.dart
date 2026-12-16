@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../features/content/data/content_pack_parser.dart';
+import '../features/content/data/pack_updater.dart';
+import '../features/content/domain/pack_update.dart';
 import '../features/content/domain/content_pack.dart';
 import '../features/generators/domain/default_generators.dart';
 import '../features/generators/domain/exercise_generator.dart';
@@ -30,7 +32,8 @@ final contentPackProvider = FutureProvider<ContentPack>((ref) async {
   // to start than this small decode and never completes in widget tests.
   final bytes = await rootBundle.load('content/pack.json');
   final source = utf8.decode(bytes.buffer.asUint8List());
-  final pack = ContentPackParser(ExerciseRegistry.defaults()).parse(source);
+  final bundled = ContentPackParser(ExerciseRegistry.defaults()).parse(source);
+  final pack = await ref.read(packUpdaterProvider).load(bundled);
   final subjectIds = {for (final s in pack.subjects) s.id};
   return pack.withExercises(
     ref.read(generatorsProvider).sample(Random(), subjectIds),
@@ -186,6 +189,44 @@ class EngagementSync {
           );
     } on Object catch (e) {
       debugPrint('Rappels / widget non mis à jour : $e');
+    }
+  }
+}
+
+final remotePackSourceProvider = Provider<RemotePackSource>(
+  (ref) => GitHubPackSource(),
+);
+
+final packCacheProvider = Provider<PackCache>((ref) => FilePackCache());
+
+final packUpdaterProvider = Provider(
+  (ref) => PackUpdater(
+    parser: ContentPackParser(ExerciseRegistry.defaults()),
+    verifier: Ed25519PackVerifier(),
+    cache: ref.read(packCacheProvider),
+    source: ref.read(remotePackSourceProvider),
+  ),
+);
+
+/// Looks for a newer signed pack; the app reloads its content if found.
+final contentUpdateProvider = Provider(ContentUpdate.new);
+
+class ContentUpdate {
+  ContentUpdate(this._ref);
+
+  final Ref _ref;
+
+  /// The new version, or null if the content is already up to date.
+  Future<String?> check() async {
+    try {
+      final current = await _ref.read(contentPackProvider.future);
+      final next = await _ref.read(packUpdaterProvider).update(current);
+      if (next == null) return null;
+      _ref.invalidate(contentPackProvider);
+      return next.version;
+    } on Object catch (e) {
+      debugPrint('Mise à jour du contenu impossible : $e');
+      return null;
     }
   }
 }

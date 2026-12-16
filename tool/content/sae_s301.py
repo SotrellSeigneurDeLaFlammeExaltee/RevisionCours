@@ -161,4 +161,4 @@ order(n, "Remets dans l'ordre le côté serveur.",
 import pratique_sae  # noqa: E402
 
 pratique_sae.add(K)
-K.write(version="2026-12-15")
+K.write()
