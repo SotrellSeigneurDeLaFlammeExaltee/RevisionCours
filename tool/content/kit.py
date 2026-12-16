@@ -22,6 +22,14 @@ def _next_version(current):
     return f"{today}.{revision + 1}"
 
 
+# Emoji de chaque matière, affiché sur ses cartes dans l'appli.
+ICONS = {
+    "R3.01": "🕸️", "R3.02": "☕", "R3.03": "🔍", "R3.04": "🧹", "R3.06": "🌐",
+    "R3.07": "🗄️", "R3.08": "🎲", "R3.09": "🔐", "R3.10": "📊", "R3.12": "🇬🇧",
+    "R3.13": "🗣️", "R3.14": "🧭", "SAE S3.01": "🛠️", "Droit": "⚖️",
+}
+
+
 def sec(heading, text="", code=None, diagram=None):
     s = {"heading": heading, "text": text}
     if code:
@@ -34,8 +42,10 @@ def sec(heading, text="", code=None, diagram=None):
 class Kit:
     def __init__(self, subject_id, name, color):
         self.subject = {"id": subject_id, "name": name, "color": color}
+        if subject_id in ICONS:
+            self.subject["icon"] = ICONS[subject_id]
         self.prefix = _slug(subject_id, 8)
-        self.lessons, self.exercises, self._count = [], [], {}
+        self.lessons, self.exercises, self.cases, self._count = [], [], [], {}
 
     def lesson(self, lid, title, sections, notion=None):
         """Déclare une fiche ; `notion` sert à la relier à des exercices existants."""
@@ -59,16 +69,19 @@ class Kit:
         e = self._base(n, "mcq", explanation, code, diagram)
         e.update(question=question, choices=choices, answer=answer)
         self.exercises.append(e)
+        return e["id"]
 
     def tf(self, n, statement, answer, explanation, code=None, diagram=None):
         e = self._base(n, "true_false", explanation, code, diagram)
         e.update(statement=statement, answer=answer)
         self.exercises.append(e)
+        return e["id"]
 
     def order(self, n, prompt, lines, explanation, diagram=None):
         e = self._base(n, "order", explanation, None, diagram)
         e.update(prompt=prompt, lines=lines)
         self.exercises.append(e)
+        return e["id"]
 
     def fill(self, n, prompt, template, answers, explanation, distractors=(), code=None):
         """Texte à trous : chaque ___ de `template` reçoit une réponse, dans l'ordre."""
@@ -78,6 +91,7 @@ class Kit:
         if distractors:
             e["distractors"] = list(distractors)
         self.exercises.append(e)
+        return e["id"]
 
     def bug(self, n, prompt, lines, bug, explanation):
         """Trouver la ligne fautive (`bug` = son indice, à partir de 0)."""
@@ -85,6 +99,7 @@ class Kit:
         e = self._base(n, "find_bug", explanation, None, None)
         e.update(prompt=prompt, lines=lines, bug=bug)
         self.exercises.append(e)
+        return e["id"]
 
     def short(self, n, question, answers, explanation, code=None, tolerance=None):
         """Réponse tapée (valeur, mot-clé, sortie d'un code) ; la 1re réponse est affichée."""
@@ -93,6 +108,7 @@ class Kit:
         if tolerance is not None:
             e["tolerance"] = tolerance
         self.exercises.append(e)
+        return e["id"]
 
     def match(self, n, prompt, pairs, explanation):
         """Associer des paires (3 à 6)."""
@@ -100,6 +116,21 @@ class Kit:
         e = self._base(n, "match", explanation, None, None)
         e.update(prompt=prompt, pairs=[list(p) for p in pairs])
         self.exercises.append(e)
+        return e["id"]
+
+    def case(self, cid, title, context, steps):
+        """Cas pratique : une situation, puis des étapes (récit, id d'exercice).
+
+        Les exercices sont créés avec les autres helpers, qui renvoient leur id ;
+        ils doivent rester compréhensibles seuls, car ils servent aussi en session.
+        """
+        assert 3 <= len(steps) <= 12, cid
+        known = {e["id"] for e in self.exercises}
+        for _, eid in steps:
+            assert eid in known, (cid, eid)
+        self.cases.append({"id": cid, "subject": self.subject["id"], "title": title,
+                           "context": context,
+                           "steps": [{"brief": b, "exercise": eid} for b, eid in steps]})
 
     def write(self, path="content/pack.json", version=None, keep_legacy=False):
         """Remplace la matière dans le pack.
@@ -119,9 +150,11 @@ class Kit:
         pack["subjects"] = [s for s in pack["subjects"] if s["id"] != sid] + [self.subject]
         pack["exercises"] = [e for e in pack["exercises"] if kept(e)] + self.exercises
         pack["lessons"] = [l for l in pack.get("lessons", []) if l["subject"] != sid] + self.lessons
+        pack["cases"] = [c for c in pack.get("cases", []) if c["subject"] != sid] + self.cases
         # La version (date du jour) doit croître : l'appli refuse un pack
         # distant qui n'est pas plus récent que le sien.
         pack["version"] = version or _next_version(pack.get("version", ""))
         with open(path, "w", encoding="utf-8") as f:
             json.dump(pack, f, ensure_ascii=False, indent=1)
-        print(f"{sid} : {len(self.lessons)} fiches, {len(self.exercises)} exercices")
+        print(f"{sid} : {len(self.lessons)} fiches, {len(self.exercises)} exercices, "
+              f"{len(self.cases)} cas pratiques")

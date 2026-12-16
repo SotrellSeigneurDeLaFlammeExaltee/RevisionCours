@@ -4,10 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/providers.dart';
+import '../../cases/presentation/case_screen.dart';
+import '../../content/domain/case_study.dart';
 import '../../content/domain/content_pack.dart';
 import '../../content/domain/exercise.dart';
 import '../../insights/domain/insights.dart';
 import '../../insights/presentation/exam_screen.dart';
+import '../../lessons/presentation/lesson_screen.dart';
+import '../../content/domain/lesson.dart';
 import '../../review/domain/memory.dart';
 import '../../session/presentation/session_screen.dart';
 
@@ -64,6 +68,39 @@ class Launcher {
       ),
     );
   }
+
+  /// Generated calculations only, with new values every time.
+  Future<void> drill() async {
+    final pack = await _ref.read(contentPackProvider.future);
+    final subjects = {for (final s in pack.subjects) s.id};
+    final exercises = _ref.read(generatorsProvider).sample(_random, subjects)
+      ..shuffle(_random);
+    await _play(exercises.take(SessionPlanner.defaultSize).toList());
+  }
+
+  Future<void> caseStudy(CaseStudy study) async {
+    final pack = await _ref.read(contentPackProvider.future);
+    final color = Color(pack.subject(study.subjectId)?.color ?? 0xFFFF7A1A);
+    if (!_context.mounted) return;
+    await Navigator.of(_context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => CaseScreen(study: study, color: color),
+      ),
+    );
+  }
+
+  /// Opens a course sheet, which ends on a quiz about it.
+  Future<void> lesson(Lesson lesson, Subject subject) =>
+      Navigator.of(_context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => LessonScreen(
+            lesson: lesson,
+            color: Color(subject.color),
+            onPractice: () =>
+                session(subjectId: subject.id, notion: lesson.notion),
+          ),
+        ),
+      );
 
   Future<void> _play(List<Exercise> exercises) async {
     if (exercises.isEmpty || !_context.mounted) return;

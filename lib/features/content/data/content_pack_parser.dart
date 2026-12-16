@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../domain/case_study.dart';
 import '../domain/content_pack.dart';
 import '../domain/exercise.dart';
 import '../domain/lesson.dart';
@@ -216,11 +217,15 @@ class ContentPackParser {
     final subjectIds = {for (final s in subjects) s.id};
     final ids = <String>{};
     final exercises = <Exercise>[];
+    final skipped = <String>{};
     for (final raw in read<List<dynamic>>(root, 'exercises')) {
       if (raw is! Json) throw const FormatException('Exercice invalide');
       // A newer pack may bring kinds of exercise this version cannot play:
       // they are skipped, the rest of the pack stays usable.
-      if (!_registry.knows(read<String>(raw, 'type'))) continue;
+      if (!_registry.knows(read<String>(raw, 'type'))) {
+        skipped.add(readText(raw, 'id'));
+        continue;
+      }
       final base = (
         id: readText(raw, 'id'),
         subjectId: readText(raw, 'subject'),
@@ -237,17 +242,74 @@ class ContentPackParser {
     }
     final lessonIds = <String>{};
     final lessons = [
-      for (final raw in (root['lessons'] ?? const []) as List<dynamic>)
-        _lesson(raw, subjectIds),
+      for (final raw in _list(root, 'lessons')) _lesson(raw, subjectIds),
     ];
     for (final l in lessons) {
       if (!lessonIds.add(l.id)) throw FormatException('${l.id} : id en double');
+    }
+    final byId = {for (final e in exercises) e.id: e};
+    final caseIds = <String>{};
+    final cases = <CaseStudy>[];
+    for (final raw in _list(root, 'cases')) {
+      final study = _case(raw, subjectIds, byId, skipped);
+      if (!caseIds.add(study.id)) {
+        throw FormatException('${study.id} : id en double');
+      }
+      if (study.steps.isNotEmpty) cases.add(study);
     }
     return ContentPack(
       version: readText(root, 'version'),
       subjects: subjects,
       exercises: exercises,
       lessons: lessons,
+      cases: cases,
+    );
+  }
+
+  /// An optional list of the pack: absent means empty.
+  List<dynamic> _list(Json root, String key) {
+    final value = root[key] ?? const <dynamic>[];
+    if (value is! List<dynamic>) {
+      throw FormatException('Liste attendue : $key');
+    }
+    return value;
+  }
+
+  /// A case refers to exercises of the pack, of its own subject. Steps whose
+  /// exercise this version cannot play are left out.
+  CaseStudy _case(
+    dynamic raw,
+    Set<String> subjectIds,
+    Map<String, Exercise> exercises,
+    Set<String> skipped,
+  ) {
+    if (raw is! Json) throw const FormatException('Cas pratique invalide');
+    final id = readText(raw, 'id');
+    final subjectId = readText(raw, 'subject');
+    if (!subjectIds.contains(subjectId)) {
+      throw FormatException('$id : matière inconnue');
+    }
+    final rawSteps = read<List<dynamic>>(raw, 'steps');
+    if (rawSteps.length < 3 || rawSteps.length > 12) {
+      throw FormatException('$id : 3 à 12 étapes attendues');
+    }
+    final steps = <CaseStep>[];
+    for (final s in rawSteps) {
+      if (s is! Json) throw FormatException('$id : étape invalide');
+      final ref = readText(s, 'exercise');
+      if (skipped.contains(ref)) continue;
+      final exercise = exercises[ref];
+      if (exercise == null || exercise.subjectId != subjectId) {
+        throw FormatException('$id : exercice inconnu $ref');
+      }
+      steps.add(CaseStep(brief: readText(s, 'brief'), exercise: exercise));
+    }
+    return CaseStudy(
+      id: id,
+      subjectId: subjectId,
+      title: readText(raw, 'title'),
+      context: _text(raw['context'], 'context', max: _maxLessonText),
+      steps: steps,
     );
   }
 
@@ -300,6 +362,7 @@ class ContentPackParser {
       id: readText(raw, 'id'),
       name: readText(raw, 'name'),
       color: 0xFF000000 | int.parse(hex.substring(1), radix: 16),
+      icon: _optionalText(raw['icon'], 'icon', 12) ?? '📘',
     );
   }
 }

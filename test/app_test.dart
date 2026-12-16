@@ -95,6 +95,7 @@ Widget testApp(
 Future<void> tapText(WidgetTester tester, String text) async {
   final target = find.text(text).first;
   await tester.ensureVisible(target);
+  await tester.pumpAndSettle();
   await tester.tap(target);
   await tester.pumpAndSettle();
 }
@@ -188,8 +189,13 @@ void main() {
   testWidgets('a subject opens its course sheets', (tester) async {
     await tester.pumpWidget(testApp(FakeStore()));
     await tester.pumpAndSettle();
+    await tapText(tester, 'Cours');
     final web = find.text('Développement web');
-    await tester.scrollUntilVisible(web, 200);
+    await tester.scrollUntilVisible(
+      web,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(web);
     await tester.pumpAndSettle();
     expect(find.text('Fiches de cours'), findsOneWidget);
@@ -220,9 +226,15 @@ void main() {
     final store = FakeStore();
     await tester.pumpWidget(testApp(store));
     await tester.pumpAndSettle();
+    await tapText(tester, 'Cours');
     final sql = find.text('SQL et programmation');
-    await tester.scrollUntilVisible(sql, 200);
+    await tester.scrollUntilVisible(
+      sql,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tapText(tester, 'SQL et programmation');
+    await tapText(tester, 'S\'entraîner');
     await tapText(tester, 'Mini-contrôle chronométré · noté sur 20');
 
     for (var i = 0; i < 20; i++) {
@@ -244,7 +256,12 @@ void main() {
     final scheduler = FakeScheduler();
     await tester.pumpWidget(testApp(store, scheduler: scheduler));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Réglages'), 300);
+    await tapText(tester, 'Moi');
+    await tester.scrollUntilVisible(
+      find.text('Réglages'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tapText(tester, 'Réglages');
     expect(find.textContaining('Version des cours'), findsOneWidget);
     await tapText(tester, 'Me rappeler de réviser');
@@ -252,5 +269,51 @@ void main() {
     expect(scheduler.planned, isEmpty);
     await tapText(tester, 'Chercher de nouveaux cours');
     expect(find.text('Tes cours sont déjà à jour.'), findsOneWidget);
+  });
+
+  testWidgets('a practical case is played step by step, then graded', (
+    tester,
+  ) async {
+    final store = FakeStore();
+    await tester.pumpWidget(testApp(store));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Pratique');
+    await tapText(tester, 'La boutique du torréfacteur');
+    expect(find.text('La situation'), findsOneWidget);
+    await tapText(tester, 'Commencer');
+    expect(find.text('Étape 1 / 8'), findsOneWidget);
+
+    while (find.textContaining('/ 20').evaluate().isEmpty) {
+      await answerCurrent(tester);
+      await tapText(tester, 'Continuer');
+    }
+    await tapText(tester, 'Terminer');
+    expect(store.cards, hasLength(8));
+    expect(store.progress.streak, 1);
+  });
+
+  testWidgets('the course search finds a sheet by its title', (tester) async {
+    await tester.pumpWidget(testApp(FakeStore()));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Cours');
+    await tester.enterText(find.byType(TextField), 'diffie');
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Symétrique, asymétrique et Diffie-Hellman'),
+      findsOneWidget,
+    );
+    expect(find.text('Développement web'), findsNothing);
+  });
+
+  testWidgets('express drills play generated exercises', (tester) async {
+    final store = FakeStore();
+    await tester.pumpWidget(testApp(store));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Calculs express');
+    while (find.text('Session terminée !').evaluate().isEmpty) {
+      await answerCurrent(tester);
+      await tapText(tester, 'Continuer');
+    }
+    expect(store.cards.keys, everyElement(startsWith('gen-')));
   });
 }

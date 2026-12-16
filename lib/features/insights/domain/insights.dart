@@ -118,11 +118,22 @@ class Mastery {
     List<Exercise> pool,
     Map<String, Card> cards,
     DateTime now,
+  ) => _average(pool.where((e) => e.notion == notion), cards, now);
+
+  /// 0..1 average over the exercises of a subject.
+  double ofSubject(
+    String subjectId,
+    List<Exercise> pool,
+    Map<String, Card> cards,
+    DateTime now,
+  ) => _average(pool.where((e) => e.subjectId == subjectId), cards, now);
+
+  double _average(
+    Iterable<Exercise> exercises,
+    Map<String, Card> cards,
+    DateTime now,
   ) {
-    final scores = [
-      for (final e in pool)
-        if (e.notion == notion) ofCard(cards[e.id], now),
-    ];
+    final scores = [for (final e in exercises) ofCard(cards[e.id], now)];
     if (scores.isEmpty) return 0;
     return scores.reduce((a, b) => a + b) / scores.length;
   }

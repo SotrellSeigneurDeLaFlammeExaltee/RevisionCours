@@ -242,4 +242,7 @@ tf(n, "Le RGPD interdit en principe toute collecte de données personnelles.", F
 import pratique_droit  # noqa: E402
 
 pratique_droit.add(K)
+import cas  # noqa: E402
+
+cas.droit(K)
 K.write()

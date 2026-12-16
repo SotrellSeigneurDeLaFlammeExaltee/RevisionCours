@@ -6,6 +6,7 @@ import '../../../core/theme.dart';
 import '../../content/domain/exercise.dart';
 import '../domain/session.dart';
 import 'exercise_views.dart';
+import 'feedback_panel.dart';
 import 'result_screen.dart';
 
 /// Plays a [Session] exercise by exercise, with instant feedback.
@@ -72,7 +73,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       ),
       bottomNavigationBar: _lastCorrect == null
           ? null
-          : _FeedbackPanel(
+          : FeedbackPanel(
               correct: _lastCorrect!,
               xp: _lastXp,
               explanation: exercise.explanation,
@@ -121,52 +122,4 @@ class _ComboBadge extends StatelessWidget {
       ),
     ),
   );
-}
-
-class _FeedbackPanel extends StatelessWidget {
-  const _FeedbackPanel({
-    required this.correct,
-    required this.xp,
-    required this.explanation,
-    required this.onContinue,
-  });
-
-  final bool correct;
-  final int xp;
-  final String explanation;
-  final VoidCallback onContinue;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = correct ? RevizzColors.success : RevizzColors.error;
-    return Container(
-      color: color.withValues(alpha: 0.15),
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-      child: SafeArea(
-        top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              correct ? 'Bien vu ! +$xp XP' : 'Pas tout à fait…',
-              style: TextStyle(
-                color: color,
-                fontSize: 20,
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(explanation),
-            const SizedBox(height: 16),
-            FilledButton(
-              style: FilledButton.styleFrom(backgroundColor: color),
-              onPressed: onContinue,
-              child: const Text('Continuer'),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }

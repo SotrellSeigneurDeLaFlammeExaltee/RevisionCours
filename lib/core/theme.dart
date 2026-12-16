@@ -16,11 +16,45 @@ ThemeData buildTheme(Brightness brightness) {
     primary: RevizzColors.fox,
     brightness: brightness,
   );
+  final light = brightness == Brightness.light;
+  final background = light ? const Color(0xFFFFF8F2) : scheme.surface;
   return ThemeData(
     colorScheme: scheme,
     useMaterial3: true,
+    scaffoldBackgroundColor: background,
+    appBarTheme: AppBarTheme(
+      backgroundColor: background,
+      surfaceTintColor: Colors.transparent,
+      scrolledUnderElevation: 0,
+      titleTextStyle: TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.w800,
+        color: scheme.onSurface,
+      ),
+    ),
+    cardTheme: CardThemeData(
+      elevation: 0,
+      color: light ? Colors.white : scheme.surfaceContainerLow,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.5)),
+      ),
+    ),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: light ? Colors.white : scheme.surfaceContainer,
+      indicatorColor: scheme.primaryContainer,
+      labelTextStyle: const WidgetStatePropertyAll(
+        TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+      ),
+    ),
+    tabBarTheme: TabBarThemeData(
+      labelStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+      indicatorColor: scheme.primary,
+      labelColor: scheme.primary,
+    ),
     textTheme: const TextTheme(
       headlineMedium: TextStyle(fontWeight: FontWeight.w900),
+      headlineSmall: TextStyle(fontWeight: FontWeight.w900),
       titleLarge: TextStyle(fontWeight: FontWeight.w800),
     ),
     filledButtonTheme: FilledButtonThemeData(

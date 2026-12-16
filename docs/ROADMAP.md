@@ -18,8 +18,14 @@ Session du jour ou par matière, QCM et vrai/faux, répétition espacée (FSRS),
 - Rappel quotidien à l'heure choisie + alerte « série en danger » à 20 h 30, widget Android.
 - Cours mis à jour sans réinstaller : packs signés Ed25519 téléchargés depuis GitHub.
 
+## v0.5.0 — Cas pratiques et nouvelle interface ✅
+- 6 cas pratiques (SQL, web, crypto, probas, qualité, droit) : un projet fictif en 7 à 8 étapes corrigées, noté sur 20.
+- Interface en 4 onglets : Aujourd'hui, Cours (cartes + recherche de fiches), Pratique, Moi (stats, maîtrise, contrôles à venir).
+- Page matière en 2 onglets (Fiches / S'entraîner), icône par matière, « Calculs express ».
+- Icône de l'appli : tête de renard (icône adaptative et à thème).
+
 ## Ensuite
-- **Cas pratiques** : un scénario (ex. « la boutique Mezabi ») en plusieurs étapes enchaînées, chaque étape étant un exercice existant ; proposé à Léo, à valider.
+- Plus de cas pratiques (Java, SAÉ, réseau, management).
 - Réparation de série sous 24 h.
 - Contenu : R3.05, annales, explications plus riches.
 

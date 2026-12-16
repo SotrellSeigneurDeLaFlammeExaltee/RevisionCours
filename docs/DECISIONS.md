@@ -56,3 +56,11 @@ Journal court des choix structurants. Une ligne = une décision, avec le pourquo
 - **Packs à distance** : l'app lit `content/pack.json` et `content/pack.json.sig` sur la branche `main` du repo (HTTPS, 5 Mo max, 20 s), vérifie la signature Ed25519 (clé publique dans l'app), puis le schéma, et ne garde qu'un pack plus récent. Version = date du jour (`.N` pour une révision du même jour), posée par `kit.py`. Le workflow « Signer le pack » signe sur `main` avec le secret `REVIZZ_PACK_SIGNING_KEY`. Les types d'exercice inconnus d'un pack récent sont ignorés.
 - Permissions Android : `INTERNET` (packs), `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED` (replanifier après redémarrage). Rien d'autre.
 - La CI compile aussi l'APK à chaque push, pour voir les erreurs natives avant la release.
+
+## Cas pratiques et interface à onglets (16/12/2026, v0.5.0)
+- Un cas pratique (`cases` dans le pack) = une situation + 3 à 12 étapes ; chaque étape a un récit et **renvoie à un exercice du pack** de la même matière. Ainsi ses réponses comptent pour la répétition espacée et le carnet d'erreurs, et l'exercice reste jouable seul en session. Une étape d'un type inconnu est ignorée, une référence inconnue fait refuser le pack.
+- Correction après chaque étape (on apprend en avançant), puis note /20 avec le même écran de résultat que le mini-contrôle.
+- Contenu écrit dans `tool/content/cas.py` (`K.case(...)`, les helpers de `kit.py` renvoient l'id de l'exercice créé).
+- Navigation : barre du bas à 4 onglets (Aujourd'hui, Cours, Pratique, Moi) ; « retour » ramène au premier onglet avant de quitter. Champ `icon` (emoji) optionnel par matière, posé par `kit.py`.
+- Icône de l'appli dessinée par `tool/branding/make_icon.py` (Pillow) : rien de binaire à la main, régénérable.
+
