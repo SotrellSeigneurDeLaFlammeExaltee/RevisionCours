@@ -352,3 +352,260 @@ def droit(K):
               False, "C'est une pseudonymisation : la table permet de revenir aux personnes, ce "
                      "sont toujours des données personnelles.")),
     ])
+
+
+def r302(K):
+    N = lambda t: f"R3.02 · {t}"  # noqa: E731
+    classe, hachage = N("Classe, constructeur et this"), N("Ensembles et tables de hachage")
+    K.case("cas-r302-mediatheque", "Le logiciel de la médiathèque",
+           "La médiathèque du quartier veut gérer ses livres et ses DVD en Java : fiches, "
+           "recherche rapide, réservations. Tu écris les classes et choisis les bonnes "
+           "collections.", [
+        ("Tu commences par la classe Livre ; son constructeur reçoit le titre.",
+         K.fill(classe, "Complète le constructeur de la classe Livre.",
+                "public class Livre {\n  private String titre;\n\n"
+                "  public ___(String titre) {\n    ___.titre = titre;\n  }\n}",
+                ["Livre", "this"],
+                "Le constructeur porte le nom de la classe, sans type de retour ; this désigne "
+                "l'objet courant, obligatoire quand le paramètre a le même nom que l'attribut.",
+                distractors=["void", "super"])),
+        ("Deux fiches du même livre (même ISBN) existent : `l1 == l2` renvoie false.",
+         K.mcq(classe, "Deux objets Livre ont le même ISBN mais l1 == l2 vaut false. Que faire ?",
+               ["Redéfinir equals (comparer les ISBN) et l'utiliser",
+                "Utiliser === à la place de ==", "Rendre l'attribut isbn static",
+                "Comparer les hashCode avec =="], 0,
+               "Sur des objets, == compare les références ; equals, redéfinie, compare les valeurs.")),
+        ("Livre et Dvd héritent de Document, dont l'attribut titre est private avec un getter getTitre().",
+         K.bug(N("Héritage"), "Cette classe ne compile pas. Quelle ligne est fautive ?",
+               ["public class Dvd extends Document {", "  private int duree;",
+                "  public Dvd(String titre, int duree) {", "    super(titre);",
+                "    this.duree = duree;", "  }", "  public String resume() {",
+                "    return titre + \" (\" + duree + \" min)\";", "  }", "}"], 7,
+               "Une classe fille n'accède pas aux membres private de sa mère : il faut getTitre().")),
+        ("Le catalogue est une List<Document> qui mélange livres et DVD ; on affiche "
+         "doc.resume() pour chacun.",
+         K.mcq(N("Polymorphisme"),
+               "Dans une List<Document> mélangeant Livre et Dvd, quelle version de resume() "
+               "s'exécute pour chaque élément ?",
+               ["Celle de la classe réelle de l'objet", "Toujours celle de Document",
+                "Celle de la première classe ajoutée", "Aucune : il faut un cast"], 0,
+               "Liaison dynamique : la méthode est choisie à l'exécution selon le type réel.")),
+        ("À l'accueil, on retrouve un document par son ISBN parmi 10 000, des centaines de fois par jour.",
+         K.mcq(hachage, "Quelle structure pour retrouver vite un document par son ISBN ?",
+               ["HashMap<String, Document>", "ArrayList<Document> parcourue",
+                "LinkedList<Document>", "Une pile de documents"], 0,
+               "Une table de hachage trouve une clé en temps constant ; une liste se parcourt.")),
+        ("Pour la page d'accueil, il faut la liste des auteurs, sans doublon et triée.",
+         K.mcq(hachage, "Des auteurs sans doublon et triés : quelle collection ?",
+               ["TreeSet<String>", "HashSet<String>", "ArrayList<String>", "LinkedList<String>"], 0,
+               "Un Set refuse les doublons ; TreeSet garde l'ordre (Comparable), HashSet aucun.")),
+        ("Les réservations d'un livre très demandé : premier arrivé, premier servi.",
+         K.fill(N("Piles et files"), "Complète la file des réservations.",
+                "Queue<String> resa = new LinkedList<>();\nresa.___(\"Léa\");\n"
+                "resa.offer(\"Tom\");\nString suivant = resa.___(); // Léa, retirée de la file",
+                ["offer", "poll"],
+                "offer ajoute en queue, poll retire et renvoie la tête (null si vide) ; peek "
+                "lirait sans retirer.",
+                distractors=["push", "peek", "pop"])),
+        ("Les ISBN sont aussi rangés dans un arbre binaire de recherche pour l'inventaire.",
+         K.mcq(N("Récursivité et arbres"),
+               "Quel parcours d'un ABR donne les ISBN dans l'ordre croissant ?",
+               ["Infixe (gauche, nœud, droite)", "Préfixe (nœud, gauche, droite)",
+                "Postfixe (gauche, droite, nœud)", "En largeur"], 0,
+               "À gauche les plus petits, à droite les plus grands : l'infixe sort tout trié.")),
+    ])
+
+
+def sae(K):
+    N = lambda t: f"SAE S3.01 · {t}"  # noqa: E731
+    git, reseau = N("Git et GitHub"), N("Sockets et threads JavaFX")
+    K.case("cas-sae-quiz", "Le quiz en réseau de l'équipe",
+           "Ton équipe de SAÉ code un quiz multijoueur en JavaFX : un serveur, des clients, "
+           "des questions lues dans un fichier, des scores sauvegardés. Tu prends en charge "
+           "la partie score et réseau, en respectant les règles Git du projet.", [
+        ("Tu démarres la fonctionnalité de score sur sa propre branche.",
+         K.order(git, "Remets dans l'ordre le travail sur une nouvelle branche.",
+                 ["git branch score", "git checkout score", "git add Score.java",
+                  "git commit -m \"feat: calcul du score\"", "git push -u origin score"],
+                 "Créer la branche, s'y placer, indexer, valider, puis publier avec le suivi (-u).")),
+        ("Tu corriges un bug : le score devenait négatif après une mauvaise réponse.",
+         K.mcq(N("Commits conventionnels"), "Quel message de commit respecte la convention ?",
+               ["fix: score négatif après une mauvaise réponse", "fix",
+                "US3.2", "correction de trucs"], 0,
+               "type: description explicite. Un type ou un identifiant seul ne suffit pas.")),
+        ("Tu ajoutes le dossier build/ au .gitignore.",
+         K.mcq(N("Commits conventionnels"), "Ajouter build/ au .gitignore : quel type de commit ?",
+               ["chore", "feat", "fix", "style"], 0,
+               "chore : ni code ni tests (configuration du dépôt).")),
+        ("Le pseudo d'un joueur doit faire 3 à 12 lettres ou chiffres.",
+         K.fill(N("Expressions régulières en Java"),
+                "Vérifie qu'un pseudo contient 3 à 12 lettres ou chiffres.",
+                "if (pseudo.___(\"[a-zA-Z0-9]{___}\")) {\n  // pseudo accepté\n}",
+                ["matches", "3,12"],
+                "matches exige que toute la chaîne corresponde ; {3,12} veut dire entre 3 et 12 fois.",
+                distractors=["find", "3-12"])),
+        ("Les questions sont lues ligne à ligne dans questions.txt, mais la boucle ne s'arrête jamais.",
+         K.bug(N("Fichiers et sérialisation en Java"),
+               "Cette lecture ne s'arrête pas en fin de fichier. Quelle ligne est fautive ?",
+               ["try (BufferedReader in = new BufferedReader(new FileReader(\"questions.txt\"))) {",
+                "  String ligne = in.readLine();", "  while (ligne != \"\") {",
+                "    questions.add(ligne);", "    ligne = in.readLine();", "  }", "}"], 2,
+               "readLine() renvoie null en fin de fichier : while (ligne != null).")),
+        ("Les meilleurs scores doivent survivre à la fermeture : on garde l'objet Classement entier.",
+         K.mcq(N("Fichiers et sérialisation en Java"),
+               "Comment enregistrer un objet Classement entier dans un fichier ?",
+               ["ObjectOutputStream.writeObject, Classement implémente Serializable",
+                "PrintWriter.println(classement)", "DataOutputStream.writeInt",
+                "RandomAccessFile.seek"], 0,
+               "La sérialisation écrit l'objet entier ; on le relit avec readObject et un cast.")),
+        ("Le serveur attend que les joueurs se connectent.",
+         K.mcq(reseau, "Que fait serverSocket.accept() ?",
+               ["Il bloque jusqu'à un client et renvoie une nouvelle Socket pour dialoguer",
+                "Il renvoie null tant qu'aucun client n'est là", "Il envoie les questions",
+                "Il ferme la connexion précédente"], 0,
+               "accept() est bloquant ; on échange ensuite sur la socket qu'il renvoie.")),
+        ("Quand un joueur clique sur « Rejoindre », toute la fenêtre se fige quelques secondes.",
+         K.mcq(reseau, "L'IHM JavaFX gèle pendant la connexion au serveur. Que faire ?",
+               ["Faire l'échange réseau dans une Task en arrière-plan",
+                "Ajouter Thread.sleep avant la connexion", "Passer la fenêtre en plein écran",
+                "Ouvrir la socket dans le constructeur de la vue"], 0,
+               "L'interface n'a qu'un thread : un appel bloquant dedans la gèle.")),
+    ])
+
+
+def r303(K):
+    N = lambda t: f"R3.03 · {t}"  # noqa: E731
+    acteurs, exig, us = (N("Projet et acteurs"), N("Exigences et analyse métier"),
+                         N("User stories, backlog et tests d'acceptation"))
+    K.case("cas-r303-cantine", "La réservation de repas au restaurant U",
+           "Le restaurant universitaire veut que les étudiants réservent leur repas en ligne. "
+           "Une ESN est choisie pour le réaliser. Tu fais l'analyse : acteurs, besoin réel, "
+           "user stories et tests d'acceptation.", [
+        ("Premier rendez-vous : chacun se présente.",
+         K.match(acteurs, "Associe chaque acteur à son rôle.",
+                 [("Service de restauration", "MOA"), ("ESN qui développe", "MOE"),
+                  ("Cabinet qui aide le client", "AMOA"), ("Étudiant qui réserve", "Utilisateur final")],
+                 "La MOA exprime le besoin et valide, la MOE réalise, l'AMOA assiste la MOA, "
+                 "l'utilisateur final utilise le produit au quotidien.")),
+        ("Le client veut tout le périmètre, un mois plus tôt, au même prix.",
+         K.mcq(acteurs, "Avancer la date sans budget en plus, à périmètre égal, risque de dégrader…",
+               ["la qualité", "rien, c'est possible", "le nombre d'utilisateurs", "la MOA"], 0,
+               "Triangle d'or : périmètre/qualité, coût, délais. Rapide et pas cher : qualité dégradée.")),
+        ("Le gérant demande « un bouton pour exporter les réservations en Excel ».",
+         K.mcq(exig, "Face à « un bouton pour exporter en Excel », que fait l'analyste ?",
+               ["Creuser le besoin : quelles données, pour qui, quand, sous quelle forme",
+                "Ajouter le bouton tel quel", "Refuser, Excel n'est pas une exigence",
+                "Le reporter au prochain projet"], 0,
+               "Une demande cache souvent une solution : le vrai besoin est peut-être de "
+               "prévoir les quantités en cuisine.")),
+        ("Les tests montrent que l'appli respecte la spécification à la lettre.",
+         K.tf(exig, "Une appli conforme à sa spécification est forcément validée.", False,
+              "Elle est vérifiée (bien faite). Validée veut dire qu'elle répond au besoin réel : "
+              "pas garanti si la spécification était mal comprise.")),
+        ("Tu écris la première user story.",
+         K.fill(us, "Complète la user story.",
+                "___ client du restaurant U, je veux réserver mon repas la veille ___ ne "
+                "pas faire la queue.",
+                ["En tant que", "afin de"],
+                "En tant que <rôle>, je veux <action> afin de <bénéfice>.",
+                distractors=["Pour", "parce que"])),
+        ("Le PO propose l'US « Gérer tout le restaurant ».",
+         K.mcq(us, "« Gérer tout le restaurant » ne tient pas dans un sprint. Quel critère INVEST manque ?",
+               ["Small", "Indépendante", "Négociable", "Valeur"], 0,
+               "Small : une US doit tenir dans un sprint ; on la découpe.")),
+        ("Tu écris le scénario nominal de la réservation.",
+         K.order(us, "Remets ce test d'acceptation dans l'ordre.",
+                 ["Given un étudiant connecté avec 5 € sur son compte",
+                  "And le menu du lendemain est publié",
+                  "When il réserve un repas à 3,30 €",
+                  "Then sa réservation est confirmée",
+                  "And son solde passe à 1,70 €"],
+                 "Given le contexte, When l'action, Then le résultat ; And prolonge l'étape précédente.")),
+        ("L'équipe rédige ce qui rend un travail « fini ».",
+         K.tf(us, "La définition de Fini est propre à chaque user story.", False,
+              "Elle est commune à toutes les US ; les tests d'acceptation, eux, sont propres à une US.")),
+    ])
+
+
+def r310(K):
+    GP, AG = "(Gestion de projets)", "(Agilité / SCRUM)"
+    K.case("cas-r310-festival", "Le site du festival",
+           "Une association organise un festival de musique et commande son site de billetterie "
+           "pour l'édition 2027. Tu pilotes le projet : cadrage, planning, charge, suivi, "
+           "puis passage en Scrum.", [
+        ("L'association hésite sur ce qu'il faut gérer comme un projet.",
+         K.mcq(f"Concept de projet {GP}", "Lequel est un projet ?",
+               ["Créer le site de billetterie de l'édition 2027",
+                "Répondre chaque jour aux mails des festivaliers",
+                "Mettre à jour le programme chaque semaine",
+                "Payer les factures chaque mois"], 0,
+               "Un projet est temporaire et unique ; le reste est permanent et répétitif (opérations).")),
+        ("Au lancement, tu écris objectifs, exclusions, livrables et critères d'acceptation.",
+         K.mcq(f"Processus de management de projet {GP}",
+               "L'énoncé du contenu (objectifs, exclusions, livrables) s'écrit pendant…",
+               ["le démarrage", "l'exécution", "la clôture", "la surveillance"], 0,
+               "Démarrage : le QUOI. Il engage sur le résultat et se vérifie au début et à la fin.")),
+        ("Tu construis le planning à partir de la commande.",
+         K.order(f"Décomposition PBS WBS RBS CBS {GP}", "Remets la démarche de planification dans l'ordre.",
+                 ["PBS : arbre des livrables", "WBS : toutes les tâches", "Durées des tâches",
+                  "RBS et CBS : ressources et coûts", "PERT : ordonnancement", "GANTT : planning à barres"],
+                 "Des livrables aux tâches, puis durées, ressources et coûts, réseau PERT, enfin Gantt.")),
+        ("La maquette demande 6 j·h ; deux graphistes y sont disponibles à 50 %.",
+         K.short(f"Jour·homme et durée des tâches {GP}",
+                 "6 j·h de travail, 2 personnes disponibles à 50 % : combien de jours ?", ["6"],
+                 "Durée = charge ÷ (personnes × disponibilité) = 6 ÷ (2 × 0,5) = 6 jours.",
+                 tolerance=0.01)),
+        ("Réunion de lancement : une demi-journée avec 4 personnes.",
+         K.short(f"Jour·homme et durée des tâches {GP}",
+                 "Une réunion de 0,5 jour à 4 personnes représente combien de j·h ?", ["2"],
+                 "0,5 jour × 4 personnes = 2 j·h.", tolerance=0.01)),
+        ("Chaque mois, une instance décide des arbitrages avec un compte rendu.",
+         K.mcq(f"Pilotage de projet {GP}", "Qui préside le comité de pilotage (COPIL) ?",
+               ["Le commanditaire", "Le Scrum Master", "Un développeur", "Un festivalier"], 0,
+               "Le COPIL est l'instance de décision, présidée par le commanditaire, compte rendu obligatoire.")),
+        ("La billetterie passe en Scrum : il faut décider de l'ordre des fonctionnalités.",
+         K.mcq(f"Scrum – rôles {AG}", "Qui ordonne le Product Backlog ?",
+               ["Le Product Owner", "Le Scrum Master", "Toute l'équipe par vote", "Le COPIL"], 0,
+               "Le PO, représentant unique du client, garant de la valeur.")),
+        ("Fin du sprint : l'équipe, seule, discute de sa façon de travailler.",
+         K.mcq(f"Scrum – événements {AG}",
+               "L'équipe seule améliore sa façon de travailler en fin de sprint : c'est…",
+               ["la rétrospective", "la revue de sprint", "la mêlée quotidienne", "l'affinage"], 0,
+               "La revue améliore le produit (avec les parties prenantes), la rétrospective le processus.")),
+        ("Le festival est passé : tu compares le prévu et le réel.",
+         K.mcq(f"Clôture de projet {GP}", "À la clôture, pourquoi garder les écarts mesurés ?",
+               ["Pour alimenter une base de métriques et mieux estimer les prochains projets",
+                "Pour désigner un coupable", "Pour recalculer le budget passé",
+                "Ce n'est pas utile"], 0,
+               "Les métriques par type de projet améliorent les estimations suivantes.")),
+    ])
+
+
+def r306(K):
+    n = "R3.06 · Table de routage IP"
+    K.case("cas-r306-mediatheque", "Le réseau de la médiathèque",
+           "La médiathèque a deux réseaux : les postes du public en 192.168.1.0/24, reliés au "
+           "routeur R1 (192.168.1.254). R1 est relié à R2 par 10.0.0.0/30 (R1 = 10.0.0.1, "
+           "R2 = 10.0.0.2). R2 dessert les serveurs en 192.168.2.0/24 et sort vers Internet. "
+           "Tu écris les tables de routage.", [
+        ("Un poste du public, 192.168.1.10, doit joindre Internet.",
+         K.mcq(n, "Postes en 192.168.1.0/24 derrière R1 (192.168.1.254) : prochain saut de la "
+                  "ligne Défaut d'un poste ?",
+               ["192.168.1.254", "10.0.0.2", "*", "192.168.2.254"], 0,
+               "La passerelle doit être joignable directement depuis le poste : c'est R1 côté LAN.")),
+        ("Toujours dans la table du poste : la ligne de son propre réseau.",
+         K.short(n, "Dans la table d'une machine, quel prochain saut pour son propre réseau "
+                    "(directement relié) ?", ["*"],
+                 "Réseau directement joignable : pas de routeur intermédiaire, on note *.")),
+        ("Dans la table de R1, il faut une ligne vers les serveurs 192.168.2.0/24.",
+         K.short(n, "R1 (10.0.0.1) est relié à R2 (10.0.0.2), qui dessert 192.168.2.0/24. "
+                    "Prochain saut de R1 vers 192.168.2.0/24 ?", ["10.0.0.2"],
+                 "Réseau du LAN non directement relié : P.S. = le routeur qui y mène, R2.")),
+        ("Tu comptes les lignes « * » de R1.",
+         K.short(n, "R1 a une patte en 192.168.1.0/24 et une en 10.0.0.0/30. Combien de lignes "
+                    "avec P.S. = * dans sa table ?", ["2"],
+                 "Un routeur a une ligne directe par branche connectée : ici deux.")),
+        ("Il reste la ligne Défaut de R1.",
+         K.tf(n, "R2 sort vers Internet : la ligne Défaut de R1 a pour prochain saut 10.0.0.2.", True,
+              "Toute destination inconnue part vers R2, qui mène à Internet.")),
+    ])

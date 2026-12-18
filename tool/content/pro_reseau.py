@@ -37,6 +37,9 @@ K.mcq(n, "Quand peut-on supprimer une ligne vers un réseau du LAN ?", ["Jamais"
       "Simplification vue en TD.")
 K.tf(n, "Le prochain saut doit être une adresse IP accessible directement depuis la machine.", True,
      "On ne peut envoyer qu'à un voisin sur un réseau relié.")
+import cas  # noqa: E402
+
+cas.r306(K)
 K.write()
 
 

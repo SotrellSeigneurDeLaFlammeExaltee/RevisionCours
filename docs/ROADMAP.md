@@ -19,13 +19,13 @@ Session du jour ou par matière, QCM et vrai/faux, répétition espacée (FSRS),
 - Cours mis à jour sans réinstaller : packs signés Ed25519 téléchargés depuis GitHub.
 
 ## v0.5.0 — Cas pratiques et nouvelle interface ✅
-- 6 cas pratiques (SQL, web, crypto, probas, qualité, droit) : un projet fictif en 7 à 8 étapes corrigées, noté sur 20.
+- 11 cas pratiques (SQL, web, Java, crypto, probas, qualité, analyse, management, réseau, SAÉ, droit) : un projet fictif en 5 à 9 étapes corrigées, noté sur 20.
 - Interface en 4 onglets : Aujourd'hui, Cours (cartes + recherche de fiches), Pratique, Moi (stats, maîtrise, contrôles à venir).
 - Page matière en 2 onglets (Fiches / S'entraîner), icône par matière, « Calculs express ».
 - Icône de l'appli : tête de renard (icône adaptative et à thème).
 
 ## Ensuite
-- Plus de cas pratiques (Java, SAÉ, réseau, management).
+- Un deuxième cas pratique pour les matières les plus lourdes (SQL, web, Java).
 - Réparation de série sous 24 h.
 - Contenu : R3.05, annales, explications plus riches.
 

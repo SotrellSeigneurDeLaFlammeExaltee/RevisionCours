@@ -335,4 +335,7 @@ tf(n, "Une matrice 5 × 5 avec 3 valeurs non nulles occupe 3 éléments dans la 
 import pratique_r302  # noqa: E402
 
 pratique_r302.add(K)
+import cas  # noqa: E402
+
+cas.r302(K)
 K.write()

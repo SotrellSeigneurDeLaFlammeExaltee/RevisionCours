@@ -55,7 +55,8 @@ class Kit:
         return notion
 
     def _base(self, notion, kind, explanation, code, diagram):
-        key = notion.split("· ", 1)[1]
+        # « R3.07 · Triggers » → « Triggers » ; anciennes notions : « Scrum – rôles (Agilité) ».
+        key = notion.split("· ", 1)[1] if "· " in notion else notion.split(" (")[0]
         self._count[key] = self._count.get(key, 0) + 1
         e = {"id": f"{self.prefix}-{_slug(key)}-{self._count[key]}", "type": kind,
              "subject": self.subject["id"], "notion": notion, "explanation": explanation}
