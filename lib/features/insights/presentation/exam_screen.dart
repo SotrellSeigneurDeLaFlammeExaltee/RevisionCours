@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme.dart';
 import '../../content/domain/exercise.dart';
+import '../../feedback/domain/sound.dart';
+import '../../progress/presentation/celebration_screen.dart';
 import '../../session/presentation/exercise_views.dart';
 import '../domain/insights.dart';
 import 'report_widgets.dart';
@@ -155,10 +157,18 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
 
   int get _right => widget.results.values.where((ok) => ok).length;
 
+  @override
+  void initState() {
+    super.initState();
+    ref.read(soundProvider).play(Sfx.complete);
+  }
+
   Future<void> _done() async {
     setState(() => _saving = true);
-    await ref.read(sessionSaverProvider).save(widget.results, 20 + 5 * _right);
-    if (mounted) Navigator.of(context).pop();
+    final outcome = await ref
+        .read(sessionSaverProvider)
+        .save(widget.results, 20 + 5 * _right);
+    if (mounted) celebrateOrClose(context, outcome);
   }
 
   @override

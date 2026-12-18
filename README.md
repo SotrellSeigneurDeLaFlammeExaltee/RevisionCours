@@ -7,7 +7,7 @@ Application Android de révision des cours du BUT Informatique, façon « une pe
 - Fiches de cours et exercices variés (QCM, textes à trous, ligne fautive, paires, calculs aux valeurs aléatoires).
 - Cas pratiques : un projet fictif résolu étape par étape, noté sur 20 ; mini-contrôles chronométrés.
 - Répétition espacée : l'app revient sur ce que tu oublies, au bon moment.
-- Série quotidienne, récompenses, notifications et widget pour garder le rythme.
+- Série quotidienne (réparable), objectif du jour, badges, renard animé, sons et confettis, notifications et widget pour garder le rythme.
 
 ## Installer
 

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/effects/fox_avatar.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme.dart';
 import '../../../core/ui.dart';
@@ -8,7 +9,9 @@ import '../../content/domain/content_pack.dart';
 import '../../insights/domain/insights.dart';
 import '../../insights/presentation/report_widgets.dart';
 import '../../reminders/presentation/settings_screen.dart';
+import '../domain/engagement.dart';
 import '../domain/progress.dart';
+import 'engagement_widgets.dart';
 
 /// Fourth tab: level, records, coming exams, mastery and settings.
 class ProfileTab extends ConsumerWidget {
@@ -23,6 +26,8 @@ class ProfileTab extends ConsumerWidget {
     final cards = ref.watch(cardsProvider).value ?? const {};
     final exams = ref.watch(examsProvider).value ?? const ExamCalendar();
     final streak = const ProgressRules().visibleStreak(progress, now);
+    final stats = ref.watch(badgeStatsProvider).value ?? const BadgeStats();
+    final unlocked = Achievements.all.where((a) => a.unlocked(stats)).length;
     final mastery = Mastery();
     final bySubject = [
       for (final s in pack.subjects)
@@ -54,6 +59,18 @@ class ProfileTab extends ConsumerWidget {
             _Stat('❄️', '${progress.freezes}', 'gels de série'),
           ],
         ),
+        Gaps.section,
+        const SectionTitle(
+          'Objectif du jour',
+          subtitle: 'Les XP à gagner chaque jour pour remplir ton anneau',
+        ),
+        const GoalPicker(),
+        Gaps.section,
+        SectionTitle(
+          'Badges',
+          subtitle: '$unlocked sur ${Achievements.all.length} débloqués',
+        ),
+        BadgesGrid(stats),
         Gaps.section,
         const SectionTitle(
           'Contrôles à venir',
@@ -136,7 +153,7 @@ class ProfileTab extends ConsumerWidget {
             child: Icon(Icons.settings_outlined),
           ),
           title: 'Réglages',
-          subtitle: 'Rappels et mise à jour des cours',
+          subtitle: 'Rappels, sons et mise à jour des cours',
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
           ),
@@ -160,16 +177,7 @@ class _LevelHeader extends StatelessWidget {
     ),
     child: Row(
       children: [
-        Container(
-          width: 72,
-          height: 72,
-          alignment: Alignment.center,
-          decoration: const BoxDecoration(
-            color: RevizzColors.fox,
-            shape: BoxShape.circle,
-          ),
-          child: const Text('🦊', style: TextStyle(fontSize: 40)),
-        ),
+        const FoxAvatar(mood: FoxMood.happy, size: 80),
         const SizedBox(width: 16),
         Expanded(
           child: Column(

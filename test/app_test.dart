@@ -7,6 +7,9 @@ import 'package:revizz/features/lessons/presentation/lesson_screen.dart';
 import 'package:revizz/features/content/domain/pack_update.dart';
 import 'package:revizz/features/insights/domain/insights.dart';
 import 'package:revizz/features/progress/data/local_store.dart';
+import 'package:revizz/features/feedback/domain/sound.dart';
+import 'package:revizz/features/progress/domain/engagement.dart';
+import 'package:revizz/features/progress/presentation/celebration_screen.dart';
 import 'package:revizz/features/progress/domain/progress.dart';
 import 'package:revizz/features/reminders/domain/reminders.dart';
 import 'package:revizz/features/session/presentation/exercise_views.dart';
@@ -46,6 +49,13 @@ class FakeStore implements LocalStore {
   Future<ReminderSettings> loadReminders() async => reminders;
   @override
   Future<void> saveReminders(ReminderSettings r) async => reminders = r;
+
+  AppPrefs prefs = const AppPrefs();
+
+  @override
+  Future<AppPrefs> loadPrefs() async => prefs;
+  @override
+  Future<void> savePrefs(AppPrefs p) async => prefs = p;
 }
 
 class FakeScheduler implements ReminderScheduler {
@@ -86,6 +96,8 @@ Widget testApp(
     reminderSchedulerProvider.overrideWithValue(scheduler ?? FakeScheduler()),
     widgetPublisherProvider.overrideWithValue(publisher ?? FakePublisher()),
     examTimePerQuestionProvider.overrideWithValue(null),
+    soundProvider.overrideWithValue(const SilentPlayer()),
+    ambientMotionProvider.overrideWithValue(false),
     packCacheProvider.overrideWithValue(NoCache()),
     remotePackSourceProvider.overrideWithValue(NoRemote()),
   ],
@@ -169,6 +181,14 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Continuer'));
     await tester.pumpAndSettle();
+
+    // First session: celebrated, with the first badge.
+    final celebration = tester.widget<CelebrationScreen>(
+      find.byType(CelebrationScreen),
+    );
+    expect(celebration.outcome.badges.map((b) => b.id), contains('first'));
+    expect(celebration.outcome.streakUp, isTrue);
+    await tapText(tester, 'Continuer');
 
     expect(store.progress.streak, 1);
     expect(store.progress.xp, greaterThan(Progress.initial.xp));
@@ -267,8 +287,35 @@ void main() {
     await tapText(tester, 'Me rappeler de réviser');
     expect(store.reminders.enabled, isFalse);
     expect(scheduler.planned, isEmpty);
+    await tapText(tester, 'Sons');
+    expect(store.prefs.sound, isFalse);
     await tapText(tester, 'Chercher de nouveaux cours');
     expect(find.text('Tes cours sont déjà à jour.'), findsOneWidget);
+  });
+
+  testWidgets('the profile sets the daily goal and lists badges', (
+    tester,
+  ) async {
+    final store = FakeStore();
+    await tester.pumpWidget(testApp(store));
+    await tester.pumpAndSettle();
+    expect(find.text('Objectif du jour'), findsOneWidget);
+    expect(find.text('0 / 50 XP'), findsOneWidget);
+    await tapText(tester, 'Moi');
+    await tester.scrollUntilVisible(
+      find.text('Sérieux · 100 XP'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tapText(tester, 'Sérieux · 100 XP');
+    expect(store.prefs.dailyGoal, 100);
+    expect(find.text('0 sur 15 débloqués'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Major de promo'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Major de promo'), findsOneWidget);
   });
 
   testWidgets('a practical case is played step by step, then graded', (
@@ -309,6 +356,11 @@ void main() {
     final store = FakeStore();
     await tester.pumpWidget(testApp(store));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Calculs express'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tapText(tester, 'Calculs express');
     while (find.text('Session terminée !').evaluate().isEmpty) {
       await answerCurrent(tester);

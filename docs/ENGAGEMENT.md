@@ -46,6 +46,12 @@ Chaque levier est relié à une fonctionnalité concrète.
 - Mascotte expressive qui réagit (contente, déçue, endormie si la série casse).
 - Textes très courts, tutoiement, ton complice.
 
+## État (v0.6.0)
+Faits : déclencheurs (notification, widget), session en 1 tap, coffre, série + gels gagnés tous les 7 jours, flamme qui change de couleur, notification du soir, réparation de série, barre de niveau entamée, objectif du jour à anneau, maîtrise par notion et matière, retour immédiat (couleur, vibration, son, secousse), combo, fin de session (étoiles, XP, coffre), célébration, badges, mascotte qui réagit, FSRS, entrelacement, correction expliquée.
+À faire : pic de fin, ligue fantôme, défi de la semaine, Zeigarnik sur l'accueil.
+
 ## Garde-fous
 - Aucune donnée personnelle ne quitte le téléphone.
 - Les notifications restent réglables (heure, nombre) — un utilisateur agacé désinstalle.
+- Les sons se coupent dans Réglages.
+- Pas de culpabilisation : on montre ce qu'on peut gagner ou sauver, jamais de reproche.

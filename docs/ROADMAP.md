@@ -24,12 +24,18 @@ Session du jour ou par matière, QCM et vrai/faux, répétition espacée (FSRS),
 - Page matière en 2 onglets (Fiches / S'entraîner), icône par matière, « Calculs express ».
 - Icône de l'appli : tête de renard (icône adaptative et à thème).
 
+## v0.6.0 — Effets, sons et motivation ✅
+- Renard animé qui réagit (content, fier, déçu, endormi), confettis, secousse sur une erreur, étoiles et compteurs animés en fin de session.
+- Sons courts (bonne réponse, erreur, combo, coffre, niveau, série), désactivables.
+- Objectif du jour au choix (20 à 150 XP) avec anneau, semaine de flammes, flamme qui change de couleur à 7, 30 et 100 jours.
+- Réparation de série (2 sessions le jour du retour), compte à rebours avant minuit.
+- 15 badges, écran de célébration (série, niveau, objectif, badges).
+
 ## Ensuite
 - Un deuxième cas pratique pour les matières les plus lourdes (SQL, web, Java).
-- Réparation de série sous 24 h.
+- Pic de fin : finir chaque session sur une question bien maîtrisée.
 - Contenu : R3.05, annales, explications plus riches.
 
 ## M4 — Encore plus captivant
 - Ligue hebdo contre des adversaires simulés, défi de la semaine.
-- Mascotte animée, sons, particules.
 

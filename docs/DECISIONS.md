@@ -64,3 +64,11 @@ Journal court des choix structurants. Une ligne = une décision, avec le pourquo
 - Navigation : barre du bas à 4 onglets (Aujourd'hui, Cours, Pratique, Moi) ; « retour » ramène au premier onglet avant de quitter. Champ `icon` (emoji) optionnel par matière, posé par `kit.py`.
 - Icône de l'appli dessinée par `tool/branding/make_icon.py` (Pillow) : rien de binaire à la main, régénérable.
 
+
+## Effets, sons et leviers d'engagement (18/12/2026, v0.6.0)
+- Leviers choisis dans `docs/ENGAGEMENT.md`, côté motivation : objectif du jour choisi par l'utilisateur (engagement), anneau qui se remplit (gradient d'objectif), semaine de flammes, flamme qui change de couleur à 7/30/100 jours (dotation), réparation de série, 15 badges dont les verrouillés montrent leur progression, célébration après une session marquante. Pas de culpabilisation : le renard s'endort, il ne pleure pas sur l'utilisateur.
+- **Réparation de série** : une série cassée par un seul jour manqué (gels compris) revient si l'on fait 2 sessions le jour du retour. L'état (`repairStreak`, `repairDay`) est dans `Progress`, les anciennes données restent lisibles.
+- Historique des 28 derniers jours (`activeDays`), XP du jour, nombre de sessions et de sessions parfaites dans `Progress` ; préférences (objectif, sons) dans `AppPrefs` (`prefs.v1`). Tout reste sur le téléphone.
+- Badges = `Achievement` (le nom `Badge` est pris par Material) ; un badge de plus = une entrée de `Achievements.all`.
+- Sons : 7 WAV courts générés par `tool/branding/make_sounds.py` (numpy, rien de binaire à la main), joués par `audioplayers` derrière l'interface `SoundPlayer` ; désactivables dans Réglages, jamais bloquants. Aucune permission Android en plus.
+- Mascotte dessinée en vectoriel (`FoxAvatar`, mêmes formes que l'icône) avec humeurs ; effets dans `lib/core/effects/` (confettis, secousse, anneau, compteur, flamme). Les animations en boucle sont coupées en test par `ambientMotionProvider`.

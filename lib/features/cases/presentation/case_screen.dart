@@ -1,8 +1,12 @@
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../core/providers.dart';
 
 import '../../content/domain/case_study.dart';
 import '../../content/presentation/content_widgets.dart';
+import '../../feedback/domain/sound.dart';
 import '../../insights/presentation/exam_screen.dart';
 import '../../insights/presentation/report_widgets.dart';
 import '../../session/presentation/exercise_views.dart';
@@ -10,17 +14,17 @@ import '../../session/presentation/feedback_panel.dart';
 
 /// Plays a [CaseStudy]: the situation, then each step with its correction,
 /// then a grade /20 like a mock exam.
-class CaseScreen extends StatefulWidget {
+class CaseScreen extends ConsumerStatefulWidget {
   const CaseScreen({required this.study, required this.color, super.key});
 
   final CaseStudy study;
   final Color color;
 
   @override
-  State<CaseScreen> createState() => _CaseScreenState();
+  ConsumerState<CaseScreen> createState() => _CaseScreenState();
 }
 
-class _CaseScreenState extends State<CaseScreen> {
+class _CaseScreenState extends ConsumerState<CaseScreen> {
   final _views = ExerciseViewRegistry.defaults();
   final _results = <String, bool>{};
   final _clock = Stopwatch();
@@ -38,6 +42,7 @@ class _CaseScreenState extends State<CaseScreen> {
 
   void _onAnswered(bool correct) {
     correct ? HapticFeedback.lightImpact() : HapticFeedback.heavyImpact();
+    ref.read(soundProvider).play(correct ? Sfx.correct : Sfx.wrong);
     setState(() {
       _lastCorrect = correct;
       _results.putIfAbsent(_steps[_index].exercise.id, () => correct);

@@ -1,6 +1,6 @@
 import 'dart:math';
 
-/// Long-term progress of the user: XP and daily streak.
+/// Long-term progress of the user: XP, daily streak and history.
 class Progress {
   const Progress({
     this.xp = 0,
@@ -8,11 +8,20 @@ class Progress {
     this.bestStreak = 0,
     this.freezes = 0,
     this.lastSessionDay,
+    this.xpOfDay = 0,
+    this.sessions = 0,
+    this.perfectSessions = 0,
+    this.activeDays = const [],
+    this.repairStreak = 0,
+    this.repairDay,
   });
 
   /// Starting state: the first level bar is already 20 % full, because
   /// progress already started is more motivating (endowed progress effect).
   static const initial = Progress(xp: 20);
+
+  /// Days of history kept for the week strip.
+  static const historyDays = 28;
 
   final int xp;
   final int streak;
@@ -23,6 +32,22 @@ class Progress {
 
   /// Calendar day (local, time at midnight) of the last finished session.
   final DateTime? lastSessionDay;
+
+  /// XP earned on [lastSessionDay], for the daily goal.
+  final int xpOfDay;
+
+  final int sessions;
+
+  /// Sessions with every first answer right.
+  final int perfectSessions;
+
+  /// Days with at least one session, oldest first, at most [historyDays].
+  final List<DateTime> activeDays;
+
+  /// A streak broken by one missed day, saved by a second session on
+  /// [repairDay] (no "what is lost is lost" effect).
+  final int repairStreak;
+  final DateTime? repairDay;
 
   /// Level n needs 100·n XP more than level n-1.
   int get level => (sqrt(1 + 8 * xp / 100) - 1) ~/ 2 + 1;
@@ -41,18 +66,38 @@ class Progress {
     'bestStreak': bestStreak,
     'freezes': freezes,
     'lastSessionDay': lastSessionDay?.toIso8601String(),
+    'xpOfDay': xpOfDay,
+    'sessions': sessions,
+    'perfectSessions': perfectSessions,
+    'activeDays': [for (final d in activeDays) d.toIso8601String()],
+    'repairStreak': repairStreak,
+    'repairDay': repairDay?.toIso8601String(),
   };
 
+  /// Reads data saved by any version: fields added later are optional.
   factory Progress.fromJson(Map<String, dynamic> json) => Progress(
     xp: json['xp'] as int,
     streak: json['streak'] as int,
     bestStreak: json['bestStreak'] as int,
     freezes: json['freezes'] as int,
-    lastSessionDay: json['lastSessionDay'] == null
-        ? null
-        : DateTime.parse(json['lastSessionDay'] as String),
+    lastSessionDay: _date(json['lastSessionDay']),
+    xpOfDay: json['xpOfDay'] as int? ?? 0,
+    sessions: json['sessions'] as int? ?? 0,
+    perfectSessions: json['perfectSessions'] as int? ?? 0,
+    activeDays: [
+      for (final d in json['activeDays'] as List<dynamic>? ?? const [])
+        DateTime.parse(d as String),
+    ],
+    repairStreak: json['repairStreak'] as int? ?? 0,
+    repairDay: _date(json['repairDay']),
   );
+
+  static DateTime? _date(Object? raw) =>
+      raw == null ? null : DateTime.parse(raw as String);
 }
+
+/// A broken streak that can still be saved today.
+typedef StreakRepair = ({int streak, int sessionsLeft});
 
 enum StreakStatus {
   /// Today's session is done.
@@ -86,11 +131,38 @@ class ProgressRules {
   int visibleStreak(Progress p, DateTime now) =>
       status(p, now) == StreakStatus.lost ? 0 : p.streak;
 
-  Progress completeSession(Progress p, DateTime now, int xpEarned) {
+  /// XP earned today, for the daily goal.
+  int xpToday(Progress p, DateTime now) {
+    final last = p.lastSessionDay;
+    return last != null && _days(last, now) == 0 ? p.xpOfDay : 0;
+  }
+
+  /// The broken streak that can be saved today, if any: it was broken by
+  /// one missed day only, and two sessions today bring it back.
+  StreakRepair? repair(Progress p, DateTime now) {
+    final day = p.repairDay;
+    if (p.repairStreak > 0 && day != null && _days(day, now) == 0) {
+      return (streak: p.repairStreak, sessionsLeft: 1);
+    }
+    final last = p.lastSessionDay;
+    if (last == null || p.streak == 0) return null;
+    final missed = _days(last, now) - 1;
+    return missed == p.freezes + 1 ? (streak: p.streak, sessionsLeft: 2) : null;
+  }
+
+  Progress completeSession(
+    Progress p,
+    DateTime now,
+    int xpEarned, {
+    bool perfect = false,
+  }) {
     final today = _day(now);
     final last = p.lastSessionDay;
+    final pending = repair(p, now);
     var streak = p.streak;
     var freezes = p.freezes;
+    var repairStreak = 0;
+    DateTime? repairDay;
     if (last == null) {
       streak = 1;
     } else {
@@ -99,10 +171,20 @@ class ProgressRules {
         freezes -= missed;
         streak += 1;
       } else if (missed > freezes) {
+        if (pending != null) {
+          // First of the two sessions: the old streak waits for the second.
+          repairStreak = pending.streak;
+          repairDay = today;
+        }
         streak = 1;
+      } else if (pending != null && pending.sessionsLeft == 1) {
+        // Second session of the day: the broken streak comes back, today
+        // included; the freezes went into covering the gap.
+        streak = pending.streak + 1;
+        freezes = 0;
       }
     }
-    if (streak != p.streak && streak % freezeEvery == 0) {
+    if (streak > p.streak && streak % freezeEvery == 0) {
       freezes = min(freezes + 1, maxFreezes);
     }
     return Progress(
@@ -111,7 +193,26 @@ class ProgressRules {
       bestStreak: max(p.bestStreak, streak),
       freezes: freezes,
       lastSessionDay: today,
+      xpOfDay: xpToday(p, now) + xpEarned,
+      sessions: p.sessions + 1,
+      perfectSessions: p.perfectSessions + (perfect ? 1 : 0),
+      activeDays: _history(p.activeDays, today),
+      repairStreak: repairStreak,
+      repairDay: repairDay,
     );
+  }
+
+  /// Whether [day] had a session.
+  bool wasActive(Progress p, DateTime day) =>
+      p.activeDays.any((d) => _days(d, day) == 0);
+
+  static List<DateTime> _history(List<DateTime> days, DateTime today) {
+    final all = [
+      for (final d in days)
+        if (_days(d, today) > 0 && _days(d, today) < Progress.historyDays) d,
+      today,
+    ];
+    return List.unmodifiable(all);
   }
 
   static DateTime _day(DateTime t) => DateTime(t.year, t.month, t.day);

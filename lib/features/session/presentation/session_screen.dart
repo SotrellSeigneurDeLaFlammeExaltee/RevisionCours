@@ -2,8 +2,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/effects/shake.dart';
+import '../../../core/providers.dart';
 import '../../../core/theme.dart';
 import '../../content/domain/exercise.dart';
+import '../../feedback/domain/sound.dart';
 import '../domain/session.dart';
 import 'exercise_views.dart';
 import 'feedback_panel.dart';
@@ -25,13 +28,27 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
   bool? _lastCorrect;
   int _lastXp = 0;
   int _turn = 0;
+  int _mistakes = 0;
+
+  /// Combos that get their own sound.
+  static const _comboSteps = {3, 5, 10, 15, 20};
 
   void _onAnswered(bool correct) {
     correct ? HapticFeedback.lightImpact() : HapticFeedback.heavyImpact();
     setState(() {
       _lastCorrect = correct;
       _lastXp = _session.answer(correct: correct);
+      if (!correct) _mistakes++;
     });
+    ref
+        .read(soundProvider)
+        .play(
+          !correct
+              ? Sfx.wrong
+              : _comboSteps.contains(_session.combo)
+              ? Sfx.combo
+              : Sfx.correct,
+        );
   }
 
   void _continue() {
@@ -68,7 +85,10 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
         ),
         child: KeyedSubtree(
           key: ValueKey(_turn),
-          child: _views.build(exercise, _onAnswered),
+          child: Shake(
+            trigger: _mistakes,
+            child: _views.build(exercise, _onAnswered),
+          ),
         ),
       ),
       bottomNavigationBar: _lastCorrect == null

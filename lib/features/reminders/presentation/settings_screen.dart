@@ -49,6 +49,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Widget build(BuildContext context) {
     final settings = ref.watch(reminderSettingsProvider).value;
     final pack = ref.watch(contentPackProvider).value;
+    final prefs = ref.watch(prefsProvider).value;
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Réglages')),
@@ -76,6 +77,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 style: const TextStyle(fontWeight: FontWeight.w800),
               ),
               onTap: () => _pickTime(settings),
+            ),
+          ],
+          if (prefs != null) ...[
+            const SizedBox(height: 20),
+            Text('Ambiance', style: theme.textTheme.titleLarge),
+            SwitchListTile(
+              title: const Text('Sons'),
+              subtitle: const Text(
+                'Bonne réponse, combo, coffre et célébrations.',
+              ),
+              value: prefs.sound,
+              onChanged: (on) => ref
+                  .read(prefsProvider.notifier)
+                  .save(prefs.copyWith(sound: on)),
             ),
           ],
           const SizedBox(height: 20),

@@ -16,6 +16,9 @@ import '../features/insights/domain/insights.dart';
 import '../features/progress/data/local_store.dart';
 import '../features/reminders/data/device_reminders.dart';
 import '../features/reminders/domain/reminders.dart';
+import '../features/feedback/data/device_sound.dart';
+import '../features/feedback/domain/sound.dart';
+import '../features/progress/domain/engagement.dart';
 import '../features/progress/domain/progress.dart';
 import '../features/review/domain/memory.dart';
 
@@ -53,10 +56,15 @@ class ProgressNotifier extends AsyncNotifier<Progress> {
   @override
   Future<Progress> build() => ref.read(localStoreProvider).loadProgress();
 
-  Future<void> completeSession(int xpEarned) async {
+  Future<void> completeSession(int xpEarned, {bool perfect = false}) async {
     final now = ref.read(clockProvider)();
     final current = state.value ?? const Progress();
-    final next = const ProgressRules().completeSession(current, now, xpEarned);
+    final next = const ProgressRules().completeSession(
+      current,
+      now,
+      xpEarned,
+      perfect: perfect,
+    );
     await ref.read(localStoreProvider).saveProgress(next);
     state = AsyncData(next);
   }
@@ -106,20 +114,118 @@ class ExamsNotifier extends AsyncNotifier<ExamCalendar> {
 /// Saves everything a finished quiz or mock exam teaches the app.
 final sessionSaverProvider = Provider(SessionSaver.new);
 
+/// What changed with a finished session, to celebrate it.
+class SessionOutcome {
+  const SessionOutcome({
+    required this.before,
+    required this.after,
+    required this.goal,
+    required this.xpBefore,
+    required this.xpAfter,
+    required this.badges,
+  });
+
+  final Progress before;
+  final Progress after;
+
+  /// The daily goal, and the XP of the day before and after the session.
+  final int goal;
+  final int xpBefore;
+  final int xpAfter;
+  final List<Achievement> badges;
+
+  bool get levelUp => after.level > before.level;
+  bool get goalReached => xpBefore < goal && xpAfter >= goal;
+  bool get streakUp => after.streak > before.streak;
+
+  /// Worth a celebration screen.
+  bool get notable => levelUp || goalReached || streakUp || badges.isNotEmpty;
+}
+
 class SessionSaver {
   SessionSaver(this._ref);
 
   final Ref _ref;
 
-  Future<void> save(Map<String, bool> firstAttempts, int xp) async {
+  Future<SessionOutcome> save(Map<String, bool> firstAttempts, int xp) async {
     final now = _ref.read(clockProvider)();
+    const rules = ProgressRules();
+    final before = await _ref.read(progressProvider.future);
+    final goal = (await _ref.read(prefsProvider.future)).dailyGoal;
+    final statsBefore = await _ref.read(badgeStatsProvider.future);
     await _ref.read(reviewRecorderProvider).record(firstAttempts, now);
     await _ref.read(mistakesProvider.notifier).record(firstAttempts);
-    await _ref.read(progressProvider.notifier).completeSession(xp);
+    final perfect =
+        firstAttempts.isNotEmpty && firstAttempts.values.every((ok) => ok);
+    await _ref
+        .read(progressProvider.notifier)
+        .completeSession(xp, perfect: perfect);
     _ref.invalidate(cardsProvider);
+    final after = await _ref.read(progressProvider.future);
+    final statsAfter = await _ref.read(badgeStatsProvider.future);
     await _ref.read(engagementSyncProvider).sync();
+    return SessionOutcome(
+      before: before,
+      after: after,
+      goal: goal,
+      xpBefore: rules.xpToday(before, now),
+      xpAfter: rules.xpToday(after, now),
+      badges: Achievements.newlyUnlocked(statsBefore, statsAfter),
+    );
   }
 }
+
+/// Short sounds of answers and rewards, silent if the user turned them off.
+final soundProvider = Provider<SoundPlayer>(
+  (ref) => DeviceSoundPlayer(
+    enabled: () => ref.read(prefsProvider).value?.sound ?? true,
+  ),
+);
+
+/// Looping decorative animations (blinking fox); off in widget tests, where
+/// an endless animation never lets the screen settle.
+final ambientMotionProvider = Provider<bool>((ref) => true);
+
+/// Daily goal and sound, chosen by the user.
+final prefsProvider = AsyncNotifierProvider<PrefsNotifier, AppPrefs>(
+  PrefsNotifier.new,
+);
+
+class PrefsNotifier extends AsyncNotifier<AppPrefs> {
+  @override
+  Future<AppPrefs> build() => ref.read(localStoreProvider).loadPrefs();
+
+  Future<void> save(AppPrefs prefs) async {
+    await ref.read(localStoreProvider).savePrefs(prefs);
+    state = AsyncData(prefs);
+  }
+}
+
+/// Everything badges are computed from.
+final badgeStatsProvider = FutureProvider<BadgeStats>((ref) async {
+  final progress = await ref.watch(progressProvider.future);
+  final cards = await ref.watch(cardsProvider.future);
+  final pack = await ref.watch(contentPackProvider.future);
+  final now = ref.read(clockProvider)();
+  final mastery = Mastery();
+  final solid = pack.lessons
+      .where(
+        (l) =>
+            Mastery.level(
+              mastery.ofNotion(l.notion, pack.exercises, cards, now),
+            ) ==
+            MasteryLevel.solid,
+      )
+      .length;
+  return BadgeStats(
+    bestStreak: progress.bestStreak,
+    xp: progress.xp,
+    sessions: progress.sessions,
+    perfectSessions: progress.perfectSessions,
+    seenQuestions: cards.length,
+    solidNotions: solid,
+  );
+});
 
 /// Time allowed per question in a mock exam; null for no timer (tests).
 final examTimePerQuestionProvider = Provider<Duration?>(

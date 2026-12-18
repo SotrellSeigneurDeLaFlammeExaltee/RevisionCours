@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/effects/flame.dart';
+import '../../../core/effects/fox_avatar.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme.dart';
 import '../../../core/ui.dart';
@@ -10,6 +12,7 @@ import '../../content/domain/lesson.dart';
 import '../../insights/domain/insights.dart';
 import '../../insights/presentation/report_widgets.dart';
 import '../../progress/domain/progress.dart';
+import '../../progress/presentation/engagement_widgets.dart';
 import '../../review/domain/memory.dart';
 import 'launcher.dart';
 
@@ -39,6 +42,7 @@ class TodayTab extends ConsumerWidget {
     final focus = exams.focus(now);
     final weakest = _weakestLesson(cards, now);
     final cases = pack.cases;
+    final repair = rules.repair(progress, now);
     return ListView(
       padding: Gaps.page,
       children: [
@@ -48,10 +52,25 @@ class TodayTab extends ConsumerWidget {
           trailing: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              StatPill(
-                emoji: '🔥',
-                value: '$streak',
-                tooltip: 'Jours de suite',
+              Tooltip(
+                message: 'Jours de suite',
+                child: Row(
+                  children: [
+                    Flame(
+                      streak: streak,
+                      lit: status == StreakStatus.safe,
+                      size: 26,
+                    ),
+                    Text(
+                      '$streak',
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                  ],
+                ),
               ),
               StatPill(
                 emoji: '❄️',
@@ -64,9 +83,16 @@ class TodayTab extends ConsumerWidget {
         const SizedBox(height: 20),
         _HeroCard(
           status: status,
-          message: _mascotLine(status, streak),
+          mood: _mood(status, now),
+          message: _mascotLine(status, streak, now),
           onStart: launcher.session,
         ),
+        if (repair != null) ...[
+          const SizedBox(height: 16),
+          RepairBanner(repair: repair, onStart: launcher.session),
+        ],
+        const SizedBox(height: 16),
+        DayCard(progress),
         const SizedBox(height: 16),
         _LevelCard(progress),
         if (focus != null)
@@ -182,12 +208,28 @@ class TodayTab extends ConsumerWidget {
   static String _date(DateTime d) =>
       '${_days[d.weekday - 1]} ${d.day} ${_months[d.month - 1]}';
 
-  static String _mascotLine(StreakStatus status, int streak) =>
+  static FoxMood _mood(StreakStatus status, DateTime now) => switch (status) {
+    StreakStatus.safe => FoxMood.happy,
+    StreakStatus.lost => FoxMood.sleepy,
+    StreakStatus.atRisk when now.hour >= 21 => FoxMood.sleepy,
+    StreakStatus.atRisk => FoxMood.neutral,
+  };
+
+  /// Time left before midnight, the deadline of the streak.
+  static String _left(DateTime now) {
+    final midnight = DateTime(now.year, now.month, now.day + 1);
+    final left = midnight.difference(now);
+    final h = left.inHours;
+    final m = left.inMinutes % 60;
+    return h > 0 ? '$h h ${m.toString().padLeft(2, '0')}' : '$m min';
+  }
+
+  static String _mascotLine(StreakStatus status, int streak, DateTime now) =>
       switch (status) {
         StreakStatus.safe => 'Flamme à l\'abri pour aujourd\'hui. Tu gères 😎',
         StreakStatus.atRisk when streak > 0 =>
-          'Ta flamme de ${plural(streak, 'jour')} s\'éteint ce soir. '
-              '3 minutes et c\'est réglé !',
+          'Ta flamme de ${plural(streak, 'jour')} tient encore '
+              '${_left(now)}. 3 minutes et c\'est réglé !',
         StreakStatus.atRisk => 'Première flamme à allumer. On y va ?',
         StreakStatus.lost => 'Ta flamme s\'est éteinte… on la rallume ?',
       };
@@ -197,11 +239,13 @@ class TodayTab extends ConsumerWidget {
 class _HeroCard extends StatelessWidget {
   const _HeroCard({
     required this.status,
+    required this.mood,
     required this.message,
     required this.onStart,
   });
 
   final StreakStatus status;
+  final FoxMood mood;
   final String message;
   final VoidCallback onStart;
 
@@ -228,7 +272,7 @@ class _HeroCard extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Text('🦊', style: TextStyle(fontSize: 56)),
+            FoxAvatar(mood: mood, size: 72),
             const SizedBox(width: 12),
             Expanded(
               child: Text(

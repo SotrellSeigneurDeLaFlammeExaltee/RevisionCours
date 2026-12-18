@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../insights/domain/insights.dart';
 import '../../reminders/domain/reminders.dart';
 import '../../review/domain/memory.dart';
+import '../domain/engagement.dart';
 import '../domain/progress.dart';
 
 /// Stores progress and review cards on the device only.
@@ -19,6 +20,7 @@ class LocalStore implements CardStore {
   static const _mistakesKey = 'mistakes.v1';
   static const _examsKey = 'exams.v1';
   static const _remindersKey = 'reminders.v1';
+  static const _prefsKey = 'prefs.v1';
 
   final SharedPreferencesAsync _prefs;
 
@@ -74,6 +76,12 @@ class LocalStore implements CardStore {
 
   Future<void> saveReminders(ReminderSettings settings) =>
       _prefs.setString(_remindersKey, jsonEncode(settings.toJson()));
+
+  Future<AppPrefs> loadPrefs() =>
+      _read(_prefsKey, AppPrefs.fromJson, const AppPrefs());
+
+  Future<void> savePrefs(AppPrefs prefs) =>
+      _prefs.setString(_prefsKey, jsonEncode(prefs.toJson()));
 
   Future<T> _read<T>(
     String key,
