@@ -4,7 +4,8 @@
 
 Application Android de révision des cours du BUT Informatique, façon « une petite session par jour ».
 
-- Fiches de cours et exercices variés (QCM, textes à trous, ligne fautive, paires, calculs aux valeurs aléatoires).
+- Fiches de cours et exercices variés (QCM, textes à trous, ligne fautive, paires, calculs aux valeurs aléatoires, requêtes SQL exécutées, rédactions auto-corrigées).
+- Mode « Veille d'examen » : 20 minutes ciblées la veille d'un contrôle.
 - Cas pratiques : un projet fictif résolu étape par étape, noté sur 20 ; mini-contrôles chronométrés.
 - Répétition espacée : l'app revient sur ce que tu oublies, au bon moment.
 - Série quotidienne (réparable), objectif du jour, badges, renard animé, sons et confettis, notifications et widget pour garder le rythme.

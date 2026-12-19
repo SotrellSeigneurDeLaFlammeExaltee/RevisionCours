@@ -9,6 +9,7 @@ import '../../content/domain/case_study.dart';
 import '../../content/domain/content_pack.dart';
 import '../../content/domain/exercise.dart';
 import '../../insights/domain/insights.dart';
+import '../../insights/presentation/exam_eve_screen.dart';
 import '../../insights/presentation/exam_screen.dart';
 import '../../lessons/presentation/lesson_screen.dart';
 import '../../content/domain/lesson.dart';
@@ -64,6 +65,31 @@ class Launcher {
         builder: (_) => ExamScreen(
           title: 'Mini-contrôle · ${subject.id}',
           exercises: exercises,
+        ),
+      ),
+    );
+  }
+
+  /// The 20-minute plan for the eve of an exam.
+  Future<void> examEve(Subject subject) async {
+    final pack = await _ref.read(contentPackProvider.future);
+    final eve = ExamEve.plan(
+      subjectId: subject.id,
+      pool: pack.exercises,
+      lessons: pack.lessons,
+      cards: await _ref.read(localStoreProvider).loadAll(),
+      mistakes: await _ref.read(mistakesProvider.future),
+      now: _ref.read(clockProvider)(),
+      random: _random,
+    );
+    if (!_context.mounted) return;
+    await Navigator.of(_context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ExamEveScreen(
+          subject: subject,
+          eve: eve,
+          onLesson: (l) => lesson(l, subject),
+          onQuestions: () => _play(_fresh(eve.exercises)),
         ),
       ),
     );

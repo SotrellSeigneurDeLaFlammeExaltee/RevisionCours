@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:fsrs/fsrs.dart';
 
 import '../../content/domain/exercise.dart';
+import '../../content/domain/lesson.dart';
 
 /// How one notion went during a session.
 class NotionResult {
@@ -214,4 +215,68 @@ class MockExam {
   /// Grade out of 20, rounded to the half point.
   static double grade(int right, int total) =>
       total == 0 ? 0 : (right / total * 40).round() / 2;
+}
+
+/// Twenty minutes the day before an exam: reread the weakest sheets, then
+/// answer key questions, past mistakes first.
+class ExamEve {
+  const ExamEve({required this.lessons, required this.exercises});
+
+  static const sheets = 3;
+  static const questions = 10;
+
+  /// The [sheets] least mastered sheets of the subject.
+  final List<Lesson> lessons;
+
+  /// Up to [questions]: missed ones, then the weak sheets', then any.
+  final List<Exercise> exercises;
+
+  factory ExamEve.plan({
+    required String subjectId,
+    required List<Exercise> pool,
+    required List<Lesson> lessons,
+    required Map<String, Card> cards,
+    required MistakeBook mistakes,
+    required DateTime now,
+    required Random random,
+    Mastery? mastery,
+  }) {
+    final m = mastery ?? Mastery();
+    final ofSubject = [
+      for (final e in pool)
+        if (e.subjectId == subjectId) e,
+    ]..shuffle(random);
+    final score = {
+      for (final l in lessons)
+        if (l.subjectId == subjectId)
+          l: m.ofNotion(l.notion, ofSubject, cards, now),
+    };
+    // Ties keep the course order.
+    final weak = _weakestFirst(score);
+    final chosen = weak.take(sheets).toList();
+    final weakNotions = {for (final l in chosen) l.notion};
+    final picked = <Exercise>[];
+    final seen = <String>{};
+    void add(Iterable<Exercise> candidates) {
+      for (final e in candidates) {
+        if (picked.length == questions) return;
+        if (seen.add(e.id)) picked.add(e);
+      }
+    }
+
+    add(mistakes.exercises(ofSubject));
+    add(ofSubject.where((e) => weakNotions.contains(e.notion)));
+    add(ofSubject);
+    return ExamEve(lessons: chosen, exercises: picked);
+  }
+
+  /// Keys of [score], lowest score first, ties in insertion order.
+  static List<Lesson> _weakestFirst(Map<Lesson, double> score) {
+    final keys = score.keys.toList();
+    final index = {for (var i = 0; i < keys.length; i++) keys[i]: i};
+    return keys..sort((a, b) {
+      final byScore = score[a]!.compareTo(score[b]!);
+      return byScore != 0 ? byScore : index[a]!.compareTo(index[b]!);
+    });
+  }
 }

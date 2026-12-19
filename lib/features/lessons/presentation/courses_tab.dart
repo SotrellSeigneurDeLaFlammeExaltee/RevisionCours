@@ -99,6 +99,7 @@ class _CoursesTabState extends ConsumerState<CoursesTab> {
                       pack: pack,
                       onStart: launcher.session,
                       onExam: () => launcher.exam(s),
+                      onEve: () => launcher.examEve(s),
                     ),
                   ),
                 ),

@@ -161,6 +161,9 @@ order(n, "Remets dans l'ordre le côté serveur.",
 import pratique_sae  # noqa: E402
 
 pratique_sae.add(K)
+import production  # noqa: E402
+
+production.sae(K)
 import cas  # noqa: E402
 
 cas.sae(K)

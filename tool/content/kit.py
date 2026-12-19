@@ -5,7 +5,14 @@ Chaque script crée un `Kit`, déclare fiches et exercices, puis appelle
 """
 import datetime
 import json
+import sqlite3
 import unicodedata
+
+from distracteurs import DISTRACTEURS
+
+# Part maximale de QCM dont la bonne réponse est nettement la plus longue :
+# au-delà, on devine sans savoir (biais mesuré le 19/12/2026).
+MAX_LONGEST_SHARE = 0.15
 
 
 def _slug(text, size=12):
@@ -46,6 +53,7 @@ class Kit:
             self.subject["icon"] = ICONS[subject_id]
         self.prefix = _slug(subject_id, 8)
         self.lessons, self.exercises, self.cases, self._count = [], [], [], {}
+        self.databases = {}
 
     def lesson(self, lid, title, sections, notion=None):
         """Déclare une fiche ; `notion` sert à la relier à des exercices existants."""
@@ -119,6 +127,43 @@ class Kit:
         self.exercises.append(e)
         return e["id"]
 
+    def produce(self, n, prompt, model, criteria, explanation, code=None):
+        """À rédiger soi-même, puis auto-correction avec une grille (2 à 6 critères)."""
+        assert 2 <= len(criteria) <= 6, prompt
+        e = self._base(n, "self_check", explanation, code, None)
+        e.update(prompt=prompt, model=model, criteria=list(criteria))
+        self.exercises.append(e)
+        return e["id"]
+
+    def database(self, did, title, sql):
+        """Base d'entraînement (création + données) pour les exercices SQL."""
+        db = sqlite3.connect(":memory:")
+        db.executescript(sql)  # refuse un script invalide dès la génération
+        db.close()
+        self.databases[did] = {"id": did, "subject": self.subject["id"], "title": title,
+                               "sql": sql}
+
+    def sql(self, n, question, database, expected, explanation, ordered=False):
+        """Requête à écrire : juste si elle renvoie les mêmes lignes que `expected`.
+
+        `expected` est exécutée ici : une correction qui plante ou ne renvoie
+        rien ne peut pas entrer dans le pack.
+        """
+        assert database in self.databases, database
+        assert expected.lstrip().upper().startswith(("SELECT", "WITH")), expected
+        db = sqlite3.connect(":memory:")
+        db.executescript(self.databases[database]["sql"])
+        rows = db.execute(expected).fetchall()
+        db.close()
+        assert rows, f"{question} : la correction ne renvoie aucune ligne"
+        assert not ordered or "ORDER BY" in expected.upper(), question
+        e = self._base(n, "sql_query", explanation, None, None)
+        e.update(question=question, database=database, expected=expected)
+        if ordered:
+            e["ordered"] = True
+        self.exercises.append(e)
+        return e["id"]
+
     def case(self, cid, title, context, steps):
         """Cas pratique : une situation, puis des étapes (récit, id d'exercice).
 
@@ -133,6 +178,33 @@ class Kit:
                            "context": context,
                            "steps": [{"brief": b, "exercise": eid} for b, eid in steps]})
 
+    @staticmethod
+    def _rebalance(exercise):
+        """Remplace les distracteurs d'un QCM listé dans distracteurs.py."""
+        new = DISTRACTEURS.get(exercise["id"])
+        if exercise["type"] != "mcq" or new is None:
+            return
+        answer = exercise["answer"]
+        assert len(new) == len(exercise["choices"]) - 1, exercise["id"]
+        new = list(new)
+        exercise["choices"] = [c if i == answer else new.pop(0)
+                               for i, c in enumerate(exercise["choices"])]
+
+    @staticmethod
+    def _gives_away(exercise):
+        """Vrai si la bonne réponse se repère à sa longueur."""
+        sizes = [len(c) for c in exercise["choices"]]
+        right = sizes.pop(exercise["answer"])
+        return right >= 1.3 * max(sizes) and right - max(sizes) >= 12
+
+    def _check_bias(self, exercises):
+        mcq = [e for e in exercises if e["type"] == "mcq"]
+        biased = [e["id"] for e in mcq if self._gives_away(e)]
+        share = len(biased) / len(mcq) if mcq else 0
+        assert share <= MAX_LONGEST_SHARE, (
+            f"{self.subject['id']} : {len(biased)} QCM sur {len(mcq)} ont une "
+            f"bonne réponse nettement plus longue : {biased[:10]}")
+
     def write(self, path="content/pack.json", version=None, keep_legacy=False):
         """Remplace la matière dans le pack.
 
@@ -143,15 +215,25 @@ class Kit:
         with open(path, encoding="utf-8") as f:
             pack = json.load(f)
 
+        mine = {e["id"] for e in self.exercises}
+
         def kept(e):
             if e["subject"] != sid:
                 return True
-            return keep_legacy and not e["notion"].startswith(f"{sid} · ")
+            # Un exercice du script remplace l'ancien de même id.
+            return (keep_legacy and e["id"] not in mine
+                    and not e["notion"].startswith(f"{sid} · "))
 
         pack["subjects"] = [s for s in pack["subjects"] if s["id"] != sid] + [self.subject]
         pack["exercises"] = [e for e in pack["exercises"] if kept(e)] + self.exercises
+        ours = [e for e in pack["exercises"] if e["subject"] == sid]
+        for e in ours:
+            self._rebalance(e)
+        self._check_bias(ours)
         pack["lessons"] = [l for l in pack.get("lessons", []) if l["subject"] != sid] + self.lessons
         pack["cases"] = [c for c in pack.get("cases", []) if c["subject"] != sid] + self.cases
+        pack["databases"] = [d for d in pack.get("databases", []) if d["subject"] != sid] \
+            + list(self.databases.values())
         # La version (date du jour) doit croître : l'appli refuse un pack
         # distant qui n'est pas plus récent que le sien.
         pack["version"] = version or _next_version(pack.get("version", ""))

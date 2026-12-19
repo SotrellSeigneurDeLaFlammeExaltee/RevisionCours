@@ -6,6 +6,10 @@ import '../../../core/theme.dart';
 import '../../content/domain/exercise.dart';
 import '../../content/presentation/content_widgets.dart';
 import '../../diagrams/presentation/diagrams.dart';
+import '../../selfcheck/domain/self_check.dart';
+import '../../selfcheck/presentation/self_check_view.dart';
+import '../../sql/domain/sql.dart';
+import '../../sql/presentation/sql_query_view.dart';
 import 'order_view.dart';
 import 'practice_views.dart';
 
@@ -35,6 +39,10 @@ class ExerciseViewRegistry {
             ShortAnswerView(e as ShortAnswerExercise, onAnswered: done),
         MatchExercise: (e, done) =>
             MatchView(e as MatchExercise, onAnswered: done),
+        SqlQueryExercise: (e, done) =>
+            SqlQueryView(e as SqlQueryExercise, onAnswered: done),
+        SelfCheckExercise: (e, done) =>
+            SelfCheckView(e as SelfCheckExercise, onAnswered: done),
       });
 
   final Map<Type, ExerciseViewBuilder> _builders;

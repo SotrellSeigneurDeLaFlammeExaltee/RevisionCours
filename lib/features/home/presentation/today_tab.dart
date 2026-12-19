@@ -102,6 +102,7 @@ class TodayTab extends ConsumerWidget {
               subject: subject,
               days: focus.days,
               onExam: () => launcher.exam(subject),
+              onEve: () => launcher.examEve(subject),
             ),
           ],
         Gaps.section,
@@ -417,11 +418,13 @@ class _ExamBanner extends StatelessWidget {
     required this.subject,
     required this.days,
     required this.onExam,
+    required this.onEve,
   });
 
   final Subject subject;
   final int days;
   final VoidCallback onExam;
+  final VoidCallback onEve;
 
   @override
   Widget build(BuildContext context) {
@@ -447,6 +450,12 @@ class _ExamBanner extends StatelessWidget {
               'Tes sessions du jour se concentrent sur cette matière.',
             ),
             const SizedBox(height: 10),
+            FilledButton.icon(
+              onPressed: onEve,
+              icon: const Text('🌙'),
+              label: const Text('Veille d\'examen · 20 min'),
+            ),
+            const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: onExam,
               icon: const Icon(Icons.timer_outlined),

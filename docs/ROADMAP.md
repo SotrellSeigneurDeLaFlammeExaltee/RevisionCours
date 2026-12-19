@@ -31,8 +31,16 @@ Session du jour ou par matière, QCM et vrai/faux, répétition espacée (FSRS),
 - Réparation de série (2 sessions le jour du retour), compte à rebours avant minuit.
 - 15 badges, écran de célébration (série, niveau, objectif, badges).
 
+## v0.7.0 — Contenu plus exigeant ✅
+- QCM rééquilibrés : la bonne réponse ne se devine plus à sa longueur (garde-fou dans les scripts et en test).
+- Bac à sable SQL : 27 requêtes à écrire, exécutées sur une vraie base et comparées au résultat attendu.
+- Exercices à rédiger avec grille d'auto-correction (user stories, Gherkin, UML → Java, PDO, trigger, WBS) et nouveaux codes à compléter.
+- Mode « Veille d'examen » (20 min) et lien « Revoir la fiche » après une erreur.
+- 6 nouveaux générateurs (routage, regex, chemin critique, hachage, Hill, Markov), 4 nouveaux cas pratiques.
+
 ## Ensuite
-- Un deuxième cas pratique pour les matières les plus lourdes (SQL, web, Java).
+- Contenu : R3.05 en entier, R3.06/R3.12-14 plus fournis, annales (il faut les supports de Moodle).
+- Bouton « Signaler une erreur » sur chaque question, sauvegarde de la progression.
 - Pic de fin : finir chaque session sur une question bien maîtrisée.
 - Contenu : R3.05, annales, explications plus riches.
 

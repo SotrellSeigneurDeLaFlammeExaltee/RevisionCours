@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' hide Card;
@@ -10,6 +13,8 @@ import 'package:revizz/features/progress/data/local_store.dart';
 import 'package:revizz/features/feedback/domain/sound.dart';
 import 'package:revizz/features/progress/domain/engagement.dart';
 import 'package:revizz/features/progress/presentation/celebration_screen.dart';
+import 'package:revizz/features/selfcheck/presentation/self_check_view.dart';
+import 'package:revizz/features/sql/presentation/sql_query_view.dart';
 import 'package:revizz/features/progress/domain/progress.dart';
 import 'package:revizz/features/reminders/domain/reminders.dart';
 import 'package:revizz/features/session/presentation/exercise_views.dart';
@@ -136,6 +141,27 @@ Future<void> answerCurrent(WidgetTester tester) async {
       final chip = find.widgetWithText(ActionChip, word).first;
       await tester.ensureVisible(chip);
       await tester.tap(chip);
+      await tester.pumpAndSettle();
+    }
+    await tapText(tester, 'Valider');
+  } else if (view<SqlQueryView>() case final v?) {
+    await tester.enterText(
+      find.byKey(const ValueKey('sql-input')),
+      v.exercise.expected,
+    );
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Valider');
+  } else if (view<SelfCheckView>() case final v?) {
+    await tester.enterText(
+      find.byKey(const ValueKey('self-check-input')),
+      v.exercise.model,
+    );
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Voir le corrigé');
+    for (final box in find.byType(CheckboxListTile).evaluate().toList()) {
+      final target = find.byWidget(box.widget);
+      await tester.ensureVisible(target);
+      await tester.tap(target);
       await tester.pumpAndSettle();
     }
     await tapText(tester, 'Valider');
@@ -271,6 +297,48 @@ void main() {
     expect(store.mistakes.length, lessThan(20));
   });
 
+  testWidgets('the eve of an exam plans sheets and key questions', (
+    tester,
+  ) async {
+    // A missed question of a notion that has a sheet comes first.
+    final pack = jsonDecode(File('content/pack.json').readAsStringSync());
+    final sheets = {for (final l in pack['lessons']) l['notion']};
+    final missed = (pack['exercises'] as List).firstWhere(
+      (e) =>
+          e['subject'] == 'R3.07' &&
+          e['type'] == 'mcq' &&
+          sheets.contains(e['notion']),
+    );
+    final store = FakeStore()
+      ..mistakes = MistakeBook({missed['id'] as String: DateTime.now()})
+      ..exams = ExamCalendar({
+        'R3.07': DateTime.now().add(const Duration(days: 1)),
+      });
+    await tester.pumpWidget(testApp(store));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Veille d\'examen · 20 min'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tapText(tester, 'Veille d\'examen · 20 min');
+    expect(find.text('Veille d\'examen · R3.07'), findsOneWidget);
+    await tapText(tester, 'Lancer les questions clés');
+    // A wrong answer offers the sheet of its notion.
+    final mcq = tester.widget<McqView>(find.byType(McqView));
+    expect(mcq.exercise.id, missed['id']);
+    final right = mcq.exercise.choices[mcq.exercise.answerIndex];
+    final wrong = find.byWidgetPredicate(
+      (w) => w is AnswerTile && w.label != right,
+    );
+    await tester.ensureVisible(wrong.first);
+    await tester.tap(wrong.first);
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Revoir la fiche');
+    expect(find.byType(LessonScreen), findsOneWidget);
+    expect(find.text('M\'entraîner sur cette fiche'), findsNothing);
+  });
+
   testWidgets('settings change the reminder plan', (tester) async {
     final store = FakeStore();
     final scheduler = FakeScheduler();
@@ -325,6 +393,14 @@ void main() {
     await tester.pumpWidget(testApp(store));
     await tester.pumpAndSettle();
     await tapText(tester, 'Pratique');
+    // The cases are in a horizontal carousel.
+    await tester.scrollUntilVisible(
+      find.text('La boutique du torréfacteur'),
+      300,
+      scrollable: find.byWidgetPredicate(
+        (w) => w is Scrollable && w.axisDirection == AxisDirection.right,
+      ),
+    );
     await tapText(tester, 'La boutique du torréfacteur');
     expect(find.text('La situation'), findsOneWidget);
     await tapText(tester, 'Commencer');

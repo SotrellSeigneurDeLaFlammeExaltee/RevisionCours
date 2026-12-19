@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fsrs/fsrs.dart';
 import 'package:revizz/features/content/domain/exercise.dart';
+import 'package:revizz/features/content/domain/lesson.dart';
 import 'package:revizz/features/insights/domain/insights.dart';
 import 'package:revizz/features/review/domain/memory.dart';
 
@@ -89,5 +90,44 @@ void main() {
     expect(MockExam.grade(13, 20), 13);
     expect(MockExam.grade(7, 9), 15.5);
     expect(MockExam.grade(0, 0), 0);
+  });
+
+  test('the exam eve rereads weak sheets, then asks mistakes first', () {
+    Lesson sheet(String notion, [String subject = 'A']) => Lesson(
+      id: notion,
+      subjectId: subject,
+      title: notion,
+      notion: notion,
+      sections: const [],
+    );
+    final pool = [
+      for (var i = 0; i < 6; i++) tf('known$i', notion: 'solide'),
+      for (var i = 0; i < 6; i++) tf('weak$i', notion: 'fragile'),
+      tf('other', subject: 'B'),
+    ];
+    final strong = Card(cardId: 1, state: State.review, stability: 60)
+      ..lastReview = now.toUtc();
+    final eve = ExamEve.plan(
+      subjectId: 'A',
+      pool: pool,
+      lessons: [
+        sheet('solide'),
+        sheet('fragile'),
+        sheet('x'),
+        sheet('y'),
+        sheet('ailleurs', 'B'),
+      ],
+      cards: {for (var i = 0; i < 6; i++) 'known$i': strong},
+      mistakes: const MistakeBook().update({'known3': false}, now),
+      now: now,
+      random: Random(1),
+    );
+    expect(eve.lessons.map((l) => l.notion), ['fragile', 'x', 'y']);
+    expect(eve.exercises, hasLength(ExamEve.questions));
+    expect(eve.exercises.first.id, 'known3');
+    expect(eve.exercises.skip(1).take(6).map((e) => e.notion).toSet(), {
+      'fragile',
+    });
+    expect(eve.exercises.map((e) => e.subjectId).toSet(), {'A'});
   });
 }

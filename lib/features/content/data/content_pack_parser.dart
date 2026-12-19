@@ -4,6 +4,8 @@ import '../domain/case_study.dart';
 import '../domain/content_pack.dart';
 import '../domain/exercise.dart';
 import '../domain/lesson.dart';
+import '../../selfcheck/domain/self_check.dart';
+import '../../sql/domain/sql.dart';
 
 /// Fields every exercise has, already validated.
 typedef ExerciseBase = ({
@@ -31,6 +33,8 @@ class ExerciseRegistry {
         'find_bug': _parseFindBug,
         'short_answer': _parseShortAnswer,
         'match': _parseMatch,
+        'sql_query': _parseSqlQuery,
+        'self_check': _parseSelfCheck,
       });
 
   final Map<String, ExerciseFactory> _factories;
@@ -182,6 +186,42 @@ class ExerciseRegistry {
     );
   }
 
+  static Exercise _parseSqlQuery(Json json, ExerciseBase base) {
+    final ordered = json['ordered'] ?? false;
+    if (ordered is! bool) {
+      throw FormatException('${base.id} : ordered invalide');
+    }
+    final expected = _text(json['expected'], base.id, max: SqlGuard.maxLength);
+    if (SqlGuard.check(expected) case final why?) {
+      throw FormatException('${base.id} : $why');
+    }
+    return SqlQueryExercise(
+      id: base.id,
+      subjectId: base.subjectId,
+      notion: base.notion,
+      explanation: base.explanation,
+      diagram: base.diagram,
+      code: base.code,
+      question: readText(json, 'question'),
+      setup: _text(json['setup'], base.id, max: maxDatabaseLength),
+      expected: expected,
+      ordered: ordered,
+    );
+  }
+
+  static Exercise _parseSelfCheck(Json json, ExerciseBase base) =>
+      SelfCheckExercise(
+        id: base.id,
+        subjectId: base.subjectId,
+        notion: base.notion,
+        explanation: base.explanation,
+        diagram: base.diagram,
+        code: base.code,
+        prompt: readText(json, 'prompt'),
+        model: _text(json['model'], base.id, max: _maxCodeLength),
+        criteria: _texts(json, 'criteria', base.id, 2, 6),
+      );
+
   static List<String> _texts(
     Json json,
     String key,
@@ -215,6 +255,7 @@ class ContentPackParser {
       for (final s in read<List<dynamic>>(root, 'subjects')) _subject(s),
     ];
     final subjectIds = {for (final s in subjects) s.id};
+    final databases = _databases(root);
     final ids = <String>{};
     final exercises = <Exercise>[];
     final skipped = <String>{};
@@ -238,7 +279,7 @@ class ContentPackParser {
         throw FormatException('${base.id} : matière inconnue');
       }
       if (!ids.add(base.id)) throw FormatException('${base.id} : id en double');
-      exercises.add(_registry.parse(raw, base));
+      exercises.add(_registry.parse(_withDatabase(raw, databases), base));
     }
     final lessonIds = <String>{};
     final lessons = [
@@ -264,6 +305,31 @@ class ContentPackParser {
       lessons: lessons,
       cases: cases,
     );
+  }
+
+  /// Practice databases (SQL creating and filling tables), by id.
+  Map<String, String> _databases(Json root) {
+    final list = _list(root, 'databases');
+    if (list.length > 10) throw const FormatException('Trop de bases');
+    final databases = <String, String>{};
+    for (final raw in list) {
+      if (raw is! Json) throw const FormatException('Base invalide');
+      databases[readText(raw, 'id')] = _text(
+        raw['sql'],
+        'sql',
+        max: maxDatabaseLength,
+      );
+    }
+    return databases;
+  }
+
+  /// An exercise naming a `database` receives its SQL as `setup`.
+  Json _withDatabase(Json raw, Map<String, String> databases) {
+    final name = raw['database'];
+    if (name == null) return raw;
+    final sql = databases[name];
+    if (sql == null) throw FormatException('Base inconnue : $name');
+    return {...raw, 'setup': sql};
   }
 
   /// An optional list of the pack: absent means empty.
@@ -371,6 +437,9 @@ class ContentPackParser {
 const _maxTextLength = 600;
 const _maxCodeLength = 1500;
 const _maxLessonText = 2500;
+
+/// Upper bound on the SQL of a practice database.
+const maxDatabaseLength = 30000;
 
 String? _optionalText(dynamic value, String context, int max) {
   if (value == null) return null;

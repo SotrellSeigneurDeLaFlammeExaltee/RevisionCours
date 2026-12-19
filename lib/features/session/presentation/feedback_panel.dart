@@ -10,6 +10,7 @@ class FeedbackPanel extends StatelessWidget {
     required this.xp,
     required this.explanation,
     required this.onContinue,
+    this.onReview,
     super.key,
   });
 
@@ -19,6 +20,9 @@ class FeedbackPanel extends StatelessWidget {
   final int xp;
   final String explanation;
   final VoidCallback onContinue;
+
+  /// Opens the sheet of the notion; shown after a wrong answer only.
+  final VoidCallback? onReview;
 
   @override
   Widget build(BuildContext context) {
@@ -61,6 +65,15 @@ class FeedbackPanel extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(explanation),
+              if (!correct && onReview != null)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    onPressed: onReview,
+                    icon: const Icon(Icons.menu_book_outlined),
+                    label: const Text('Revoir la fiche'),
+                  ),
+                ),
               const SizedBox(height: 16),
               FilledButton(
                 style: FilledButton.styleFrom(backgroundColor: color),

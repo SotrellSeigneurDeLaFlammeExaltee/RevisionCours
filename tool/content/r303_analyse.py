@@ -118,6 +118,9 @@ order(n, "Remets le scénario Gherkin dans l'ordre.",
 tf(n, "Il faut écrire au moins un scénario de cas d'erreur, pas seulement le cas nominal.", True, "Nominal, limites, erreurs.")
 
 
+import production  # noqa: E402
+
+production.r303(K)
 import cas  # noqa: E402
 
 cas.r303(K)

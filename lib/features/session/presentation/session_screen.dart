@@ -7,6 +7,7 @@ import '../../../core/providers.dart';
 import '../../../core/theme.dart';
 import '../../content/domain/exercise.dart';
 import '../../feedback/domain/sound.dart';
+import '../../lessons/presentation/lesson_screen.dart';
 import '../domain/session.dart';
 import 'exercise_views.dart';
 import 'feedback_panel.dart';
@@ -65,6 +66,22 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     });
   }
 
+  /// The sheet teaching the notion of [exercise], if the pack has one.
+  VoidCallback? _review(Exercise exercise) {
+    final pack = ref.read(contentPackProvider).value;
+    if (pack == null) return null;
+    for (final lesson in pack.lessons) {
+      if (lesson.notion != exercise.notion) continue;
+      final color = pack.subject(lesson.subjectId)?.color ?? 0xFFFF7A1A;
+      return () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => LessonScreen(lesson: lesson, color: Color(color)),
+        ),
+      );
+    }
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
     final exercise = _session.current;
@@ -98,6 +115,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
               xp: _lastXp,
               explanation: exercise.explanation,
               onContinue: _continue,
+              onReview: _review(exercise),
             ),
     );
   }

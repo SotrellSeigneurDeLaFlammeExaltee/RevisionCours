@@ -9,13 +9,15 @@ class LessonScreen extends StatelessWidget {
   const LessonScreen({
     required this.lesson,
     required this.color,
-    required this.onPractice,
+    this.onPractice,
     super.key,
   });
 
   final Lesson lesson;
   final Color color;
-  final VoidCallback onPractice;
+
+  /// Null hides the practice button (sheet opened during a session).
+  final VoidCallback? onPractice;
 
   @override
   Widget build(BuildContext context) {
@@ -50,13 +52,15 @@ class LessonScreen extends StatelessWidget {
               const SizedBox(height: 6),
             ],
           ],
-          const SizedBox(height: 24),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(backgroundColor: color),
-            onPressed: onPractice,
-            icon: const Icon(Icons.bolt),
-            label: const Text('M\'entraîner sur cette fiche'),
-          ),
+          if (onPractice != null) ...[
+            const SizedBox(height: 24),
+            FilledButton.icon(
+              style: FilledButton.styleFrom(backgroundColor: color),
+              onPressed: onPractice,
+              icon: const Icon(Icons.bolt),
+              label: const Text('M\'entraîner sur cette fiche'),
+            ),
+          ],
         ],
       ),
     );

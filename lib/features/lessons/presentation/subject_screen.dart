@@ -23,6 +23,7 @@ class SubjectScreen extends ConsumerWidget {
     required this.pack,
     required this.onStart,
     required this.onExam,
+    required this.onEve,
     super.key,
   });
 
@@ -30,6 +31,7 @@ class SubjectScreen extends ConsumerWidget {
   final ContentPack pack;
   final StartSession onStart;
   final VoidCallback onExam;
+  final VoidCallback onEve;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -67,6 +69,7 @@ class SubjectScreen extends ConsumerWidget {
               pack: pack,
               onStart: onStart,
               onExam: onExam,
+              onEve: onEve,
             ),
           ],
         ),
@@ -163,12 +166,14 @@ class _TrainTab extends ConsumerWidget {
     required this.pack,
     required this.onStart,
     required this.onExam,
+    required this.onEve,
   });
 
   final Subject subject;
   final ContentPack pack;
   final StartSession onStart;
   final VoidCallback onExam;
+  final VoidCallback onEve;
 
   Future<void> _pickExamDate(BuildContext context, WidgetRef ref) async {
     final now = ref.read(clockProvider)();
@@ -214,6 +219,18 @@ class _TrainTab extends ConsumerWidget {
               '${MockExam.questions} questions, '
               '${MockExam.perQuestion.inSeconds} s chacune, corrigé à la fin',
           onTap: onExam,
+        ),
+        ActionCard(
+          leading: IconBubble(
+            color: color,
+            size: 44,
+            child: const Text('🌙', style: TextStyle(fontSize: 22)),
+          ),
+          title: 'Veille d\'examen · 20 min',
+          subtitle:
+              'Tes ${ExamEve.sheets} fiches les plus fragiles, puis '
+              '${ExamEve.questions} questions clés',
+          onTap: onEve,
         ),
         for (final study in cases)
           ActionCard(

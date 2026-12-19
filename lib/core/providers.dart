@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../features/sql/data/sqlite_engine.dart';
+import '../features/sql/domain/sql.dart';
 import '../features/content/data/content_pack_parser.dart';
 import '../features/content/data/pack_updater.dart';
 import '../features/content/domain/pack_update.dart';
@@ -174,6 +176,9 @@ class SessionSaver {
     );
   }
 }
+
+/// Runs the queries of SQL exercises.
+final sqlEngineProvider = Provider<SqlEngine>((ref) => const SqliteEngine());
 
 /// Short sounds of answers and rewards, silent if the user turned them off.
 final soundProvider = Provider<SoundPlayer>(

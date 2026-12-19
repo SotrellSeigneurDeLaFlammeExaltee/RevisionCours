@@ -622,7 +622,16 @@ order(n, "Remets dans l'ordre le traitement de la page formulaire.",
 import pratique_r307  # noqa: E402
 
 pratique_r307.add(K)
+import sql_bac  # noqa: E402
+
+sql_bac.add(K)
+import production  # noqa: E402
+
+production.r307(K)
 import cas  # noqa: E402
 
 cas.r307(K)
+import cas2  # noqa: E402
+
+cas2.r307(K)
 K.write()
