@@ -543,7 +543,7 @@ void main() {
     );
     await tapText(tester, 'Sérieux · 100 XP');
     expect(store.prefs.dailyGoal, 100);
-    expect(find.text('0 sur 15 débloqués'), findsOneWidget);
+    expect(find.text('0 sur 18 débloqués'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('Major de promo'),
       300,

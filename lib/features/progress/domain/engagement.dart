@@ -39,6 +39,7 @@ class BadgeStats {
     this.perfectSessions = 0,
     this.seenQuestions = 0,
     this.solidNotions = 0,
+    this.challengesWon = 0,
   });
 
   final int bestStreak;
@@ -49,6 +50,9 @@ class BadgeStats {
 
   /// Notions whose mastery is "solid".
   final int solidNotions;
+
+  /// Weekly challenges won.
+  final int challengesWon;
 }
 
 /// A collectible goal; tiers of the same family share a [family].
@@ -83,6 +87,7 @@ abstract final class Achievements {
   static int _perfect(BadgeStats s) => s.perfectSessions;
   static int _seen(BadgeStats s) => s.seenQuestions;
   static int _solid(BadgeStats s) => s.solidNotions;
+  static int _challenges(BadgeStats s) => s.challengesWon;
 
   static final List<Achievement> all = [
     Achievement(
@@ -204,6 +209,30 @@ abstract final class Achievements {
       description: '5 000 XP',
       target: 5000,
       value: _xp,
+    ),
+    Achievement(
+      id: 'challenge1',
+      emoji: '🚩',
+      title: 'Défi relevé',
+      description: '1 défi de la semaine',
+      target: 1,
+      value: _challenges,
+    ),
+    Achievement(
+      id: 'challenge5',
+      emoji: '🏔️',
+      title: 'Alpiniste',
+      description: '5 défis de la semaine',
+      target: 5,
+      value: _challenges,
+    ),
+    Achievement(
+      id: 'challenge15',
+      emoji: '👑',
+      title: 'Semestre de feu',
+      description: '15 défis de la semaine',
+      target: 15,
+      value: _challenges,
     ),
   ];
 

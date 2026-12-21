@@ -174,7 +174,9 @@ class Stars extends StatelessWidget {
             child: Icon(
               Icons.star_rounded,
               size: i == 1 ? 64 : 52,
-              color: i < count ? RevizzColors.gold : const Color(0xFFE2DAD2),
+              color: i < count
+                  ? RevizzColors.gold
+                  : Theme.of(context).colorScheme.outlineVariant,
             ),
           ),
         ),

@@ -71,6 +71,7 @@ class ProgressNotifier extends AsyncNotifier<Progress> {
       now,
       xpEarned,
       perfect: perfect,
+      dailyGoal: (await ref.read(prefsProvider.future)).dailyGoal,
     );
     await ref.read(localStoreProvider).saveProgress(next);
     state = AsyncData(next);
@@ -237,12 +238,14 @@ class SessionOutcome {
   final int xpAfter;
   final List<Achievement> badges;
 
+  bool get challengeWon => after.challengesWon > before.challengesWon;
   bool get levelUp => after.level > before.level;
   bool get goalReached => xpBefore < goal && xpAfter >= goal;
   bool get streakUp => after.streak > before.streak;
 
   /// Worth a celebration screen.
-  bool get notable => levelUp || goalReached || streakUp || badges.isNotEmpty;
+  bool get notable =>
+      levelUp || goalReached || streakUp || challengeWon || badges.isNotEmpty;
 }
 
 class SessionSaver {
@@ -330,6 +333,7 @@ final badgeStatsProvider = FutureProvider<BadgeStats>((ref) async {
     perfectSessions: progress.perfectSessions,
     seenQuestions: cards.length,
     solidNotions: solid,
+    challengesWon: progress.challengesWon,
   );
 });
 

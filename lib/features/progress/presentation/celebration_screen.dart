@@ -11,6 +11,7 @@ import '../../../core/theme.dart';
 import '../../../core/ui.dart';
 import '../../feedback/domain/sound.dart';
 import '../domain/engagement.dart';
+import '../domain/week.dart';
 import 'engagement_widgets.dart';
 
 /// After a session that changed something: streak, level, goal, badges.
@@ -118,6 +119,22 @@ class _CelebrationScreenState extends ConsumerState<CelebrationScreen> {
                           ),
                           detail: 'Objectif du jour atteint (${o.goal} XP).',
                         ),
+                      if (o.challengeWon)
+                        const _Highlight(
+                          leading: IconBubble(
+                            color: RevizzColors.fox,
+                            size: 52,
+                            child: Text('🚩', style: TextStyle(fontSize: 28)),
+                          ),
+                          title: Text(
+                            '+${WeeklyChallenge.reward} XP',
+                            style: TextStyle(
+                              fontSize: 26,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                          detail: 'Défi de la semaine relevé !',
+                        ),
                       if (o.badges.isNotEmpty) ...[
                         const SizedBox(height: 12),
                         SectionTitle(
@@ -162,6 +179,7 @@ class _CelebrationScreenState extends ConsumerState<CelebrationScreen> {
     if (o.levelUp) return 'Niveau supérieur !';
     if (o.after.streak > 1 && o.streakUp) return 'Ta flamme grandit !';
     if (o.streakUp) return 'Flamme allumée !';
+    if (o.challengeWon) return 'Défi relevé !';
     if (o.goalReached) return 'Objectif atteint !';
     return 'Bien joué !';
   }

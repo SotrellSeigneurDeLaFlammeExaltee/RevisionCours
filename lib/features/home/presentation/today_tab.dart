@@ -101,6 +101,8 @@ class TodayTab extends ConsumerWidget {
         DayCard(progress),
         const SizedBox(height: 16),
         _LevelCard(progress),
+        const SizedBox(height: 16),
+        WeekCard(progress),
         if (focus != null)
           if (pack.subject(focus.subjectId) case final subject?) ...[
             const SizedBox(height: 16),

@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'week.dart';
+
 /// Long-term progress of the user: XP, daily streak and history.
 class Progress {
   const Progress({
@@ -14,6 +16,9 @@ class Progress {
     this.activeDays = const [],
     this.repairStreak = 0,
     this.repairDay,
+    this.dayXp = const {},
+    this.week = const WeekTally(),
+    this.challengesWon = 0,
   });
 
   /// Starting state: the first level bar is already 20 % full, because
@@ -49,6 +54,12 @@ class Progress {
   final int repairStreak;
   final DateTime? repairDay;
 
+  /// XP of each day of [activeDays], by calendar day.
+  final Map<DateTime, int> dayXp;
+
+  final WeekTally week;
+  final int challengesWon;
+
   /// Level n needs 100·n XP more than level n-1.
   int get level => (sqrt(1 + 8 * xp / 100) - 1) ~/ 2 + 1;
 
@@ -72,6 +83,9 @@ class Progress {
     'activeDays': [for (final d in activeDays) d.toIso8601String()],
     'repairStreak': repairStreak,
     'repairDay': repairDay?.toIso8601String(),
+    'dayXp': {for (final e in dayXp.entries) e.key.toIso8601String(): e.value},
+    'week': week.toJson(),
+    'challengesWon': challengesWon,
   };
 
   /// Reads data saved by any version: fields added later are optional.
@@ -90,6 +104,13 @@ class Progress {
     ],
     repairStreak: json['repairStreak'] as int? ?? 0,
     repairDay: _date(json['repairDay']),
+    dayXp: {
+      for (final e
+          in (json['dayXp'] as Map<String, dynamic>? ?? const {}).entries)
+        DateTime.parse(e.key): _positive(e.value),
+    },
+    week: WeekTally.fromJson(json['week'] as Map<String, dynamic>? ?? const {}),
+    challengesWon: _positive(json['challengesWon'] ?? 0),
   );
 
   static int _positive(Object? raw) => switch (raw) {
@@ -99,6 +120,37 @@ class Progress {
 
   static DateTime? _date(Object? raw) =>
       raw == null ? null : DateTime.parse(raw as String);
+}
+
+/// Counters of one week, for its challenge.
+class WeekTally {
+  const WeekTally({
+    this.monday,
+    this.sessions = 0,
+    this.perfect = 0,
+    this.challengeWon = false,
+  });
+
+  final DateTime? monday;
+  final int sessions;
+  final int perfect;
+
+  /// Whether the reward of the week was given already.
+  final bool challengeWon;
+
+  Map<String, dynamic> toJson() => {
+    'monday': monday?.toIso8601String(),
+    'sessions': sessions,
+    'perfect': perfect,
+    'challengeWon': challengeWon,
+  };
+
+  factory WeekTally.fromJson(Map<String, dynamic> json) => WeekTally(
+    monday: Progress._date(json['monday']),
+    sessions: json['sessions'] as int? ?? 0,
+    perfect: json['perfect'] as int? ?? 0,
+    challengeWon: json['challengeWon'] as bool? ?? false,
+  );
 }
 
 /// A broken streak that can still be saved today.
@@ -160,6 +212,7 @@ class ProgressRules {
     DateTime now,
     int xpEarned, {
     bool perfect = false,
+    int dailyGoal = 50,
   }) {
     final today = _day(now);
     final last = p.lastSessionDay;
@@ -192,8 +245,10 @@ class ProgressRules {
     if (streak > p.streak && streak % freezeEvery == 0) {
       freezes = min(freezes + 1, maxFreezes);
     }
-    return Progress(
-      xp: p.xp + xpEarned,
+    final activeDays = _history(p.activeDays, today);
+    final tally = Week.of(now).tally(p);
+    Progress next({int bonus = 0}) => Progress(
+      xp: p.xp + xpEarned + bonus,
       streak: streak,
       bestStreak: max(p.bestStreak, streak),
       freezes: freezes,
@@ -201,10 +256,26 @@ class ProgressRules {
       xpOfDay: xpToday(p, now) + xpEarned,
       sessions: p.sessions + 1,
       perfectSessions: p.perfectSessions + (perfect ? 1 : 0),
-      activeDays: _history(p.activeDays, today),
+      activeDays: activeDays,
       repairStreak: repairStreak,
       repairDay: repairDay,
+      dayXp: {
+        for (final d in activeDays) d: ?p.dayXp[d],
+        today: xpToday(p, now) + xpEarned,
+      },
+      week: WeekTally(
+        monday: tally.monday,
+        sessions: tally.sessions + 1,
+        perfect: tally.perfect + (perfect ? 1 : 0),
+        challengeWon: tally.challengeWon || bonus > 0,
+      ),
+      challengesWon: p.challengesWon + (bonus > 0 ? 1 : 0),
     );
+    final done = next();
+    final challenge = WeeklyChallenge.of(now, dailyGoal: dailyGoal);
+    return !tally.challengeWon && challenge.won(done, now)
+        ? next(bonus: WeeklyChallenge.reward)
+        : done;
   }
 
   /// Whether [day] had a session.
