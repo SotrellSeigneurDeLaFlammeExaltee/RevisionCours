@@ -78,8 +78,8 @@ def r304(K):
          "`aire()` redéfinie avec `@Override`"],
         "Réalisation = implements ; généralisation (trait plein) = extends.")
     K.fill(
-        n, "Complète la traduction : un `Joueur` est dans 0..* `Equipe` (agrégation), "
-           "une `Equipe` connaît 0..1 `Entraineur`.",
+        n, "Complète la traduction : une `Equipe` regroupe 0..* `Joueur` (agrégation) "
+           "et connaît 0..1 `Entraineur`.",
         "public class Equipe {\n    private ___<Joueur> joueurs;\n    private ___ entraineur;\n\n"
         "    public void recruter(Joueur j) {\n        joueurs.___(j);\n    }\n}",
         ["List", "Entraineur", "add"],

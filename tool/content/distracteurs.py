@@ -72,7 +72,7 @@ DISTRACTEURS = {
     "r301-redirections-3": ["On redirige vers l'accueil avec un message", "On enregistre quand même et on corrige plus tard", "On affiche une page blanche avec le code 400"],
     "r301-securite-2": ["injecter du SQL dans un formulaire de recherche", "deviner un mot de passe par essais successifs", "saturer le serveur de requêtes simultanées"],
     "r301-securite-4": ["en clair dans une colonne protégée", "md5($mdp) avec un sel fixe", "base64_encode($mdp) avant l'INSERT"],
-    "r301-securite-5": ["password_hash est trop lent pour être appelé à chaque connexion", "Il faut comparer les deux hashs avec === au lieu de ==", "Le hash dépasse la taille de la colonne et il est tronqué"],
+    "r301-securite-5": ["password_hash est trop lent pour être appelé à chaque connexion", "Il faut comparer les deux hashs avec == au lieu de ===", "Le hash dépasse la taille de la colonne et il est tronqué"],
     "r301-securite-7": ["chiffrer le contenu de la page envoyée", "remplacer l'identifiant de session", "accélérer l'envoi du formulaire en POST"],
     "r301-pdoetbaseded-4": ["Pour masquer les erreurs SQL à l'utilisateur", "Pour accélérer l'exécution des requêtes", "Pour activer les transactions automatiques"],
     "r301-pdoetbaseded-5": ["Rien, fetchAll() exécute la requête", "Un exit; juste après le prepare", "Un session_start() avant la requête"],

@@ -113,10 +113,11 @@ K.lesson("mgmt-events", "Scrum : événements", [
         "améliorer le **produit**. **Rétrospective** : entre membres de l'équipe → améliorer le **processus**."),
 ], notion=f"Scrum – événements {AG}")
 
-import production  # noqa: E402
-
-production.r310(K)
 import cas  # noqa: E402
 
 cas.r310(K)
-K.write(keep_legacy=True)
+import production  # noqa: E402
+
+production.r310(K)
+K.legacy()
+K.write()

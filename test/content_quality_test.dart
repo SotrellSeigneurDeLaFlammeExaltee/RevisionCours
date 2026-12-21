@@ -37,4 +37,12 @@ void main() {
     final mcq = pack.exercises.whereType<McqExercise>().length;
     expect(mcq / pack.exercises.length, lessThan(0.65));
   });
+
+  test('every exercise belongs to a lesson, so it can be read again', () {
+    final notions = {for (final l in pack.lessons) l.notion};
+    expect(
+      pack.exercises.where((e) => !notions.contains(e.notion)).map((e) => e.id),
+      isEmpty,
+    );
+  });
 }

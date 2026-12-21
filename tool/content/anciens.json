@@ -1,0 +1,1284 @@
+[
+ {
+  "id": "r303-moa-1",
+  "type": "mcq",
+  "subject": "R3.03",
+  "notion": "R3.03 · Projet et acteurs",
+  "question": "Qui exprime le besoin et valide le résultat d'un projet ?",
+  "choices": [
+   "La MOE",
+   "La MOA",
+   "L'AMOA",
+   "L'utilisateur final"
+  ],
+  "answer": 1,
+  "explanation": "La MOA est le client : elle porte le besoin et valide le résultat."
+ },
+ {
+  "id": "r303-moe-1",
+  "type": "mcq",
+  "subject": "R3.03",
+  "notion": "R3.03 · Projet et acteurs",
+  "question": "En informatique, la MOE est généralement…",
+  "choices": [
+   "Le client",
+   "Une ESN",
+   "Le Product Owner",
+   "Un auditeur externe"
+  ],
+  "answer": 1,
+  "explanation": "La MOE réalise techniquement le projet, souvent une ESN (ex-SSII)."
+ },
+ {
+  "id": "r303-amoa-1",
+  "type": "true_false",
+  "subject": "R3.03",
+  "notion": "R3.03 · Projet et acteurs",
+  "statement": "L'AMOA assiste la MOE sur le plan technique.",
+  "answer": false,
+  "explanation": "L'AMOA est un tiers qui assiste la MOA, pas la MOE."
+ },
+ {
+  "id": "r303-ouvrage-1",
+  "type": "mcq",
+  "subject": "R3.03",
+  "notion": "R3.03 · Projet et acteurs",
+  "question": "L'ensemble des activités et méthodes pour produire le résultat d'un projet s'appelle…",
+  "choices": [
+   "L'ouvrage",
+   "L'œuvre",
+   "Le livrable",
+   "Le périmètre"
+  ],
+  "answer": 1,
+  "explanation": "Ouvrage = le résultat visé ; œuvre = les activités pour le produire."
+ },
+ {
+  "id": "r303-projet-1",
+  "type": "true_false",
+  "subject": "R3.03",
+  "notion": "R3.03 · Projet et acteurs",
+  "statement": "Le résultat d'un projet est forcément temporaire, comme le projet lui-même.",
+  "answer": false,
+  "explanation": "Le projet est temporaire, mais son résultat a vocation à durer."
+ },
+ {
+  "id": "r303-triangle-1",
+  "type": "mcq",
+  "subject": "R3.03",
+  "notion": "R3.03 · Projet et acteurs",
+  "question": "Projet « bon et rapide » : selon le triangle d'or, il sera…",
+  "choices": [
+   "Pas cher",
+   "Très cher",
+   "Très lent",
+   "Impossible"
+  ],
+  "answer": 1,
+  "explanation": "Bon + rapide = très cher (mobilisation massive d'experts)."
+ },
+ {
+  "id": "r303-triangle-2",
+  "type": "mcq",
+  "subject": "R3.03",
+  "notion": "R3.03 · Projet et acteurs",
+  "question": "Quelles sont les 3 contraintes du triangle d'or ?",
+  "choices": [
+   "Périmètre/qualité, coût, délais",
+   "Sécurité, coût, délais",
+   "Qualité, risques, équipe",
+   "Budget, client, technique"
+  ],
+  "answer": 0,
+  "explanation": "Le triangle QCD : Qualité/périmètre, Coût, Délais."
+ },
+ {
+  "id": "r303-pp-1",
+  "type": "true_false",
+  "subject": "R3.03",
+  "notion": "R3.03 · Projet et acteurs",
+  "statement": "Une partie prenante est forcément membre de l'équipe projet.",
+  "answer": false,
+  "explanation": "Elle peut être extérieure tout en influençant le projet ou en étant affectée par lui."
+ },
+ {
+  "id": "r303-verif-1",
+  "type": "mcq",
+  "subject": "R3.03",
+  "notion": "R3.03 · Exigences et analyse métier",
+  "question": "« Faisons-nous le bon produit ? » correspond à…",
+  "choices": [
+   "La vérification",
+   "La validation",
+   "L'élicitation",
+   "La recette technique"
+  ],
+  "answer": 1,
+  "explanation": "Validation = le bon produit ; vérification = le produit fait correctement."
+ },
+ {
+  "id": "r303-verif-2",
+  "type": "true_false",
+  "subject": "R3.03",
+  "notion": "R3.03 · Exigences et analyse métier",
+  "statement": "Un produit peut être parfaitement vérifié mais non validé.",
+  "answer": true,
+  "explanation": "Conforme à la spécification, mais la spécification ne répondait pas au vrai besoin."
+ },
+ {
+  "id": "r303-elic-1",
+  "type": "mcq",
+  "subject": "R3.03",
+  "notion": "R3.03 · Exigences et analyse métier",
+  "question": "« Il faudrait un bouton pour exporter » est…",
+  "choices": [
+   "Un besoin réel",
+   "Une solution déguisée",
+   "Une règle métier",
+   "Un critère INVEST"
+  ],
+  "answer": 1,
+  "explanation": "Une demande cache souvent une solution : il faut creuser le besoin réel."
+ },
+ {
+  "id": "r303-us-1",
+  "type": "mcq",
+  "subject": "R3.03",
+  "notion": "R3.03 · User stories, backlog et tests d'acceptation",
+  "question": "Format d'une User Story :",
+  "choices": [
+   "En tant que…, je veux…, afin de…",
+   "Étant donné…, quand…, alors…",
+   "Si…, alors…, sinon…",
+   "Qui, quoi, où, quand"
+  ],
+  "answer": 0,
+  "explanation": "« Étant donné / quand / alors » est le format des tests d'acceptation (Gherkin)."
+ },
+ {
+  "id": "r303-us-2",
+  "type": "mcq",
+  "subject": "R3.03",
+  "notion": "R3.03 · User stories, backlog et tests d'acceptation",
+  "question": "Dans INVEST, que signifie le « S » ?",
+  "choices": [
+   "Simple : compréhensible sans explication",
+   "Small : tient dans un seul Sprint",
+   "Sécurisée : validée par l'équipe sécurité",
+   "Spécifiée : décrite dans le cahier des charges"
+  ],
+  "answer": 1,
+  "explanation": "Small : une US doit tenir dans un seul Sprint."
+ },
+ {
+  "id": "r303-us-3",
+  "type": "mcq",
+  "subject": "R3.03",
+  "notion": "R3.03 · User stories, backlog et tests d'acceptation",
+  "question": "Les 3C d'une User Story sont…",
+  "choices": [
+   "Card, Conversation, Confirmation",
+   "Client, Code, Contrôle",
+   "Coût, Contrainte, Cible",
+   "Card, Code, Commit"
+  ],
+  "answer": 0,
+  "explanation": "Card (post-it), Conversation (échanges), Confirmation (tests d'acceptation)."
+ },
+ {
+  "id": "r303-gwt-1",
+  "type": "mcq",
+  "subject": "R3.03",
+  "notion": "R3.03 · User stories, backlog et tests d'acceptation",
+  "question": "Dans Gherkin, « When » décrit…",
+  "choices": [
+   "Le contexte initial",
+   "L'action de l'utilisateur",
+   "Le résultat attendu",
+   "Une règle métier"
+  ],
+  "answer": 1,
+  "explanation": "Given = contexte, When = action, Then = résultat attendu."
+ },
+ {
+  "id": "r303-dod-1",
+  "type": "true_false",
+  "subject": "R3.03",
+  "notion": "R3.03 · User stories, backlog et tests d'acceptation",
+  "statement": "La DoD est propre à une seule User Story.",
+  "answer": false,
+  "explanation": "La DoD est commune à toutes les US ; les tests d'acceptation sont propres à une US."
+ },
+ {
+  "id": "r303-po-1",
+  "type": "true_false",
+  "subject": "R3.03",
+  "notion": "R3.03 · User stories, backlog et tests d'acceptation",
+  "statement": "Un item du Backlog produit est une tâche de développement.",
+  "answer": false,
+  "explanation": "C'est une exigence métier ; le découpage en tâches se fait au Sprint Planning."
+ },
+ {
+  "id": "r303-po-2",
+  "type": "mcq",
+  "subject": "R3.03",
+  "notion": "R3.03 · User stories, backlog et tests d'acceptation",
+  "question": "Une étude exploratoire timeboxée pour lever un doute technique s'appelle…",
+  "choices": [
+   "Un Enabler",
+   "Un Spike",
+   "Une Epic",
+   "Un incrément"
+  ],
+  "answer": 1,
+  "explanation": "Spike = exploration timeboxée ; Enabler = infrastructure (CI/CD, dépôt…)."
+ },
+ {
+  "id": "r304-srp-1",
+  "type": "mcq",
+  "subject": "R3.04",
+  "notion": "R3.04 · Principes SOLID",
+  "question": "Une classe Email qui stocke le message ET l'envoie viole…",
+  "choices": [
+   "SRP",
+   "OCP",
+   "LSP",
+   "ISP"
+  ],
+  "answer": 0,
+  "explanation": "Deux responsabilités : on sépare Email (données) et ServeurMail (envoi)."
+ },
+ {
+  "id": "r304-ocp-1",
+  "type": "mcq",
+  "subject": "R3.04",
+  "notion": "R3.04 · Principes SOLID",
+  "question": "Une méthode dessiner() pleine de if/else selon le type de figure viole…",
+  "choices": [
+   "SRP",
+   "OCP",
+   "DIP",
+   "ISP"
+  ],
+  "answer": 1,
+  "explanation": "OCP : ouvert aux extensions, fermé aux modifications. On utilise l'héritage."
+ },
+ {
+  "id": "r304-lsp-1",
+  "type": "mcq",
+  "subject": "R3.04",
+  "notion": "R3.04 · Principes SOLID",
+  "question": "Carre extends Rectangle pose problème car…",
+  "choices": [
+   "Un carré n'a pas d'aire calculable comme un rectangle",
+   "Le contrat de Rectangle (côtés indépendants) n'est pas respecté",
+   "Rectangle devrait être déclarée abstraite pour être héritée",
+   "Il manque une interface Forme commune aux deux classes"
+  ],
+  "answer": 1,
+  "explanation": "Violation de LSP : on préfère la composition quand le contrat diffère."
+ },
+ {
+  "id": "r304-isp-1",
+  "type": "true_false",
+  "subject": "R3.04",
+  "notion": "R3.04 · Principes SOLID",
+  "statement": "Selon ISP, une classe peut lever une erreur pour une méthode d'interface qu'elle ne sait pas implémenter.",
+  "answer": false,
+  "explanation": "Toutes les méthodes doivent être implémentables : on scinde l'interface."
+ },
+ {
+  "id": "r304-dip-1",
+  "type": "mcq",
+  "subject": "R3.04",
+  "notion": "R3.04 · Principes SOLID",
+  "question": "Image dépend directement de ExportJPG. Quelle correction applique DIP ?",
+  "choices": [
+   "Hériter de ExportJPG",
+   "Dépendre d'une interface Export injectée",
+   "Rendre ExportJPG statique",
+   "Copier le code d'export dans Image"
+  ],
+  "answer": 1,
+  "explanation": "Les dépendances doivent être le plus abstraites possible, implémentation injectée."
+ },
+ {
+  "id": "r304-singleton-1",
+  "type": "mcq",
+  "subject": "R3.04",
+  "notion": "R3.04 · Patrons de conception : création",
+  "question": "Comment garantir une seule instance ?",
+  "choices": [
+   "Constructeur privé + getInstance() statique",
+   "Classe abstraite + méthode de création publique",
+   "Interface + implémentation unique fournie par défaut",
+   "Constructeur protected + sous-classe unique finale"
+  ],
+  "answer": 0,
+  "explanation": "Le constructeur privé empêche le new ; getInstance() donne l'accès global."
+ },
+ {
+  "id": "r304-fabrique-1",
+  "type": "mcq",
+  "subject": "R3.04",
+  "notion": "R3.04 · Patrons de conception : création",
+  "question": "Dans la Fabrique simple, factoryMethod() est…",
+  "choices": [
+   "Publique et statique",
+   "Abstraite et protected",
+   "Privée et finale",
+   "Dans l'interface Product"
+  ],
+  "answer": 1,
+  "explanation": "Les sous-classes la redéfinissent pour choisir la classe à instancier."
+ },
+ {
+  "id": "r304-adapt-1",
+  "type": "mcq",
+  "subject": "R3.04",
+  "notion": "R3.04 · Patrons de structure",
+  "question": "Faire correspondre une classe existante à une interface qu'elle n'implémente pas :",
+  "choices": [
+   "Façade",
+   "Adaptateur",
+   "Proxy",
+   "Composite"
+  ],
+  "answer": 1,
+  "explanation": "L'Adaptateur implémente la Cible et délègue à l'Adaptee."
+ },
+ {
+  "id": "r304-facade-1",
+  "type": "mcq",
+  "subject": "R3.04",
+  "notion": "R3.04 · Patrons de structure",
+  "question": "Différence Façade / Adaptateur :",
+  "choices": [
+   "La Façade simplifie l'accès à plusieurs classes",
+   "La Façade ajoute des fonctionnalités",
+   "L'Adaptateur cache un sous-système",
+   "Aucune"
+  ],
+  "answer": 0,
+  "explanation": "Adaptateur : une classe vers une interface. Façade : interface simple sur un sous-système."
+ },
+ {
+  "id": "r304-composite-1",
+  "type": "mcq",
+  "subject": "R3.04",
+  "notion": "R3.04 · Patrons de structure",
+  "question": "Que vaut new Neg(new Et(new Prop(true), new Prop(false))).valeur() ?",
+  "choices": [
+   "true",
+   "false",
+   "Erreur",
+   "null"
+  ],
+  "answer": 0,
+  "explanation": "Et(true,false) = false, et Neg(false) = true."
+ },
+ {
+  "id": "r304-deco-1",
+  "type": "true_false",
+  "subject": "R3.04",
+  "notion": "R3.04 · Patrons de structure",
+  "statement": "Avec new B(new A(inter)), c'est A qui s'exécute en premier.",
+  "answer": false,
+  "explanation": "Le décorateur le plus extérieur (B) s'exécute en premier."
+ },
+ {
+  "id": "r304-deco-2",
+  "type": "mcq",
+  "subject": "R3.04",
+  "notion": "R3.04 · Patrons de structure",
+  "question": "new BufferedReader(new InputStreamReader(…)) en Java illustre…",
+  "choices": [
+   "Le Proxy",
+   "Le Décorateur",
+   "La Façade",
+   "Le Singleton"
+  ],
+  "answer": 1,
+  "explanation": "On chaîne dynamiquement des responsabilités supplémentaires."
+ },
+ {
+  "id": "r304-proxy-1",
+  "type": "mcq",
+  "subject": "R3.04",
+  "notion": "R3.04 · Patrons de structure",
+  "question": "Le Proxy sert surtout à…",
+  "choices": [
+   "Ajouter des fonctionnalités empilables",
+   "Contrôler l'accès à un objet",
+   "Créer des familles d'objets",
+   "Parcourir une collection"
+  ],
+  "answer": 1,
+  "explanation": "Il peut par exemple différer la création de l'objet réel."
+ },
+ {
+  "id": "r304-iter-1",
+  "type": "mcq",
+  "subject": "R3.04",
+  "notion": "R3.04 · Patrons de comportement",
+  "question": "En Java, que fait next() d'un Iterator ?",
+  "choices": [
+   "Avance sans rien renvoyer",
+   "Renvoie l'élément courant et avance",
+   "Renvoie true s'il reste un élément",
+   "Recommence au début"
+  ],
+  "answer": 1,
+  "explanation": "hasNext() teste ; next() renvoie l'élément courant et avance le curseur."
+ },
+ {
+  "id": "r304-iter-2",
+  "type": "true_false",
+  "subject": "R3.04",
+  "notion": "R3.04 · Patrons de comportement",
+  "statement": "Implémenter l'Itérateur demande toujours une 2ᵉ classe pour l'itérateur.",
+  "answer": true,
+  "explanation": "Souvent une classe interne private, qui accède aux attributs de l'agrégat."
+ },
+ {
+  "id": "r304-obs-1",
+  "type": "mcq",
+  "subject": "R3.04",
+  "notion": "R3.04 · Patrons de comportement",
+  "question": "En Java moderne, quoi utiliser à la place de Observer/Observable (dépréciés) ?",
+  "choices": [
+   "PropertyChangeSupport et PropertyChangeListener",
+   "Thread et Runnable pour notifier en parallèle",
+   "Iterator et Iterable sur la liste des abonnés",
+   "Optional et Supplier pour retarder la mise à jour"
+  ],
+  "answer": 0,
+  "explanation": "Observer et Observable sont dépréciés depuis Java 9."
+ },
+ {
+  "id": "r304-strat-1",
+  "type": "mcq",
+  "subject": "R3.04",
+  "notion": "R3.04 · Patrons de comportement",
+  "question": "Changer d'algorithme à l'exécution sans if ni switch :",
+  "choices": [
+   "Stratégie",
+   "Singleton",
+   "Composite",
+   "Façade"
+  ],
+  "answer": 0,
+  "explanation": "Le composant garde une Strategie qu'on change avec setStrategie()."
+ },
+ {
+  "id": "r310-manifeste-1",
+  "subject": "R3.10",
+  "notion": "Manifeste agile (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "Le manifeste agile date de…",
+  "choices": [
+   "1995",
+   "2001",
+   "2010",
+   "2015"
+  ],
+  "answer": 1,
+  "explanation": "2001, aux USA, par 17 experts du logiciel."
+ },
+ {
+  "id": "r310-manifeste-2",
+  "subject": "R3.10",
+  "notion": "Manifeste agile (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "« Individus et interactions plutôt que… »",
+  "choices": [
+   "processus et outils",
+   "documentation complète",
+   "négociation de contrats",
+   "suivi d'un plan"
+  ],
+  "answer": 0,
+  "explanation": "Les 4 valeurs : interactions > processus/outils ; logiciel > doc ; collaboration client > contrats ; changement > plan."
+ },
+ {
+  "id": "r310-manifeste-3",
+  "subject": "R3.10",
+  "notion": "Manifeste agile (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "« La collaboration avec le client plutôt que… »",
+  "choices": [
+   "la documentation",
+   "la négociation de contrats",
+   "le suivi d'un plan",
+   "les outils"
+  ],
+  "answer": 1,
+  "explanation": "Collaboration client plutôt que négociation de contrats."
+ },
+ {
+  "id": "r310-manifeste-4",
+  "subject": "R3.10",
+  "notion": "Manifeste agile (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "Selon les principes agiles, la principale mesure d'avancement est…",
+  "choices": [
+   "Le respect du planning",
+   "Un logiciel opérationnel",
+   "La documentation produite",
+   "Le budget consommé"
+  ],
+  "answer": 1,
+  "explanation": "Famille « Qualité » : le logiciel opérationnel mesure l'avancement."
+ },
+ {
+  "id": "r310-manifeste-5",
+  "subject": "R3.10",
+  "notion": "Manifeste agile (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "La simplicité, selon le manifeste, c'est…",
+  "choices": [
+   "Coder sans tests pour livrer au plus vite",
+   "L'art de minimiser la quantité de travail inutile",
+   "Utiliser le moins d'outils possible dans l'équipe",
+   "Réduire au maximum le nombre de réunions"
+  ],
+  "answer": 1,
+  "explanation": "Principe de la famille « Excellence et simplicité »."
+ },
+ {
+  "id": "r310-manifeste-6",
+  "subject": "R3.10",
+  "notion": "Manifeste agile (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "La méthode la plus efficace pour transmettre l'information à l'équipe est…",
+  "choices": [
+   "Le mail",
+   "La documentation",
+   "Le dialogue en face à face",
+   "Le ticket"
+  ],
+  "answer": 2,
+  "explanation": "Famille « Humain et rythme durable »."
+ },
+ {
+  "id": "r310-manifeste-7",
+  "subject": "R3.10",
+  "notion": "Manifeste agile (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "L'approche agile fonctionne en mode…",
+  "choices": [
+   "Prédictif et séquentiel",
+   "Itératif et incrémental",
+   "En cascade",
+   "En V"
+  ],
+  "answer": 1,
+  "explanation": "À l'opposé des méthodes classiques où tout est planifié dès le début."
+ },
+ {
+  "id": "r310-scrum-1",
+  "subject": "R3.10",
+  "notion": "Scrum – rôles (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "« Scrum » vient de…",
+  "choices": [
+   "La mêlée de rugby",
+   "La course de relais",
+   "Un acronyme anglais",
+   "Un sprint d'athlétisme"
+  ],
+  "answer": 0,
+  "explanation": "La mêlée plutôt que la course de relais : esprit d'équipe, même direction.",
+  "diagram": "scrum_cycle"
+ },
+ {
+  "id": "r310-roles-1",
+  "subject": "R3.10",
+  "notion": "Scrum – rôles (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "Qui est le représentant unique du client et garant de la valeur du produit ?",
+  "choices": [
+   "Le Scrum Master",
+   "Le Product Owner",
+   "L'équipe de dev",
+   "Le chef de projet MOE"
+  ],
+  "answer": 1,
+  "explanation": "Le PO gère le carnet du produit et en fixe l'ordre."
+ },
+ {
+  "id": "r310-roles-2",
+  "subject": "R3.10",
+  "notion": "Scrum – rôles (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "Sur quoi s'exerce l'autorité du Scrum Master ?",
+  "choices": [
+   "Sur les développeurs",
+   "Sur le processus de développement",
+   "Sur le budget",
+   "Sur le contenu du backlog"
+  ],
+  "answer": 1,
+  "explanation": "Aucune autorité sur les membres : il est leader au service de l'équipe."
+ },
+ {
+  "id": "r310-roles-3",
+  "subject": "R3.10",
+  "notion": "Scrum – rôles (Agilité / SCRUM)",
+  "type": "true_false",
+  "statement": "Le Scrum Master est un chef de projet.",
+  "answer": false,
+  "explanation": "Ni chef de projet, ni dev, ni intermédiaire client, ni « nounou »."
+ },
+ {
+  "id": "r310-roles-4",
+  "subject": "R3.10",
+  "notion": "Scrum – rôles (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "Taille de l'équipe de développement ?",
+  "choices": [
+   "1 à 3",
+   "3 à 9",
+   "10 à 15",
+   "Illimitée"
+  ],
+  "answer": 1,
+  "explanation": "3 à 9 personnes, pluridisciplinaires."
+ },
+ {
+  "id": "r310-roles-5",
+  "subject": "R3.10",
+  "notion": "Scrum – rôles (Agilité / SCRUM)",
+  "type": "true_false",
+  "statement": "L'équipe de développement a une hiérarchie interne et des rôles prédéfinis.",
+  "answer": false,
+  "explanation": "Auto-organisée, pas de hiérarchie : les décisions sont prises ensemble."
+ },
+ {
+  "id": "r310-roles-6",
+  "subject": "R3.10",
+  "notion": "Scrum – rôles (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "Qui gère le carnet du produit (Product Backlog) ?",
+  "choices": [
+   "Le Scrum Master",
+   "Le Product Owner",
+   "Le client directement",
+   "L'équipe seule"
+  ],
+  "answer": 1,
+  "explanation": "Le PO gère le backlog et s'assure qu'il est visible et compris."
+ },
+ {
+  "id": "r310-evenements-1",
+  "subject": "R3.10",
+  "notion": "Scrum – événements (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "Durée maximale d'un sprint ?",
+  "choices": [
+   "1 semaine",
+   "2 semaines",
+   "1 mois",
+   "3 mois"
+  ],
+  "answer": 2,
+  "explanation": "Un mois maximum (1 à 4 semaines).",
+  "diagram": "scrum_cycle"
+ },
+ {
+  "id": "r310-evenements-2",
+  "subject": "R3.10",
+  "notion": "Scrum – événements (Agilité / SCRUM)",
+  "type": "true_false",
+  "statement": "Pendant un sprint, on peut modifier le sprint backlog si le client le demande.",
+  "answer": false,
+  "explanation": "Objet et durée non modifiables, qualité non négociable, équipe stable.",
+  "diagram": "scrum_cycle"
+ },
+ {
+  "id": "r310-evenements-3",
+  "subject": "R3.10",
+  "notion": "Scrum – événements (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "Quel événement n'est PAS normalisé par Scrum ?",
+  "choices": [
+   "La mêlée",
+   "L'affinage du backlog",
+   "La revue",
+   "La rétrospective"
+  ],
+  "answer": 1,
+  "explanation": "L'affinage (backlog refinement) n'est pas un élément normalisé.",
+  "diagram": "scrum_cycle"
+ },
+ {
+  "id": "r310-evenements-4",
+  "subject": "R3.10",
+  "notion": "Scrum – événements (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "À quoi sert l'affinage ?",
+  "choices": [
+   "Démontrer le produit aux parties prenantes",
+   "Valoriser les US (Fibonacci, poker planning)",
+   "Améliorer le processus de l'équipe Scrum",
+   "Découper chaque US en tâches d'une journée"
+  ],
+  "answer": 1,
+  "explanation": "But : arriver à la planification avec des US valorisées.",
+  "diagram": "scrum_cycle"
+ },
+ {
+  "id": "r310-evenements-5",
+  "subject": "R3.10",
+  "notion": "Scrum – événements (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "En entrée du sprint planning (partie 1), l'équipe a…",
+  "choices": [
+   "Le carnet priorisé, l'incrément précédent et sa capacité (vélocité)",
+   "Uniquement le cahier des charges signé par le client",
+   "Le burndown chart et le planning du sprint précédent",
+   "Le compte-rendu du COPIL et le budget restant"
+  ],
+  "answer": 0,
+  "explanation": "Avec le PO, elle détermine alors le but du sprint.",
+  "diagram": "scrum_cycle"
+ },
+ {
+  "id": "r310-evenements-6",
+  "subject": "R3.10",
+  "notion": "Scrum – événements (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "Partie 2 du sprint planning : on découpe le travail en activités de…",
+  "choices": [
+   "Une heure au plus",
+   "Une journée au plus",
+   "Une semaine",
+   "Un sprint"
+  ],
+  "answer": 1,
+  "explanation": "La partie 2 porte sur le « comment ».",
+  "diagram": "scrum_cycle"
+ },
+ {
+  "id": "r310-evenements-7",
+  "subject": "R3.10",
+  "notion": "Scrum – événements (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "Durée maximale de la mêlée quotidienne ?",
+  "choices": [
+   "5 min",
+   "15 min",
+   "30 min",
+   "1 h"
+  ],
+  "answer": 1,
+  "explanation": "À heure fixe, debout devant le board.",
+  "diagram": "scrum_cycle"
+ },
+ {
+  "id": "r310-evenements-8",
+  "subject": "R3.10",
+  "notion": "Scrum – événements (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "Lequel n'est PAS un des 3 sujets de la mêlée ?",
+  "choices": [
+   "Ce que j'ai fait hier",
+   "Ce que je ferai aujourd'hui",
+   "Mes obstacles",
+   "La solution détaillée des problèmes"
+  ],
+  "answer": 3,
+  "explanation": "Les problèmes sont traités en « off » avec les seules personnes concernées.",
+  "diagram": "scrum_cycle"
+ },
+ {
+  "id": "r310-evenements-9",
+  "subject": "R3.10",
+  "notion": "Scrum – événements (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "Pendant la mêlée, on met à jour…",
+  "choices": [
+   "Le PBS et la liste des livrables",
+   "Le board et le burndown chart",
+   "Le CBS et le budget consommé",
+   "Le contrat et ses avenants"
+  ],
+  "answer": 1,
+  "explanation": "Inspection et adaptation quotidiennes.",
+  "diagram": "scrum_cycle"
+ },
+ {
+  "id": "r310-evenements-10",
+  "subject": "R3.10",
+  "notion": "Scrum – événements (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "Revue de sprint : qui y participe et combien de temps ?",
+  "choices": [
+   "Équipe Scrum + parties prenantes, 4 h max",
+   "Équipe de développement seule, 15 min",
+   "PO et client uniquement, une journée",
+   "Scrum Master et PO, 1 h maximum"
+  ],
+  "answer": 0,
+  "explanation": "On valide l'incrément ; seuls les éléments finis (DoD) sont présentés.",
+  "diagram": "scrum_cycle"
+ },
+ {
+  "id": "r310-evenements-11",
+  "subject": "R3.10",
+  "notion": "Scrum – événements (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "But de la revue de sprint ?",
+  "choices": [
+   "Améliorer le produit",
+   "Améliorer le processus de production",
+   "Planifier le sprint",
+   "Valoriser les US"
+  ],
+  "answer": 0,
+  "explanation": "La rétrospective, elle, améliore le processus.",
+  "diagram": "scrum_cycle"
+ },
+ {
+  "id": "r310-evenements-12",
+  "subject": "R3.10",
+  "notion": "Scrum – événements (Agilité / SCRUM)",
+  "type": "mcq",
+  "question": "But de la rétrospective ?",
+  "choices": [
+   "Améliorer le produit livré au client",
+   "Améliorer le processus de production",
+   "Démontrer l'incrément au client",
+   "Prioriser le carnet de produit"
+  ],
+  "answer": 1,
+  "explanation": "Faite en interne, elle débouche sur un plan d'actions pour l'itération suivante.",
+  "diagram": "scrum_cycle"
+ },
+ {
+  "id": "r310-projet-1",
+  "subject": "R3.10",
+  "notion": "Concept de projet (Gestion de projets)",
+  "type": "mcq",
+  "question": "Opérations vs projets : les projets sont…",
+  "choices": [
+   "Permanents et répétitifs",
+   "Temporaires et uniques",
+   "Temporaires et répétitifs",
+   "Permanents et uniques"
+  ],
+  "answer": 1,
+  "explanation": "Les opérations sont permanentes et répétitives.",
+  "diagram": "qcd_triangle"
+ },
+ {
+  "id": "r310-projet-2",
+  "subject": "R3.10",
+  "notion": "Concept de projet (Gestion de projets)",
+  "type": "mcq",
+  "question": "Ce qui permet de mesurer le succès d'un projet, c'est…",
+  "choices": [
+   "Le nombre de réunions",
+   "Le ou les livrables",
+   "La taille de l'équipe",
+   "Le Gantt"
+  ],
+  "answer": 1,
+  "explanation": "Un projet est temporaire, réalisé par étapes, avec un objectif : le(s) livrable(s).",
+  "diagram": "qcd_triangle"
+ },
+ {
+  "id": "r310-projet-3",
+  "subject": "R3.10",
+  "notion": "Concept de projet (Gestion de projets)",
+  "type": "mcq",
+  "question": "Les 3 orientations d'un projet :",
+  "choices": [
+   "Délais, coûts, qualité/périmètre",
+   "Délais, équipe, outils",
+   "Coûts, client, contrat",
+   "Qualité, sécurité, risques"
+  ],
+  "answer": 0,
+  "explanation": "Respecter les délais, maîtriser les coûts, respecter la qualité/le périmètre.",
+  "diagram": "qcd_triangle"
+ },
+ {
+  "id": "r310-processus-1",
+  "subject": "R3.10",
+  "notion": "Processus de management de projet (Gestion de projets)",
+  "type": "mcq",
+  "question": "Combien de processus de management de projet ?",
+  "choices": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "answer": 2,
+  "explanation": "Démarrage, planification, exécution, surveillance et maîtrise, clôture.",
+  "diagram": "five_processes"
+ },
+ {
+  "id": "r310-processus-2",
+  "subject": "R3.10",
+  "notion": "Processus de management de projet (Gestion de projets)",
+  "type": "mcq",
+  "question": "Le processus de démarrage répond à la question…",
+  "choices": [
+   "QUOI ?",
+   "QUAND ?",
+   "QUI ?",
+   "COMMENT ?"
+  ],
+  "answer": 0,
+  "explanation": "La planification répond à QUAND ? QUI ? COMMENT ?",
+  "diagram": "five_processes"
+ },
+ {
+  "id": "r310-processus-3",
+  "subject": "R3.10",
+  "notion": "Processus de management de projet (Gestion de projets)",
+  "type": "mcq",
+  "question": "Quel processus englobe tous les autres pendant le projet ?",
+  "choices": [
+   "Démarrage du projet",
+   "Exécution des tâches",
+   "Surveillance et maîtrise",
+   "Clôture et bilan"
+  ],
+  "answer": 2,
+  "explanation": "Il entoure la boucle planification ⇄ exécution.",
+  "diagram": "five_processes"
+ },
+ {
+  "id": "r310-processus-4",
+  "subject": "R3.10",
+  "notion": "Processus de management de projet (Gestion de projets)",
+  "type": "mcq",
+  "question": "Le document de référence d'engagement de résultat est…",
+  "choices": [
+   "Le diagramme de Gantt",
+   "L'énoncé du contenu du projet",
+   "Le burndown chart du sprint",
+   "Le CBS (coûts par poste)"
+  ],
+  "answer": 1,
+  "explanation": "Puis cahier des charges, appel d'offres, contrat.",
+  "diagram": "five_processes"
+ },
+ {
+  "id": "r310-processus-5",
+  "subject": "R3.10",
+  "notion": "Processus de management de projet (Gestion de projets)",
+  "type": "true_false",
+  "statement": "L'énoncé du contenu du projet contient aussi les exclusions du projet.",
+  "answer": true,
+  "explanation": "Limites, hypothèses et exclusions, critères d'acceptation, livrables, contraintes.",
+  "diagram": "five_processes"
+ },
+ {
+  "id": "r310-processus-6",
+  "subject": "R3.10",
+  "notion": "Processus de management de projet (Gestion de projets)",
+  "type": "mcq",
+  "question": "Dans l'exemple de projet informatique, la garantie se situe entre…",
+  "choices": [
+   "Contrat et conception",
+   "Recette provisoire et recette définitive",
+   "Tests et recette fonctionnelle",
+   "Validation et réalisation"
+  ],
+  "answer": 1,
+  "explanation": "Recette provisoire → bascule → fonctionnement réel → garantie → recette définitive.",
+  "diagram": "five_processes"
+ },
+ {
+  "id": "r310-planification-1",
+  "subject": "R3.10",
+  "notion": "Décomposition PBS WBS RBS CBS (Gestion de projets)",
+  "type": "mcq",
+  "question": "Ordre du processus d'obtention de l'échéancier :",
+  "choices": [
+   "WBS → PBS → durées → GANTT → PERT/MPM → CBS",
+   "PBS → WBS → durées → RBS/CBS → PERT/MPM → GANTT",
+   "GANTT → PERT/MPM → durées → WBS → PBS → RBS",
+   "CBS → PBS → WBS → GANTT → durées → PERT/MPM"
+  ],
+  "answer": 1,
+  "explanation": "Livrables, tâches, durées, ressources/coûts, ordonnancement, échéancier.",
+  "diagram": "planning_chain"
+ },
+ {
+  "id": "r310-planification-2",
+  "subject": "R3.10",
+  "notion": "Décomposition PBS WBS RBS CBS (Gestion de projets)",
+  "type": "mcq",
+  "question": "Le PBS est…",
+  "choices": [
+   "La liste des tâches",
+   "L'organigramme des livrables",
+   "La liste des ressources",
+   "La décomposition des coûts"
+  ],
+  "answer": 1,
+  "explanation": "Product Breakdown Structure : découpage du projet par livrable.",
+  "diagram": "planning_chain"
+ },
+ {
+  "id": "r310-planification-3",
+  "subject": "R3.10",
+  "notion": "Décomposition PBS WBS RBS CBS (Gestion de projets)",
+  "type": "mcq",
+  "question": "Le WBS est construit à partir…",
+  "choices": [
+   "Du CBS",
+   "Du PBS",
+   "Du Gantt",
+   "Du RBS"
+  ],
+  "answer": 1,
+  "explanation": "On identifie les tâches de chaque livrable.",
+  "diagram": "planning_chain"
+ },
+ {
+  "id": "r310-planification-4",
+  "subject": "R3.10",
+  "notion": "Décomposition PBS WBS RBS CBS (Gestion de projets)",
+  "type": "mcq",
+  "question": "La documentation interne ou un rapport d'expertise sont des livrables…",
+  "choices": [
+   "Demandés par la MOA",
+   "Exigés par nos méthodes de travail",
+   "Nécessaires à la production",
+   "Hors projet"
+  ],
+  "answer": 1,
+  "explanation": "Les outils et environnements de travail sont, eux, nécessaires à la production.",
+  "diagram": "planning_chain"
+ },
+ {
+  "id": "r310-planification-5",
+  "subject": "R3.10",
+  "notion": "Décomposition PBS WBS RBS CBS (Gestion de projets)",
+  "type": "mcq",
+  "question": "Le RBS liste…",
+  "choices": [
+   "Les livrables",
+   "Les tâches",
+   "Les ressources",
+   "Les coûts"
+  ],
+  "answer": 2,
+  "explanation": "Ressources classiques (client, devs, chefs de projet) et autres (sous-traitants, experts).",
+  "diagram": "planning_chain"
+ },
+ {
+  "id": "r310-planification-6",
+  "subject": "R3.10",
+  "notion": "Décomposition PBS WBS RBS CBS (Gestion de projets)",
+  "type": "mcq",
+  "question": "CBS majoré de marges et de provisions =",
+  "choices": [
+   "Le PBS",
+   "Le budget du projet",
+   "Le planning",
+   "Le chiffre d'affaires"
+  ],
+  "answer": 1,
+  "explanation": "CBS = Cost Breakdown Structure.",
+  "diagram": "planning_chain"
+ },
+ {
+  "id": "r310-planification-7",
+  "subject": "R3.10",
+  "notion": "Décomposition PBS WBS RBS CBS (Gestion de projets)",
+  "type": "mcq",
+  "question": "PERT et MPM servent à…",
+  "choices": [
+   "L'ordonnancement (graphe de réseau)",
+   "L'estimation des coûts par poste",
+   "La liste des livrables du projet",
+   "Le suivi de la vélocité par sprint"
+  ],
+  "answer": 0,
+  "explanation": "Le Gantt (diagramme à barres) donne ensuite l'échéancier.",
+  "diagram": "planning_chain"
+ },
+ {
+  "id": "r310-jourhomme-1",
+  "subject": "R3.10",
+  "notion": "Jour·homme et durée des tâches (Gestion de projets)",
+  "type": "mcq",
+  "question": "10 j·h, c'est aussi…",
+  "choices": [
+   "2 personnes pendant 5 jours",
+   "5 personnes pendant 5 jours",
+   "10 personnes pendant 10 jours",
+   "1 personne pendant 1 jour"
+  ],
+  "answer": 0,
+  "explanation": "Ou 1 personne × 10 jours, ou 10 personnes × 1 jour."
+ },
+ {
+  "id": "r310-jourhomme-2",
+  "subject": "R3.10",
+  "notion": "Jour·homme et durée des tâches (Gestion de projets)",
+  "type": "mcq",
+  "question": "Réunion de 0,5 jour avec 3 personnes : quelle charge ?",
+  "choices": [
+   "0,5 j·h",
+   "1,5 j·h",
+   "3 j·h",
+   "6 j·h"
+  ],
+  "answer": 1,
+  "explanation": "Durée imposée : 0,5 × 3 = 1,5 j·h."
+ },
+ {
+  "id": "r310-jourhomme-3",
+  "subject": "R3.10",
+  "notion": "Jour·homme et durée des tâches (Gestion de projets)",
+  "type": "mcq",
+  "question": "Tâche de 3 j·h, une seule personne disponible à 20 % : quelle durée ?",
+  "choices": [
+   "3 jours",
+   "6 jours",
+   "15 jours",
+   "0,6 jour"
+  ],
+  "answer": 2,
+  "explanation": "3 ÷ 0,2 = 15 jours."
+ },
+ {
+  "id": "r310-jourhomme-4",
+  "subject": "R3.10",
+  "notion": "Jour·homme et durée des tâches (Gestion de projets)",
+  "type": "mcq",
+  "question": "Tâche de 3 j·h à finir en 2 jours : combien de personnes ?",
+  "choices": [
+   "1",
+   "1,5",
+   "2",
+   "3"
+  ],
+  "answer": 1,
+  "explanation": "3 ÷ 2 = 1,5 personne pendant 2 jours."
+ },
+ {
+  "id": "r310-jourhomme-5",
+  "subject": "R3.10",
+  "notion": "Jour·homme et durée des tâches (Gestion de projets)",
+  "type": "mcq",
+  "question": "Tâche de 12 j·h, 4 personnes à temps plein : quelle durée ?",
+  "choices": [
+   "3 jours",
+   "4 jours",
+   "12 jours",
+   "48 jours"
+  ],
+  "answer": 0,
+  "explanation": "12 ÷ 4 = 3 jours."
+ },
+ {
+  "id": "r310-pilotage-1",
+  "subject": "R3.10",
+  "notion": "Pilotage de projet (Gestion de projets)",
+  "type": "mcq",
+  "question": "Le comité de pilotage est présidé par…",
+  "choices": [
+   "Le chef de projet MOE",
+   "Le commanditaire",
+   "Le Scrum Master",
+   "L'équipe"
+  ],
+  "answer": 1,
+  "explanation": "Instance de décision, périodicité fixe, compte-rendu obligatoire."
+ },
+ {
+  "id": "r310-pilotage-2",
+  "subject": "R3.10",
+  "notion": "Pilotage de projet (Gestion de projets)",
+  "type": "true_false",
+  "statement": "Le compte-rendu du COPIL est facultatif.",
+  "answer": false,
+  "explanation": "Il est obligatoire : c'est l'histoire du projet."
+ },
+ {
+  "id": "r310-pilotage-3",
+  "subject": "R3.10",
+  "notion": "Pilotage de projet (Gestion de projets)",
+  "type": "mcq",
+  "question": "Paradoxe de la gestion de projet : avec le temps…",
+  "choices": [
+   "La capacité d'action baisse et la connaissance du projet augmente",
+   "La capacité d'action et la connaissance augmentent ensemble",
+   "La capacité d'action et la connaissance baissent ensemble",
+   "La capacité d'action augmente, la connaissance baisse"
+  ],
+  "answer": 0,
+  "explanation": "D'où l'importance du tableau de bord dès le début.",
+  "diagram": "project_paradox"
+ },
+ {
+  "id": "r310-pilotage-4",
+  "subject": "R3.10",
+  "notion": "Pilotage de projet (Gestion de projets)",
+  "type": "mcq",
+  "question": "La courbe en S compare…",
+  "choices": [
+   "Valeur planifiée et coût réel",
+   "Vélocité et backlog",
+   "PBS et WBS",
+   "Délais et qualité"
+  ],
+  "answer": 0,
+  "explanation": "Elle sert à suivre les écarts de coûts.",
+  "diagram": "s_curve"
+ },
+ {
+  "id": "r310-pilotage-5",
+  "subject": "R3.10",
+  "notion": "Pilotage de projet (Gestion de projets)",
+  "type": "mcq",
+  "question": "Le suivi de projet fait l'état des lieux de…",
+  "choices": [
+   "Délais, coûts, production",
+   "Équipe, outils, client",
+   "PBS, WBS, RBS",
+   "Valeurs, principes, rôles"
+  ],
+  "answer": 0,
+  "explanation": "Outils : Gantt d'avancement, courbe en S, Kanban, suivi matières."
+ },
+ {
+  "id": "r310-cloture-1",
+  "subject": "R3.10",
+  "notion": "Clôture de projet (Gestion de projets)",
+  "type": "mcq",
+  "question": "Le retour d'expérience alimente…",
+  "choices": [
+   "Une base de données de métriques par type de projet",
+   "Le carnet de produit du prochain sprint",
+   "Les clauses du contrat de maintenance",
+   "Le burndown chart de la dernière itération"
+  ],
+  "answer": 0,
+  "explanation": "Pour mieux estimer les projets suivants."
+ },
+ {
+  "id": "r310-cloture-2",
+  "subject": "R3.10",
+  "notion": "Clôture de projet (Gestion de projets)",
+  "type": "mcq",
+  "question": "La vue « client » du bilan projet porte sur…",
+  "choices": [
+   "Les besoins initiaux atteints, le bilan financier et relationnel",
+   "La vélocité moyenne de l'équipe sur le projet",
+   "Le nombre de tâches réalisées par développeur",
+   "Les outils de développement et leur coût de licence"
+  ],
+  "answer": 0,
+  "explanation": "L'autre volet compare a posteriori prévisions et réalité."
+ }
+]

@@ -4,7 +4,9 @@ Chaque script crée un `Kit`, déclare fiches et exercices, puis appelle
 `write()`, qui remplace dans content/pack.json tout ce qui concerne la matière.
 """
 import datetime
+import difflib
 import json
+import os
 import sqlite3
 import unicodedata
 
@@ -164,6 +166,15 @@ class Kit:
         self.exercises.append(e)
         return e["id"]
 
+    def legacy(self):
+        """Reprend les tout premiers exercices de la matière (anciens.json).
+
+        Écrits avant les scripts, ils gardent leur id : la progression des
+        utilisateurs y est attachée.
+        """
+        with open(os.path.join(os.path.dirname(__file__), "anciens.json"), encoding="utf-8") as f:
+            self.exercises += [e for e in json.load(f) if e["subject"] == self.subject["id"]]
+
     def case(self, cid, title, context, steps):
         """Cas pratique : une situation, puis des étapes (récit, id d'exercice).
 
@@ -182,8 +193,9 @@ class Kit:
     def _rebalance(exercise):
         """Remplace les distracteurs d'un QCM listé dans distracteurs.py."""
         new = DISTRACTEURS.get(exercise["id"])
-        if exercise["type"] != "mcq" or new is None:
+        if new is None:
             return
+        assert exercise["type"] == "mcq", f"{exercise['id']} : distracteurs sans QCM"
         answer = exercise["answer"]
         assert len(new) == len(exercise["choices"]) - 1, exercise["id"]
         new = list(new)
@@ -205,31 +217,38 @@ class Kit:
             f"{self.subject['id']} : {len(biased)} QCM sur {len(mcq)} ont une "
             f"bonne réponse nettement plus longue : {biased[:10]}")
 
-    def write(self, path="content/pack.json", version=None, keep_legacy=False):
-        """Remplace la matière dans le pack.
+    def _check_stable(self, old):
+        """Refuse qu'un id change de question : la mémoire (FSRS), le carnet
+        d'erreurs et les distracteurs sont rangés par id.
 
-        keep_legacy garde les exercices écrits avant les scripts (notion sans
-        le préfixe « <matière> · »), pour ne pas perdre leur historique de révision.
+        Un nouvel exercice s'ajoute donc toujours APRÈS les autres de sa notion.
+        Reformuler reste permis ; CHANGE_IDS=1 force le passage.
         """
+        def text(e):
+            return e.get("question") or e.get("statement") or e.get("prompt")
+
+        before = {e["id"]: e for e in old}
+        now = {e["id"]: e for e in self.exercises}
+        assert len(now) == len(self.exercises), f"{self.subject['id']} : id en double"
+        moved = [i for i, e in before.items() if i not in now or now[i]["type"] != e["type"]
+                 or difflib.SequenceMatcher(None, text(now[i]), text(e)).ratio() < 0.5]
+        assert not moved or os.environ.get("CHANGE_IDS"), (
+            f"{self.subject['id']} : ces id ne désignent plus la même question : {moved}")
+
+    def write(self, path="content/pack.json", version=None):
+        """Remplace la matière dans le pack."""
         sid = self.subject["id"]
         with open(path, encoding="utf-8") as f:
             pack = json.load(f)
 
-        mine = {e["id"] for e in self.exercises}
-
-        def kept(e):
-            if e["subject"] != sid:
-                return True
-            # Un exercice du script remplace l'ancien de même id.
-            return (keep_legacy and e["id"] not in mine
-                    and not e["notion"].startswith(f"{sid} · "))
-
-        pack["subjects"] = [s for s in pack["subjects"] if s["id"] != sid] + [self.subject]
-        pack["exercises"] = [e for e in pack["exercises"] if kept(e)] + self.exercises
-        ours = [e for e in pack["exercises"] if e["subject"] == sid]
-        for e in ours:
+        self._check_stable([e for e in pack["exercises"] if e["subject"] == sid])
+        sheets = {l["notion"] for l in self.lessons}
+        for e in self.exercises:
+            assert e["notion"] in sheets, f"{e['id']} : aucune fiche pour « {e['notion']} »"
             self._rebalance(e)
-        self._check_bias(ours)
+        self._check_bias(self.exercises)
+        pack["subjects"] = [s for s in pack["subjects"] if s["id"] != sid] + [self.subject]
+        pack["exercises"] = [e for e in pack["exercises"] if e["subject"] != sid] + self.exercises
         pack["lessons"] = [l for l in pack.get("lessons", []) if l["subject"] != sid] + self.lessons
         pack["cases"] = [c for c in pack.get("cases", []) if c["subject"] != sid] + self.cases
         pack["databases"] = [d for d in pack.get("databases", []) if d["subject"] != sid] \
