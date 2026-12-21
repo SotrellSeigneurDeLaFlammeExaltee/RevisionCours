@@ -167,7 +167,8 @@ class ExamCalendar {
   int? daysUntil(String subjectId, DateTime now) {
     final date = dates[subjectId];
     if (date == null) return null;
-    final days = date.difference(_day(now)).inDays;
+    // Rounded: a day is 23 or 25 hours long when the clocks change.
+    final days = (date.difference(_day(now)).inHours / 24).round();
     return days < 0 ? null : days;
   }
 

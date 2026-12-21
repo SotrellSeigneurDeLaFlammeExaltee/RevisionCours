@@ -14,6 +14,9 @@ import '../../insights/presentation/exam_screen.dart';
 import '../../lessons/presentation/lesson_screen.dart';
 import '../../content/domain/lesson.dart';
 import '../../review/domain/memory.dart';
+import '../../session/domain/paused_session.dart';
+import '../../session/domain/session.dart';
+import '../../session/presentation/result_screen.dart';
 import '../../session/presentation/session_screen.dart';
 
 /// Starts every kind of practice: daily session, sheet, mistakes, mock exam.
@@ -128,11 +131,33 @@ class Launcher {
         ),
       );
 
+  /// Goes on with the session left unfinished.
+  Future<void> resume(PausedSession paused) async {
+    final pack = await _ref.read(contentPackProvider.future);
+    final byId = {for (final e in pack.exercises) e.id: e};
+    final generators = _ref.read(generatorsProvider);
+    final session = paused.restore((id) {
+      final e = byId[id];
+      return e == null ? null : generators.refresh(e, _random);
+    });
+    if (session == null) {
+      return _ref.read(pausedSessionProvider.notifier).settle();
+    }
+    await _open(session);
+  }
+
   Future<void> _play(List<Exercise> exercises) async {
-    if (exercises.isEmpty || !_context.mounted) return;
+    if (exercises.isEmpty) return;
+    await _ref.read(pausedSessionProvider.notifier).settle();
+    await _open(Session(exercises));
+  }
+
+  Future<void> _open(Session session) async {
+    if (!_context.mounted) return;
     await Navigator.of(_context).push(
       MaterialPageRoute<void>(
-        builder: (_) => SessionScreen(exercises: exercises),
+        builder: (_) =>
+            session.isOver ? ResultScreen(session) : SessionScreen(session),
       ),
     );
   }

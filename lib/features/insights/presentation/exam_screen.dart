@@ -5,7 +5,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/providers.dart';
 import '../../../core/theme.dart';
+import '../../../core/ui.dart';
 import '../../content/domain/exercise.dart';
+import '../../content/presentation/content_widgets.dart';
+import '../../lessons/presentation/review_sheet_button.dart';
 import '../../feedback/domain/sound.dart';
 import '../../progress/presentation/celebration_screen.dart';
 import '../../session/presentation/exercise_views.dart';
@@ -164,6 +167,7 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
   }
 
   Future<void> _done() async {
+    if (_saving) return;
     setState(() => _saving = true);
     final outcome = await ref
         .read(sessionSaverProvider)
@@ -180,69 +184,80 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
       for (final e in widget.exercises)
         if (widget.results[e.id] != true) e,
     ];
-    return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: Text(widget.title),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          Center(
-            child: Text(
-              '${grade.toString().replaceAll('.0', '').replaceAll('.', ',')} / 20',
-              style: theme.textTheme.displayMedium?.copyWith(
-                fontWeight: FontWeight.w900,
-                color: grade >= 10 ? RevizzColors.success : RevizzColors.error,
-              ),
-            ),
-          ),
-          Center(
-            child: Text(
-              '$_right bonnes réponses sur $total · '
-              '${widget.elapsed.inMinutes} min ${widget.elapsed.inSeconds % 60} s',
-            ),
-          ),
-          const SizedBox(height: 20),
-          ReportCard(SessionReport.of(widget.exercises, widget.results)),
-          if (missed.isNotEmpty) ...[
-            const SizedBox(height: 20),
-            Text('Corrections', style: theme.textTheme.titleLarge),
-            for (final e in missed)
-              Card(
-                margin: const EdgeInsets.only(top: 10),
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        shortNotion(e.notion),
-                        style: TextStyle(
-                          color: theme.colorScheme.primary,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        e.text,
-                        style: const TextStyle(fontWeight: FontWeight.w700),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(e.explanation),
-                    ],
-                  ),
+    return LeaveBySaving(
+      onLeave: _done,
+      child: Scaffold(
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          title: Text(widget.title),
+        ),
+        body: ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+            Center(
+              child: Text(
+                '${grade.toString().replaceAll('.0', '').replaceAll('.', ',')} / 20',
+                style: theme.textTheme.displayMedium?.copyWith(
+                  fontWeight: FontWeight.w900,
+                  color: grade >= 10
+                      ? RevizzColors.success
+                      : RevizzColors.error,
                 ),
               ),
+            ),
+            Center(
+              child: Text(
+                '$_right bonnes réponses sur $total · '
+                '${widget.elapsed.inMinutes} min ${widget.elapsed.inSeconds % 60} s',
+              ),
+            ),
+            const SizedBox(height: 20),
+            ReportCard(SessionReport.of(widget.exercises, widget.results)),
+            if (missed.isNotEmpty) ...[
+              const SizedBox(height: 20),
+              Text('Corrections', style: theme.textTheme.titleLarge),
+              for (final e in missed)
+                Card(
+                  margin: const EdgeInsets.only(top: 10),
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          shortNotion(e.notion),
+                          style: TextStyle(
+                            color: theme.colorScheme.primary,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        MarkedText(
+                          e.text,
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        MarkedText(
+                          e.explanation,
+                          style: theme.textTheme.bodyMedium,
+                        ),
+                        ReviewSheetButton(e),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
           ],
-        ],
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: FilledButton(
-            onPressed: _saving ? null : _done,
-            child: const Text('Terminer'),
+        ),
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: FilledButton(
+              onPressed: _saving ? null : _done,
+              child: const Text('Terminer'),
+            ),
           ),
         ),
       ),

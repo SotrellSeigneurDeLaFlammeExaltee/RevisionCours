@@ -177,7 +177,7 @@ class _CaseScreenState extends ConsumerState<CaseScreen> {
         final correct? => FeedbackPanel(
           correct: correct,
           xp: 0,
-          explanation: step.exercise.explanation,
+          exercise: step.exercise,
           onContinue: _continue,
         ),
         null => null,

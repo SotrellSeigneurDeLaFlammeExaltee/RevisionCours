@@ -5,9 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/effects/shake.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme.dart';
-import '../../content/domain/exercise.dart';
 import '../../feedback/domain/sound.dart';
-import '../../lessons/presentation/lesson_screen.dart';
 import '../domain/session.dart';
 import 'exercise_views.dart';
 import 'feedback_panel.dart';
@@ -15,9 +13,10 @@ import 'result_screen.dart';
 
 /// Plays a [Session] exercise by exercise, with instant feedback.
 class SessionScreen extends ConsumerStatefulWidget {
-  const SessionScreen({required this.exercises, super.key});
+  const SessionScreen(this.session, {super.key});
 
-  final List<Exercise> exercises;
+  /// New, or resumed where it was left.
+  final Session session;
 
   @override
   ConsumerState<SessionScreen> createState() => _SessionScreenState();
@@ -25,7 +24,6 @@ class SessionScreen extends ConsumerStatefulWidget {
 
 class _SessionScreenState extends ConsumerState<SessionScreen> {
   final _views = ExerciseViewRegistry.defaults();
-  late final Session _session = Session(widget.exercises);
   bool? _lastCorrect;
   int _lastXp = 0;
   int _turn = 0;
@@ -38,7 +36,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     correct ? HapticFeedback.lightImpact() : HapticFeedback.heavyImpact();
     setState(() {
       _lastCorrect = correct;
-      _lastXp = _session.answer(correct: correct);
+      _lastXp = widget.session.answer(correct: correct);
       if (!correct) _mistakes++;
     });
     ref
@@ -46,17 +44,20 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
         .play(
           !correct
               ? Sfx.wrong
-              : _comboSteps.contains(_session.combo)
+              : _comboSteps.contains(widget.session.combo)
               ? Sfx.combo
               : Sfx.correct,
         );
   }
 
   void _continue() {
-    _session.next();
-    if (_session.isOver) {
+    widget.session.next();
+    // Saved at each step: leaving, or the system closing the app, loses
+    // nothing.
+    ref.read(pausedSessionProvider.notifier).keep(widget.session);
+    if (widget.session.isOver) {
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute<void>(builder: (_) => ResultScreen(_session)),
+        MaterialPageRoute<void>(builder: (_) => ResultScreen(widget.session)),
       );
       return;
     }
@@ -66,30 +67,14 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     });
   }
 
-  /// The sheet teaching the notion of [exercise], if the pack has one.
-  VoidCallback? _review(Exercise exercise) {
-    final pack = ref.read(contentPackProvider).value;
-    if (pack == null) return null;
-    for (final lesson in pack.lessons) {
-      if (lesson.notion != exercise.notion) continue;
-      final color = pack.subject(lesson.subjectId)?.color ?? 0xFFFF7A1A;
-      return () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => LessonScreen(lesson: lesson, color: Color(color)),
-        ),
-      );
-    }
-    return null;
-  }
-
   @override
   Widget build(BuildContext context) {
-    final exercise = _session.current;
+    final exercise = widget.session.current;
     return Scaffold(
       appBar: AppBar(
         leading: const CloseButton(),
-        title: _ProgressBar(_session.progress),
-        actions: [_ComboBadge(_session.combo)],
+        title: _ProgressBar(widget.session.progress),
+        actions: [_ComboBadge(widget.session.combo)],
       ),
       body: AnimatedSwitcher(
         duration: const Duration(milliseconds: 250),
@@ -113,9 +98,8 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
           : FeedbackPanel(
               correct: _lastCorrect!,
               xp: _lastXp,
-              explanation: exercise.explanation,
+              exercise: exercise,
               onContinue: _continue,
-              onReview: _review(exercise),
             ),
     );
   }

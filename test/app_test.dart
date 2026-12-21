@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' hide Card;
@@ -17,9 +18,12 @@ import 'package:revizz/features/selfcheck/presentation/self_check_view.dart';
 import 'package:revizz/features/sql/presentation/sql_query_view.dart';
 import 'package:revizz/features/progress/domain/progress.dart';
 import 'package:revizz/features/reminders/domain/reminders.dart';
+import 'package:revizz/features/reports/domain/content_report.dart';
+import 'package:revizz/features/session/domain/paused_session.dart';
 import 'package:revizz/features/session/presentation/exercise_views.dart';
 import 'package:revizz/features/session/presentation/order_view.dart';
 import 'package:revizz/features/session/presentation/practice_views.dart';
+import 'package:revizz/features/session/presentation/session_screen.dart';
 import 'package:revizz/main.dart';
 
 /// In-memory replacement for the device storage.
@@ -61,6 +65,34 @@ class FakeStore implements LocalStore {
   Future<AppPrefs> loadPrefs() async => prefs;
   @override
   Future<void> savePrefs(AppPrefs p) async => prefs = p;
+
+  ReportBook reports = const ReportBook();
+
+  @override
+  Future<ReportBook> loadReports() async => reports;
+  @override
+  Future<void> saveReports(ReportBook b) async => reports = b;
+
+  PausedSession? session;
+
+  @override
+  Future<PausedSession?> loadSession() async => session;
+  @override
+  Future<void> saveSession(PausedSession? s) async => session = s;
+
+  Map<String, String> imported = {};
+
+  @override
+  Future<Map<String, String>> exportAll() async => {
+    'progress.v1': jsonEncode(progress.toJson()),
+  };
+  @override
+  Future<void> importAll(Map<String, String> data) async {
+    imported = data;
+    progress = Progress.fromJson(
+      jsonDecode(data['progress.v1']!) as Map<String, dynamic>,
+    );
+  }
 }
 
 class FakeScheduler implements ReminderScheduler {
@@ -115,6 +147,17 @@ Future<void> tapText(WidgetTester tester, String text) async {
   await tester.pumpAndSettle();
   await tester.tap(target);
   await tester.pumpAndSettle();
+}
+
+/// Opens the settings from the first screen.
+Future<void> openSettings(WidgetTester tester) async {
+  await tapText(tester, 'Moi');
+  await tester.scrollUntilVisible(
+    find.text('Réglages'),
+    300,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tapText(tester, 'Réglages');
 }
 
 /// Answers the exercise on screen, whatever its kind.
@@ -230,6 +273,129 @@ void main() {
     );
     expect(scheduler.planned, isNotEmpty);
     expect(publisher.last?.streak, 1);
+  });
+
+  testWidgets('a session left before its end can be resumed', (tester) async {
+    final store = FakeStore();
+    await tester.pumpWidget(testApp(store));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Session du jour');
+    for (var i = 0; i < 2; i++) {
+      await answerCurrent(tester);
+      await tapText(tester, 'Continuer');
+    }
+    final left = store.session!.left;
+    await tester.tap(find.byType(CloseButton));
+    await tester.pumpAndSettle();
+    expect(find.text('Ta session n\'est pas finie'), findsOneWidget);
+
+    await tapText(tester, 'Ta session n\'est pas finie');
+    expect(find.byType(SessionScreen), findsOneWidget);
+    while (find.text('Session terminée !').evaluate().isEmpty) {
+      await answerCurrent(tester);
+      await tapText(tester, 'Continuer');
+    }
+    expect(left, inInclusiveRange(8, 10));
+    // The back gesture opens the chest, then saves: nothing is lost.
+    for (var i = 0; i < 2; i++) {
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+    }
+    expect(store.cards, hasLength(10));
+    expect(store.session, isNull);
+    await tapText(tester, 'Continuer');
+    expect(find.text('Ta session n\'est pas finie'), findsNothing);
+  });
+
+  testWidgets('another session keeps the answers of the one left', (
+    tester,
+  ) async {
+    final store = FakeStore();
+    await tester.pumpWidget(testApp(store));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Session du jour');
+    await answerCurrent(tester);
+    await tapText(tester, 'Continuer');
+    await tester.tap(find.byType(CloseButton));
+    await tester.pumpAndSettle();
+    expect(store.cards, isEmpty);
+    await tapText(tester, 'Session du jour');
+    expect(store.cards, hasLength(1));
+    expect(store.session, isNull);
+  });
+
+  testWidgets('a question can be reported, then copied', (tester) async {
+    final copied = <String>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied.add((call.arguments as Map)['text'] as String);
+        }
+        return null;
+      },
+    );
+    final store = FakeStore();
+    await tester.pumpWidget(testApp(store));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Session du jour');
+    await answerCurrent(tester);
+    await tester.tap(find.byTooltip('Signaler une erreur'));
+    await tester.pumpAndSettle();
+    await tapText(tester, ReportReason.typo.label);
+    await tapText(tester, 'Signaler');
+    expect(store.reports.reports.single.reason, ReportReason.typo);
+
+    await tester.tap(find.byType(CloseButton));
+    await tester.pumpAndSettle();
+    await openSettings(tester);
+    await tester.scrollUntilVisible(
+      find.text('1 question à vérifier'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tapText(tester, '1 question à vérifier');
+    expect(copied.single, contains(store.reports.reports.single.exerciseId));
+  });
+
+  testWidgets('progress is copied, then restored on another phone', (
+    tester,
+  ) async {
+    String? clipboard;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          clipboard = (call.arguments as Map)['text'] as String;
+        }
+        return call.method == 'Clipboard.getData' ? {'text': clipboard} : null;
+      },
+    );
+    final store = FakeStore()..progress = const Progress(xp: 1234);
+    await tester.pumpWidget(testApp(store));
+    await tester.pumpAndSettle();
+    await openSettings(tester);
+    await tester.scrollUntilVisible(
+      find.text('Restaurer une sauvegarde'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tapText(tester, 'Copier ma progression');
+    expect(clipboard, startsWith('REVIZZ1:'));
+
+    // The message goes away and frees the bottom of the screen.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    store.progress = Progress.initial;
+    await tapText(tester, 'Restaurer une sauvegarde');
+    await tapText(tester, 'Coller');
+    expect(find.textContaining('remplacera ta'), findsOneWidget);
+    await tapText(tester, 'Restaurer');
+    expect(store.progress.xp, 1234);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Aujourd\'hui');
+    expect(find.text('⭐ 1234 XP'), findsOneWidget);
   });
 
   testWidgets('a subject opens its course sheets', (tester) async {

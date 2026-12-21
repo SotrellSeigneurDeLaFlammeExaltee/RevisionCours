@@ -51,6 +51,14 @@ class ContentPack {
       if (l.subjectId == subjectId) l,
   ];
 
+  /// The sheet teaching the notion of [exercise], if there is one.
+  Lesson? lessonOf(Exercise exercise) {
+    for (final l in lessons) {
+      if (l.notion == exercise.notion) return l;
+    }
+    return null;
+  }
+
   List<CaseStudy> casesOf(String subjectId) => [
     for (final c in cases)
       if (c.subjectId == subjectId) c,

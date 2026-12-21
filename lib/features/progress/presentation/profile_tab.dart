@@ -153,7 +153,7 @@ class ProfileTab extends ConsumerWidget {
             child: Icon(Icons.settings_outlined),
           ),
           title: 'Réglages',
-          subtitle: 'Rappels, sons et mise à jour des cours',
+          subtitle: 'Rappels, sons, sauvegarde et mise à jour des cours',
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
           ),

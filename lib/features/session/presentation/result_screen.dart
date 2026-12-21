@@ -8,6 +8,7 @@ import '../../../core/effects/count_up.dart';
 import '../../../core/effects/fox_avatar.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme.dart';
+import '../../../core/ui.dart';
 import '../../feedback/domain/sound.dart';
 import '../../insights/domain/insights.dart';
 import '../../insights/presentation/report_widgets.dart';
@@ -43,11 +44,16 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     setState(() => _chestXp = const XpRules().chest(Random()));
   }
 
+  void _next() {
+    if (!_saving) _chestXp == null ? _openChest() : _finish();
+  }
+
   Future<void> _finish() async {
     setState(() => _saving = true);
     final outcome = await ref
         .read(sessionSaverProvider)
         .save(widget.session.firstAttempts, _baseXp + (_chestXp ?? 0));
+    await ref.read(pausedSessionProvider.notifier).clear();
     if (mounted) celebrateOrClose(context, outcome);
   }
 
@@ -56,82 +62,83 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     final s = widget.session;
     final theme = Theme.of(context);
     final stars = Stars.of(s.correctCount, s.total);
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            children: [
-              Expanded(
-                child: ListView(
-                  children: [
-                    TweenAnimationBuilder<double>(
-                      tween: Tween(begin: 0, end: 1),
-                      duration: const Duration(milliseconds: 700),
-                      curve: Curves.elasticOut,
-                      builder: (context, v, child) =>
-                          Transform.scale(scale: v, child: child),
-                      child: Center(
-                        child: FoxAvatar(
-                          mood: stars >= 2 ? FoxMood.proud : FoxMood.happy,
-                          size: 120,
-                        ),
-                      ),
-                    ),
-                    Center(
-                      child: Text(
-                        'Session terminée !',
-                        style: theme.textTheme.headlineMedium,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    Stars(stars),
-                    const SizedBox(height: 20),
-                    Row(
-                      children: [
-                        _Tile(
-                          color: RevizzColors.success,
-                          label: 'Justes',
-                          child: Text(
-                            '${s.correctCount}/${s.total}',
-                            style: _Tile.value,
+    return LeaveBySaving(
+      onLeave: _next,
+      child: Scaffold(
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              children: [
+                Expanded(
+                  child: ListView(
+                    children: [
+                      TweenAnimationBuilder<double>(
+                        tween: Tween(begin: 0, end: 1),
+                        duration: const Duration(milliseconds: 700),
+                        curve: Curves.elasticOut,
+                        builder: (context, v, child) =>
+                            Transform.scale(scale: v, child: child),
+                        child: Center(
+                          child: FoxAvatar(
+                            mood: stars >= 2 ? FoxMood.proud : FoxMood.happy,
+                            size: 120,
                           ),
                         ),
-                        const SizedBox(width: 10),
-                        _Tile(
-                          color: RevizzColors.flame,
-                          label: 'Meilleur combo',
-                          child: Text('x${s.bestCombo}', style: _Tile.value),
+                      ),
+                      Center(
+                        child: Text(
+                          'Session terminée !',
+                          style: theme.textTheme.headlineMedium,
                         ),
-                        const SizedBox(width: 10),
-                        _Tile(
-                          color: RevizzColors.gold,
-                          label: 'XP',
-                          child: CountUp(
-                            _baseXp,
-                            prefix: '+',
-                            style: _Tile.value,
+                      ),
+                      const SizedBox(height: 12),
+                      Stars(stars),
+                      const SizedBox(height: 20),
+                      Row(
+                        children: [
+                          _Tile(
+                            color: RevizzColors.success,
+                            label: 'Justes',
+                            child: Text(
+                              '${s.correctCount}/${s.total}',
+                              style: _Tile.value,
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 24),
-                    _Chest(xp: _chestXp, onOpen: _openChest),
-                    const SizedBox(height: 24),
-                    ReportCard(SessionReport.of(s.played, s.firstAttempts)),
-                  ],
+                          const SizedBox(width: 10),
+                          _Tile(
+                            color: RevizzColors.flame,
+                            label: 'Meilleur combo',
+                            child: Text('x${s.bestCombo}', style: _Tile.value),
+                          ),
+                          const SizedBox(width: 10),
+                          _Tile(
+                            color: RevizzColors.gold,
+                            label: 'XP',
+                            child: CountUp(
+                              _baseXp,
+                              prefix: '+',
+                              style: _Tile.value,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 24),
+                      _Chest(xp: _chestXp, onOpen: _openChest),
+                      const SizedBox(height: 24),
+                      ReportCard(SessionReport.of(s.played, s.firstAttempts)),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 12),
-              FilledButton(
-                onPressed: _saving
-                    ? null
-                    : (_chestXp == null ? _openChest : _finish),
-                child: Text(
-                  _chestXp == null ? 'Ouvre ton coffre' : 'Continuer',
+                const SizedBox(height: 12),
+                FilledButton(
+                  onPressed: _saving ? null : _next,
+                  child: Text(
+                    _chestXp == null ? 'Ouvre ton coffre' : 'Continuer',
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

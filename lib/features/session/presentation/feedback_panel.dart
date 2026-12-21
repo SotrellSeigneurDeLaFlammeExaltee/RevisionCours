@@ -2,15 +2,18 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/effects/fox_avatar.dart';
 import '../../../core/theme.dart';
+import '../../content/domain/exercise.dart';
+import '../../content/presentation/content_widgets.dart';
+import '../../lessons/presentation/review_sheet_button.dart';
+import '../../reports/presentation/report_sheet.dart';
 
 /// Says if the answer was right, explains, and moves on.
 class FeedbackPanel extends StatelessWidget {
   const FeedbackPanel({
     required this.correct,
     required this.xp,
-    required this.explanation,
+    required this.exercise,
     required this.onContinue,
-    this.onReview,
     super.key,
   });
 
@@ -18,11 +21,10 @@ class FeedbackPanel extends StatelessWidget {
 
   /// XP earned; 0 hides it.
   final int xp;
-  final String explanation;
-  final VoidCallback onContinue;
 
-  /// Opens the sheet of the notion; shown after a wrong answer only.
-  final VoidCallback? onReview;
+  /// The exercise just answered: its explanation is shown.
+  final Exercise exercise;
+  final VoidCallback onContinue;
 
   @override
   Widget build(BuildContext context) {
@@ -61,18 +63,27 @@ class FeedbackPanel extends StatelessWidget {
                       ),
                     ),
                   ),
+                  ReportButton(exercise),
                 ],
               ),
               const SizedBox(height: 6),
-              Text(explanation),
-              if (!correct && onReview != null)
+              // Bounded, so that the button stays on screen even with a long
+              // explanation or big system text.
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.sizeOf(context).height * 0.3,
+                ),
+                child: SingleChildScrollView(
+                  child: MarkedText(
+                    exercise.explanation,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                ),
+              ),
+              if (!correct)
                 Align(
                   alignment: Alignment.centerLeft,
-                  child: TextButton.icon(
-                    onPressed: onReview,
-                    icon: const Icon(Icons.menu_book_outlined),
-                    label: const Text('Revoir la fiche'),
-                  ),
+                  child: ReviewSheetButton(exercise),
                 ),
               const SizedBox(height: 16),
               FilledButton(

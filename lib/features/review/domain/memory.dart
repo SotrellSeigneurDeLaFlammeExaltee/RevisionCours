@@ -30,7 +30,8 @@ class Memory {
 ///
 /// Order of priority: exercises due for review (oldest first), then never
 /// seen ones, then the ones coming back soonest, so a session is never empty.
-/// The result is shuffled to mix notions together (interleaving).
+/// The result is shuffled to mix notions together (interleaving), then the
+/// best-known exercise goes last, to end on a success (peak-end rule).
 class SessionPlanner {
   SessionPlanner([Random? random]) : _random = random ?? Random();
 
@@ -69,7 +70,7 @@ class SessionPlanner {
         now: now,
         size: size - focused.length,
       );
-      return [...focused, ...rest]..shuffle(_random);
+      return _arrange([...focused, ...rest], cards);
     }
     final candidates = [
       for (final e in pool)
@@ -87,7 +88,17 @@ class SessionPlanner {
     ]..sort((a, b) => cards[a.id]!.due.compareTo(cards[b.id]!.due));
     final due = seen.where((e) => !cards[e.id]!.due.isAfter(now));
     final later = seen.where((e) => cards[e.id]!.due.isAfter(now));
-    return [...due, ...fresh, ...later].take(size).toList()..shuffle(_random);
+    return _arrange([...due, ...fresh, ...later].take(size).toList(), cards);
+  }
+
+  List<Exercise> _arrange(List<Exercise> picked, Map<String, Card> cards) {
+    double strength(Exercise e) => cards[e.id]?.stability ?? 0;
+    final mixed = [...picked]..shuffle(_random);
+    if (mixed.isEmpty) return mixed;
+    final best = mixed.reduce((a, b) => strength(b) > strength(a) ? b : a);
+    return mixed
+      ..remove(best)
+      ..add(best);
   }
 }
 

@@ -217,3 +217,21 @@ String _rank(Subject s) => '${s.id.startsWith('R') ? 0 : 1}${s.id}';
 
 /// "3 fiches", "1 fiche", "0 fiche".
 String plural(int count, String word) => '$count $word${count > 1 ? 's' : ''}';
+
+/// Makes the back gesture call [onLeave] instead of closing the screen:
+/// a result is saved before leaving, however the user leaves.
+class LeaveBySaving extends StatelessWidget {
+  const LeaveBySaving({required this.onLeave, required this.child, super.key});
+
+  final VoidCallback onLeave;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+    canPop: false,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) onLeave();
+    },
+    child: child,
+  );
+}

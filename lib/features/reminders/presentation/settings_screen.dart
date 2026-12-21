@@ -2,9 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/providers.dart';
+import '../../backup/presentation/backup_section.dart';
+import '../../reports/presentation/reports_section.dart';
 import '../domain/reminders.dart';
 
-/// Reminders and course content.
+/// Reminders, sounds, course content and backup.
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
 
@@ -113,6 +115,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ),
             ),
           ),
+          const ReportsSection(),
+          const SizedBox(height: 20),
+          const BackupSection(),
         ],
       ),
     );

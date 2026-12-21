@@ -14,6 +14,7 @@ import '../../insights/presentation/report_widgets.dart';
 import '../../progress/domain/progress.dart';
 import '../../progress/presentation/engagement_widgets.dart';
 import '../../review/domain/memory.dart';
+import '../../session/domain/paused_session.dart';
 import 'launcher.dart';
 
 /// First tab: the flame, today's session and a few suggestions.
@@ -43,6 +44,7 @@ class TodayTab extends ConsumerWidget {
     final weakest = _weakestLesson(cards, now);
     final cases = pack.cases;
     final repair = rules.repair(progress, now);
+    final paused = ref.watch(pausedSessionProvider).value;
     return ListView(
       padding: Gaps.page,
       children: [
@@ -87,6 +89,10 @@ class TodayTab extends ConsumerWidget {
           message: _mascotLine(status, streak, now),
           onStart: launcher.session,
         ),
+        if (paused != null) ...[
+          const SizedBox(height: 16),
+          _ResumeCard(paused, onResume: () => launcher.resume(paused)),
+        ],
         if (repair != null) ...[
           const SizedBox(height: 16),
           RepairBanner(repair: repair, onStart: launcher.session),
@@ -312,6 +318,65 @@ class _HeroCard extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// A session left before its end: an open task stays in mind (Zeigarnik
+/// effect), so the way back is one tap long.
+class _ResumeCard extends StatelessWidget {
+  const _ResumeCard(this.paused, {required this.onResume});
+
+  final PausedSession paused;
+  final VoidCallback onResume;
+
+  @override
+  Widget build(BuildContext context) {
+    final asked = paused.played.length + paused.retried.length;
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onResume,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      paused.left == 0
+                          ? 'Ton coffre t\'attend'
+                          : 'Ta session n\'est pas finie',
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ),
+                  const Icon(Icons.play_circle_fill, color: RevizzColors.fox),
+                ],
+              ),
+              Text(
+                paused.left == 0
+                    ? 'Ouvre-le pour gagner tes XP.'
+                    : 'Plus que ${plural(paused.left, 'question')}, et '
+                          '${paused.xp} XP déjà gagnés à garder.',
+              ),
+              const SizedBox(height: 10),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(6),
+                child: LinearProgressIndicator(
+                  value: asked == 0 ? 1 : 1 - paused.left / asked,
+                  minHeight: 8,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _LevelCard extends StatelessWidget {

@@ -76,7 +76,7 @@ class Progress {
 
   /// Reads data saved by any version: fields added later are optional.
   factory Progress.fromJson(Map<String, dynamic> json) => Progress(
-    xp: json['xp'] as int,
+    xp: _positive(json['xp']),
     streak: json['streak'] as int,
     bestStreak: json['bestStreak'] as int,
     freezes: json['freezes'] as int,
@@ -91,6 +91,11 @@ class Progress {
     repairStreak: json['repairStreak'] as int? ?? 0,
     repairDay: _date(json['repairDay']),
   );
+
+  static int _positive(Object? raw) => switch (raw) {
+    final int n when n >= 0 => n,
+    _ => throw const FormatException('Nombre positif attendu'),
+  };
 
   static DateTime? _date(Object? raw) =>
       raw == null ? null : DateTime.parse(raw as String);

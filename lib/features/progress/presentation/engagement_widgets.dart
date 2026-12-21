@@ -82,17 +82,15 @@ class WeekStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const rules = ProgressRules();
-    final today = DateTime(now.year, now.month, now.day);
+    // By calendar day, not by 24 hours, for the days the clocks change.
+    DateTime daysAgo(int n) => DateTime(now.year, now.month, now.day - n);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         for (var i = 6; i >= 0; i--)
           _Day(
-            letter: _letters[today.subtract(Duration(days: i)).weekday - 1],
-            active: rules.wasActive(
-              progress,
-              today.subtract(Duration(days: i)),
-            ),
+            letter: _letters[daysAgo(i).weekday - 1],
+            active: rules.wasActive(progress, daysAgo(i)),
             today: i == 0,
             streak: progress.streak,
           ),

@@ -6,6 +6,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../features/backup/data/text_backup_codec.dart';
+import '../features/backup/domain/backup.dart';
+import '../features/reports/domain/content_report.dart';
+import '../features/session/domain/paused_session.dart';
+import '../features/session/domain/session.dart';
 import '../features/sql/data/sqlite_engine.dart';
 import '../features/sql/domain/sql.dart';
 import '../features/content/data/content_pack_parser.dart';
@@ -110,6 +115,102 @@ class ExamsNotifier extends AsyncNotifier<ExamCalendar> {
     final next = (await future).set(subjectId, day);
     await ref.read(localStoreProvider).saveExams(next);
     state = AsyncData(next);
+  }
+}
+
+/// Questions the user found wrong, until they are shared.
+final reportsProvider = AsyncNotifierProvider<ReportsNotifier, ReportBook>(
+  ReportsNotifier.new,
+);
+
+class ReportsNotifier extends AsyncNotifier<ReportBook> {
+  @override
+  Future<ReportBook> build() => ref.read(localStoreProvider).loadReports();
+
+  Future<void> add(ContentReport report) async =>
+      _save((await future).add(report));
+
+  Future<void> clear() => _save(const ReportBook());
+
+  Future<void> _save(ReportBook book) async {
+    await ref.read(localStoreProvider).saveReports(book);
+    state = AsyncData(book);
+  }
+}
+
+/// The session left unfinished, offered again on the first screen.
+final pausedSessionProvider =
+    AsyncNotifierProvider<PausedSessionNotifier, PausedSession?>(
+      PausedSessionNotifier.new,
+    );
+
+class PausedSessionNotifier extends AsyncNotifier<PausedSession?> {
+  @override
+  Future<PausedSession?> build() => ref.read(localStoreProvider).loadSession();
+
+  /// Remembers where [session] stands, once it has an answer to keep.
+  Future<void> keep(Session session) async {
+    if (session.firstAttempts.isEmpty) return;
+    await _save(PausedSession.of(session, ref.read(clockProvider)()));
+  }
+
+  Future<void> clear() => _save(null);
+
+  /// Before another session: the answers already given still teach the
+  /// memory, only the end of the session is dropped.
+  Future<void> settle() async {
+    final paused = await future;
+    if (paused == null) return;
+    await ref
+        .read(reviewRecorderProvider)
+        .record(paused.firstAttempts, paused.savedAt);
+    await ref.read(mistakesProvider.notifier).record(paused.firstAttempts);
+    ref.invalidate(cardsProvider);
+    await clear();
+  }
+
+  Future<void> _save(PausedSession? session) async {
+    await ref.read(localStoreProvider).saveSession(session);
+    state = AsyncData(session);
+  }
+}
+
+final backupCodecProvider = Provider<BackupCodec>(
+  (ref) => const TextBackupCodec(),
+);
+
+/// Copies all saved data to a text, and puts it back.
+final backupServiceProvider = Provider(BackupService.new);
+
+class BackupService {
+  BackupService(this._ref);
+
+  final Ref _ref;
+
+  BackupStore get _store => _ref.read(localStoreProvider);
+
+  Future<String> export() async => _ref
+      .read(backupCodecProvider)
+      .encode(
+        Backup(
+          madeAt: _ref.read(clockProvider)(),
+          data: await _store.exportAll(),
+        ),
+      );
+
+  /// Throws a [BackupException] and changes nothing if it is unreadable.
+  Future<void> restore(Backup backup) async {
+    await _store.importAll(backup.data);
+    _ref
+      ..invalidate(progressProvider)
+      ..invalidate(cardsProvider)
+      ..invalidate(mistakesProvider)
+      ..invalidate(examsProvider)
+      ..invalidate(prefsProvider)
+      ..invalidate(reminderSettingsProvider)
+      ..invalidate(reportsProvider)
+      ..invalidate(pausedSessionProvider);
+    await _ref.read(engagementSyncProvider).sync();
   }
 }
 
