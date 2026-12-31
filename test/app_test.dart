@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' hide Card;
 import 'package:fsrs/fsrs.dart';
 import 'package:revizz/core/providers.dart';
+import 'package:revizz/features/app_update/domain/app_release.dart';
 import 'package:revizz/features/lessons/presentation/lesson_screen.dart';
 import 'package:revizz/features/content/domain/pack_update.dart';
 import 'package:revizz/features/insights/domain/insights.dart';
@@ -122,13 +123,39 @@ class NoRemote implements RemotePackSource {
   Future<SignedPack?> fetch() async => null;
 }
 
+class FakeReleases implements AppReleaseSource {
+  FakeReleases([this.version]);
+
+  final AppVersion? version;
+
+  @override
+  Future<AppVersion?> latest() async => version;
+  @override
+  Uri downloadOf(AppVersion version) => Uri.https('example.org', '/$version');
+}
+
+class FakeOpener implements LinkOpener {
+  Uri? opened;
+
+  @override
+  Future<bool> open(Uri link) async {
+    opened = link;
+    return true;
+  }
+}
+
 /// The app with in-memory storage, notifications and widget.
 Widget testApp(
   FakeStore store, {
   FakeScheduler? scheduler,
   FakePublisher? publisher,
+  AppVersion? published,
+  FakeOpener? opener,
 }) => ProviderScope(
   overrides: [
+    appVersionProvider.overrideWithValue(const AppVersion(0, 8, 0)),
+    appReleaseSourceProvider.overrideWithValue(FakeReleases(published)),
+    linkOpenerProvider.overrideWithValue(opener ?? FakeOpener()),
     localStoreProvider.overrideWithValue(store),
     reminderSchedulerProvider.overrideWithValue(scheduler ?? FakeScheduler()),
     widgetPublisherProvider.overrideWithValue(publisher ?? FakePublisher()),
@@ -161,7 +188,15 @@ Future<void> openSettings(WidgetTester tester) async {
 }
 
 /// Answers the exercise on screen, whatever its kind.
+///
+/// The screen is made tall first: a long exercise would otherwise leave its
+/// button unbuilt below the fold, and fail one run in a few.
 Future<void> answerCurrent(WidgetTester tester) async {
+  tester.view.physicalSize = const Size(800, 2400);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpAndSettle();
+
   T? view<T extends Widget>() {
     final found = find.byType(T);
     return found.evaluate().isEmpty ? null : tester.widget<T>(found);
@@ -609,5 +644,29 @@ void main() {
       await tapText(tester, 'Continuer');
     }
     expect(store.cards.keys, everyElement(startsWith('gen-')));
+  });
+
+  testWidgets('a newer app is offered, then opened in the browser', (
+    tester,
+  ) async {
+    final opener = FakeOpener();
+    await tester.pumpWidget(
+      testApp(
+        FakeStore(),
+        published: const AppVersion(0, 9, 0),
+        opener: opener,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Revizz 0.9.0 est disponible');
+    expect(opener.opened, Uri.parse('https://example.org/0.9.0'));
+  });
+
+  testWidgets('the same version offers nothing', (tester) async {
+    await tester.pumpWidget(
+      testApp(FakeStore(), published: const AppVersion(0, 8, 0)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('est disponible'), findsNothing);
   });
 }

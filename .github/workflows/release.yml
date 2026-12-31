@@ -63,7 +63,7 @@ jobs:
           REVIZZ_KEY_ALIAS: ${{ secrets.REVIZZ_KEY_ALIAS }}
           REVIZZ_KEY_PASSWORD: ${{ secrets.REVIZZ_KEY_PASSWORD }}
         run: |
-          flutter build apk --release --build-name="${TAG#v}" --build-number="$GITHUB_RUN_NUMBER"
+          flutter build apk --release --build-name="${TAG#v}" --build-number="$GITHUB_RUN_NUMBER" --dart-define=REVIZZ_VERSION="${TAG#v}"
           cp build/app/outputs/flutter-apk/app-release.apk "Revizz-${TAG}.apk"
           sha256sum "Revizz-${TAG}.apk" > "Revizz-${TAG}.apk.sha256"
       - name: Publish release

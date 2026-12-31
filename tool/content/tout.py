@@ -9,3 +9,4 @@ MATIERES = ["r301_web", "r302_java", "r303_analyse", "r304_qualite", "r307_sql",
 here = os.path.dirname(os.path.abspath(__file__))
 for name in MATIERES:
     subprocess.run([sys.executable, os.path.join(here, f"{name}.py")], check=True)
+subprocess.run([sys.executable, os.path.join(here, "schemas.py")], check=True)

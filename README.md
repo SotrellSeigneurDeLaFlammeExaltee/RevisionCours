@@ -14,6 +14,7 @@ Application Android de révision des cours du BUT Informatique, façon « une pe
 
 Télécharge le dernier `.apk` dans l'onglet **Releases**, puis ouvre-le sur ton téléphone Android
 (autorise l'installation depuis cette source si Android le demande).
+Pour une mise à jour, installe le nouveau fichier par-dessus l'ancien : la progression est gardée.
 
 ## Licence
 

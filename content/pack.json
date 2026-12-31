@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "version": "2026-12-21.42",
+ "version": "2026-12-31.14",
  "subjects": [
   {
    "id": "R3.01",
@@ -15004,7 +15004,8 @@
     {
      "heading": "CSRF",
      "text": "Un autre site peut faire envoyer un formulaire à ton site par un utilisateur connecté. Parade : un **jeton aléatoire** en session, recopié en champ caché, comparé à la soumission.",
-     "code": "$_SESSION['csrf'] ??= bin2hex(random_bytes(32));\n// dans le formulaire :\n// <input type=\"hidden\" name=\"csrf\" value=\"<?= $_SESSION['csrf'] ?>\">\nif (!hash_equals($_SESSION['csrf'], $_POST['csrf'] ?? '')) {\n    exit('Requête refusée');\n}"
+     "code": "$_SESSION['csrf'] ??= bin2hex(random_bytes(32));\n// dans le formulaire :\n// <input type=\"hidden\" name=\"csrf\" value=\"<?= $_SESSION['csrf'] ?>\">\nif (!hash_equals($_SESSION['csrf'], $_POST['csrf'] ?? '')) {\n    exit('Requête refusée');\n}",
+     "diagram": "csrf"
     }
    ]
   },
@@ -15022,7 +15023,8 @@
     {
      "heading": "Lire",
      "text": "`prepare` puis `execute` avec les valeurs. `fetch()` renvoie **une** ligne (ou `false` s'il n'y en a plus), `fetchAll()` **toutes** les lignes.",
-     "code": "$stmt = $pdo->prepare('SELECT id, nom, prix FROM produits WHERE prix < :max');\n$stmt->execute(['max' => $max]);\nforeach ($stmt->fetchAll() as $p) {\n    echo htmlspecialchars($p['nom']) . ' : ' . $p['prix'] . ' €<br>';\n}"
+     "code": "$stmt = $pdo->prepare('SELECT id, nom, prix FROM produits WHERE prix < :max');\n$stmt->execute(['max' => $max]);\nforeach ($stmt->fetchAll() as $p) {\n    echo htmlspecialchars($p['nom']) . ' : ' . $p['prix'] . ' €<br>';\n}",
+     "diagram": "prepared_query"
     },
     {
      "heading": "Écrire",
@@ -15070,7 +15072,8 @@
     {
      "heading": "Le traitement",
      "text": "Le fichier arrive dans `$_FILES['photo']` : `name`, `tmp_name`, `size`, `error`. On vérifie l'erreur, la taille et le type réel, on génère un nom sûr, puis on déplace avec `move_uploaded_file`.",
-     "code": "$f = $_FILES['photo'];\nif ($f['error'] === UPLOAD_ERR_OK && $f['size'] < 2_000_000) {\n    $type = mime_content_type($f['tmp_name']);\n    if (in_array($type, ['image/jpeg', 'image/png'], true)) {\n        $nom = bin2hex(random_bytes(8)) . ($type === 'image/png' ? '.png' : '.jpg');\n        move_uploaded_file($f['tmp_name'], __DIR__ . '/uploads/' . $nom);\n    }\n}"
+     "code": "$f = $_FILES['photo'];\nif ($f['error'] === UPLOAD_ERR_OK && $f['size'] < 2_000_000) {\n    $type = mime_content_type($f['tmp_name']);\n    if (in_array($type, ['image/jpeg', 'image/png'], true)) {\n        $nom = bin2hex(random_bytes(8)) . ($type === 'image/png' ? '.png' : '.jpg');\n        move_uploaded_file($f['tmp_name'], __DIR__ . '/uploads/' . $nom);\n    }\n}",
+     "diagram": "file_upload"
     }
    ]
   },
@@ -15267,7 +15270,8 @@
     {
      "heading": "Liaison dynamique",
      "text": "Une variable d'un type de base peut référencer un objet d'une classe dérivée. La méthode exécutée est choisie **à l'exécution**, selon le type **réel** de l'objet.",
-     "code": "Point p = new PointNom('A', 4, 10);\np.afficher();   // afficher() de PointNom\n\nPoint[] tab = { new Point(1, 2), new PointNom('B', 3, 4) };\nfor (Point q : tab) q.afficher();"
+     "code": "Point p = new PointNom('A', 4, 10);\np.afficher();   // afficher() de PointNom\n\nPoint[] tab = { new Point(1, 2), new PointNom('B', 3, 4) };\nfor (Point q : tab) q.afficher();",
+     "diagram": "dynamic_binding"
     },
     {
      "heading": "Le compilateur regarde le type déclaré",
@@ -15322,7 +15326,8 @@
     },
     {
      "heading": "ArrayList ou LinkedList ?",
-     "text": "**ArrayList** : contiguë comme un tableau ; **`get(i)` rapide**, mais insérer/supprimer au milieu oblige à décaler.\n\n**LinkedList** : doublement chaînée ; **insérer/supprimer rapide** à une position atteinte, mais accès par rang lent. Méthodes en plus : `addFirst`, `removeLast`, `getFirst`…"
+     "text": "**ArrayList** : contiguë comme un tableau ; **`get(i)` rapide**, mais insérer/supprimer au milieu oblige à décaler.\n\n**LinkedList** : doublement chaînée ; **insérer/supprimer rapide** à une position atteinte, mais accès par rang lent. Méthodes en plus : `addFirst`, `removeLast`, `getFirst`…",
+     "diagram": "lists_compared"
     }
    ]
   },
@@ -15334,7 +15339,8 @@
    "sections": [
     {
      "heading": "LIFO et FIFO",
-     "text": "**Pile** (LIFO) : le dernier entré sort le premier (pile d'assiettes, annuler). **File** (FIFO) : le premier entré sort le premier (file d'attente). Un **Deque** peut servir des deux façons."
+     "text": "**Pile** (LIFO) : le dernier entré sort le premier (pile d'assiettes, annuler). **File** (FIFO) : le premier entré sort le premier (file d'attente). Un **Deque** peut servir des deux façons.",
+     "diagram": "stack_queue"
     },
     {
      "heading": "Queue : deux familles de méthodes",
@@ -15356,7 +15362,8 @@
     {
      "heading": "Table de hachage",
      "text": "L'indice est **calculé à partir de la clé** par une fonction de hachage. Recherche en **temps constant** (indépendant du nombre d'éléments), mais **aucun ordre**. Deux clés qui tombent au même endroit : **collision**.",
-     "code": "int h = 0;\nfor (char c : s.toCharArray()) h = 31 * h + c;   // 31 est premier\nreturn Math.abs(h) % TAILLE;                   // abs : débordement possible"
+     "code": "int h = 0;\nfor (char c : s.toCharArray()) h = 31 * h + c;   // 31 est premier\nreturn Math.abs(h) % TAILLE;                   // abs : débordement possible",
+     "diagram": "hash_table"
     },
     {
      "heading": "Bonne fonction, bonne taille",
@@ -15395,7 +15402,8 @@
     {
      "heading": "ABR et parcours",
      "text": "**Arbre binaire de recherche** : à gauche les plus petits, à droite les plus grands. Recherche en un coût proportionnel à la **hauteur**.\n\nParcours **préfixe** (nœud, G, D), **infixe** (G, nœud, D : **trié** sur un ABR), **postfixe** (G, D, nœud). `TreeSet`/`TreeMap` reposent sur un ABR équilibré.",
-     "code": "boolean estPresente(Noeud n, int v) {\n    if (n == null) return false;\n    if (v == n.valeur) return true;\n    return v < n.valeur ? estPresente(n.gauche, v) : estPresente(n.droit, v);\n}"
+     "code": "boolean estPresente(Noeud n, int v) {\n    if (n == null) return false;\n    if (v == n.valeur) return true;\n    return v < n.valeur ? estPresente(n.gauche, v) : estPresente(n.droit, v);\n}",
+     "diagram": "search_tree"
     }
    ]
   },
@@ -15407,7 +15415,8 @@
    "sections": [
     {
      "heading": "L'idée",
-     "text": "Une matrice qui contient surtout des 0 : on ne stocke que les **coefficients non nuls** (ligne, colonne, valeur) dans une `ArrayList<Coefficient>`. Liste vide = matrice nulle. Lignes et colonnes numérotées **à partir de 1**."
+     "text": "Une matrice qui contient surtout des 0 : on ne stocke que les **coefficients non nuls** (ligne, colonne, valeur) dans une `ArrayList<Coefficient>`. Liste vide = matrice nulle. Lignes et colonnes numérotées **à partir de 1**.",
+     "diagram": "sparse_matrix"
     },
     {
      "heading": "getValeur",
@@ -15457,7 +15466,8 @@
     },
     {
      "heading": "Vérifier ou valider",
-     "text": "**Vérification** : fait-on **correctement** le produit (conforme à la spécification) ? **Validation** : fait-on **le bon** produit (répond au besoin réel) ? Un produit peut être vérifié mais non validé."
+     "text": "**Vérification** : fait-on **correctement** le produit (conforme à la spécification) ? **Validation** : fait-on **le bon** produit (répond au besoin réel) ? Un produit peut être vérifié mais non validé.",
+     "diagram": "verify_validate"
     }
    ]
   },
@@ -15534,11 +15544,13 @@
    "sections": [
     {
      "heading": "Une classe",
-     "text": "Nom, attributs `visibilité nom : Type`, méthodes `visibilité nom(p : Type) : Retour`. **+** public, **−** private, **#** protected, **~** package. Classe abstraite : nom en italique ou `{abstract}`. Stéréotypes : `<<interface>>`, `<<enum>>`, `<<utilitary>>`. Classe générique : paramètres en haut à droite (`Pair<L, R>`)."
+     "text": "Nom, attributs `visibilité nom : Type`, méthodes `visibilité nom(p : Type) : Retour`. **+** public, **−** private, **#** protected, **~** package. Classe abstraite : nom en italique ou `{abstract}`. Stéréotypes : `<<interface>>`, `<<enum>>`, `<<utilitary>>`. Classe générique : paramètres en haut à droite (`Pair<L, R>`).",
+     "diagram": "uml_class"
     },
     {
      "heading": "Les flèches",
-     "text": "**Généralisation** (héritage, `extends`) : trait **plein**, tête triangulaire vide vers la mère.\n\n**Réalisation** (`implements`) : trait **pointillé**, tête triangulaire vide vers l'interface.\n\n**Dépendance** : flèche pointillée simple (`<<use>>`, `<<import>>`), lien temporaire.\n\n**Association** : trait plein, avec rôles et multiplicités ; **orientée** (flèche) si seule la source connaît la cible."
+     "text": "**Généralisation** (héritage, `extends`) : trait **plein**, tête triangulaire vide vers la mère.\n\n**Réalisation** (`implements`) : trait **pointillé**, tête triangulaire vide vers l'interface.\n\n**Dépendance** : flèche pointillée simple (`<<use>>`, `<<import>>`), lien temporaire.\n\n**Association** : trait plein, avec rôles et multiplicités ; **orientée** (flèche) si seule la source connaît la cible.",
+     "diagram": "uml_arrows"
     },
     {
      "heading": "Agrégation et composition",
@@ -15589,7 +15601,8 @@
     {
      "heading": "Composite",
      "text": "Traiter **pareil une feuille et un groupe**, dans un arbre. Les composés délèguent **récursivement** à leurs enfants. Exemples : DOM, expressions, formules logiques.",
-     "code": "public class Multiplication implements Expr {\n    private final Expr a, b;\n    public int calculer() { return a.calculer() * b.calculer(); }\n    public String notationInfixe() {\n        return \"(\" + a.notationInfixe() + \" x \" + b.notationInfixe() + \")\";\n    }\n}"
+     "code": "public class Multiplication implements Expr {\n    private final Expr a, b;\n    public int calculer() { return a.calculer() * b.calculer(); }\n    public String notationInfixe() {\n        return \"(\" + a.notationInfixe() + \" x \" + b.notationInfixe() + \")\";\n    }\n}",
+     "diagram": "expression_tree"
     },
     {
      "heading": "Proxy",
@@ -15598,7 +15611,8 @@
     {
      "heading": "Décorateur",
      "text": "Ajoute **dynamiquement** des responsabilités en **empilant** des enveloppes. Le décorateur abstrait hérite du composant et **en contient un** ; par défaut il délègue.\n\n**Le plus extérieur s'exécute en premier** : `new B(new A(inter))` teste B, puis A, puis inter. Évite une sous-classe par combinaison (OCP). Java : `new BufferedReader(new InputStreamReader(...))`.",
-     "code": "Pizza p = new AvecSuppPoivron(new AvecSuppFromage(new Margherita()));\np.preparer();   // margherita, puis fromage, puis poivron"
+     "code": "Pizza p = new AvecSuppPoivron(new AvecSuppFromage(new Margherita()));\np.preparer();   // margherita, puis fromage, puis poivron",
+     "diagram": "decorator_layers"
     }
    ]
   },
@@ -15610,12 +15624,14 @@
    "sections": [
     {
      "heading": "Stratégie",
-     "text": "Une famille d'algorithmes **interchangeables** : interface `Strategie`, plusieurs implémentations, et un composant qui en garde une (changeable par `setStrategie`). Plus de `if`/`switch` pour choisir l'algorithme (OCP, DIP)."
+     "text": "Une famille d'algorithmes **interchangeables** : interface `Strategie`, plusieurs implémentations, et un composant qui en garde une (changeable par `setStrategie`). Plus de `if`/`switch` pour choisir l'algorithme (OCP, DIP).",
+     "diagram": "strategy"
     },
     {
      "heading": "Observateur",
      "text": "Dépendance **1-n** : les observateurs **s'abonnent**, l'observé les **notifie** à chaque changement. Exemple : un tableur qui met à jour graphiques et cellules.\n\nEn Java, `Observer`/`Observable` sont dépréciés : `PropertyChangeSupport` + `PropertyChangeListener`, ou une version maison comme dans le TP Hex.",
-     "code": "public void notifierObservateurs() {\n    for (ObservateurStrategieIA o : observateurs) o.notifier(this);\n}"
+     "code": "public void notifierObservateurs() {\n    for (ObservateurStrategieIA o : observateurs) o.notifier(this);\n}",
+     "diagram": "observer"
     },
     {
      "heading": "Itérateur",
@@ -15759,7 +15775,8 @@
     {
      "heading": "Curseurs",
      "text": "Un **curseur** parcourt ligne par ligne le résultat d'un `SELECT`. Ordre : déclarer les variables, le curseur, puis le **handler** qui lève un drapeau quand il n'y a plus de ligne. Ensuite `OPEN`, boucle de `FETCH`, `CLOSE`.",
-     "code": "DECLARE fin INT DEFAULT 0;\nDECLARE p DECIMAL(10,2);\nDECLARE c CURSOR FOR SELECT PRIX FROM stockprix;\nDECLARE CONTINUE HANDLER FOR NOT FOUND SET fin = 1;\nOPEN c;\nFETCH c INTO p;\nWHILE fin = 0 DO\n  -- traiter p\n  FETCH c INTO p;\nEND WHILE;\nCLOSE c;"
+     "code": "DECLARE fin INT DEFAULT 0;\nDECLARE p DECIMAL(10,2);\nDECLARE c CURSOR FOR SELECT PRIX FROM stockprix;\nDECLARE CONTINUE HANDLER FOR NOT FOUND SET fin = 1;\nOPEN c;\nFETCH c INTO p;\nWHILE fin = 0 DO\n  -- traiter p\n  FETCH c INTO p;\nEND WHILE;\nCLOSE c;",
+     "diagram": "cursor"
     }
    ]
   },
@@ -15796,7 +15813,8 @@
     },
     {
      "heading": "Calcul de la clé",
-     "text": "Sur les 12 premiers chiffres, de gauche à droite : rang **impair × 1**, rang **pair × 3**. On additionne (somme S), puis **clé = (10 − S MOD 10) MOD 10**.\n\nExemple `300012300001` : S = 3+0+0+0+1+6+3+0+0+0+0+3 = 16, clé = (10 − 6) MOD 10 = **4**.\n\nLe dernier `MOD 10` sert quand S est multiple de 10 : la clé vaut 0, pas 10."
+     "text": "Sur les 12 premiers chiffres, de gauche à droite : rang **impair × 1**, rang **pair × 3**. On additionne (somme S), puis **clé = (10 − S MOD 10) MOD 10**.\n\nExemple `300012300001` : S = 3+0+0+0+1+6+3+0+0+0+0+3 = 16, clé = (10 − 6) MOD 10 = **4**.\n\nLe dernier `MOD 10` sert quand S est multiple de 10 : la clé vaut 0, pas 10.",
+     "diagram": "ean_weights"
     },
     {
      "heading": "En SQL (TP3)",
@@ -15818,7 +15836,8 @@
     },
     {
      "heading": "OLD et NEW",
-     "text": "`INSERT` : seulement **NEW** (la ligne créée). `UPDATE` : **OLD** (avant) et **NEW** (après). `DELETE` : seulement **OLD** (la ligne supprimée).\n\nOn lit une colonne avec `OLD.TELEPHONE`, `NEW.TELEPHONE`. Dans un `BEFORE`, on peut modifier la ligne avant écriture : `SET NEW.NOM = UPPER(NEW.NOM);`."
+     "text": "`INSERT` : seulement **NEW** (la ligne créée). `UPDATE` : **OLD** (avant) et **NEW** (après). `DELETE` : seulement **OLD** (la ligne supprimée).\n\nOn lit une colonne avec `OLD.TELEPHONE`, `NEW.TELEPHONE`. Dans un `BEFORE`, on peut modifier la ligne avant écriture : `SET NEW.NOM = UPPER(NEW.NOM);`.",
+     "diagram": "old_new"
     },
     {
      "heading": "Usages",
@@ -15881,7 +15900,8 @@
    "sections": [
     {
      "heading": "Le principe",
-     "text": "La requête part en deux temps : le **modèle** avec des emplacements, puis les **valeurs**. Le serveur ne mélange jamais les valeurs au code SQL : pas d'injection possible."
+     "text": "La requête part en deux temps : le **modèle** avec des emplacements, puis les **valeurs**. Le serveur ne mélange jamais les valeurs au code SQL : pas d'injection possible.",
+     "diagram": "prepared_query"
     },
     {
      "heading": "? ou :nom",
@@ -15929,7 +15949,8 @@
     {
      "heading": "Transaction",
      "text": "Plusieurs requêtes qui doivent réussir **ensemble** : `commit` enregistre tout, `rollBack` annule tout. Il faut `ERRMODE_EXCEPTION` pour sauter dans le `catch`. Cas typiques : une facture (en-tête + lignes), un virement (débit + crédit).",
-     "code": "try {\n    $pdo->beginTransaction();\n    $stmt = $pdo->prepare('INSERT INTO personnes (NOM, PRENOM) VALUES (?, ?)');\n    foreach ($personnes as $p) {\n        $stmt->execute([$p->getNom(), $p->getPrenom()]);\n    }\n    $pdo->commit();\n} catch (Exception $e) {\n    $pdo->rollBack();\n    echo 'Insertions annulées : ' . $e->getMessage();\n}"
+     "code": "try {\n    $pdo->beginTransaction();\n    $stmt = $pdo->prepare('INSERT INTO personnes (NOM, PRENOM) VALUES (?, ?)');\n    foreach ($personnes as $p) {\n        $stmt->execute([$p->getNom(), $p->getPrenom()]);\n    }\n    $pdo->commit();\n} catch (Exception $e) {\n    $pdo->rollBack();\n    echo 'Insertions annulées : ' . $e->getMessage();\n}",
+     "diagram": "transaction"
     },
     {
      "heading": "Appeler une procédure",
@@ -15996,7 +16017,8 @@
    "sections": [
     {
      "heading": "Densité",
-     "text": "Pour une variable continue, P(α ≤ X ≤ β) = intégrale de la densité f entre α et β. **La probabilité d'une valeur isolée est nulle** : P(X = 3) = 0."
+     "text": "Pour une variable continue, P(α ≤ X ≤ β) = intégrale de la densité f entre α et β. **La probabilité d'une valeur isolée est nulle** : P(X = 3) = 0.",
+     "diagram": "continuous_laws"
     },
     {
      "heading": "Uniforme U[a, b]",
@@ -16024,7 +16046,8 @@
     },
     {
      "heading": "Fractiles et repères",
-     "text": "Fractile u_p : P(T ≤ u_p) = p. Si p < 0,5, u_p = −u_(1−p).\n\nEnviron **68 %** dans [m − σ ; m + σ], **95 %** dans [m − 2σ ; m + 2σ], **99,7 %** dans [m − 3σ ; m + 3σ]."
+     "text": "Fractile u_p : P(T ≤ u_p) = p. Si p < 0,5, u_p = −u_(1−p).\n\nEnviron **68 %** dans [m − σ ; m + σ], **95 %** dans [m − 2σ ; m + 2σ], **99,7 %** dans [m − 3σ ; m + 3σ].",
+     "diagram": "normal_curve"
     },
     {
      "heading": "Somme de normales indépendantes",
@@ -16068,7 +16091,8 @@
     },
     {
      "heading": "Évolution",
-     "text": "Loi à l'étape n en **vecteur ligne** : **πₙ₊₁ = πₙ·P**, donc **πₙ = π₀·Pⁿ**.\n\nExemple : P = [[0,9 ; 0,1], [0,5 ; 0,5]], π₀ = (1 ; 0). π₁ = (0,9 ; 0,1). π₂ = (0,86 ; 0,14)."
+     "text": "Loi à l'étape n en **vecteur ligne** : **πₙ₊₁ = πₙ·P**, donc **πₙ = π₀·Pⁿ**.\n\nExemple : P = [[0,9 ; 0,1], [0,5 ; 0,5]], π₀ = (1 ; 0). π₁ = (0,9 ; 0,1). π₂ = (0,86 ; 0,14).",
+     "diagram": "markov_chain"
     },
     {
      "heading": "Classes et loi invariante",
@@ -16176,7 +16200,8 @@
     },
     {
      "heading": "Diffie-Hellman",
-     "text": "Publics : p premier et g. Alice envoie A = gᵃ mod p, Bob envoie B = gᵇ mod p. Secret commun : Bᵃ = Aᵇ = g^(ab) mod p. Carole voit A et B mais ne retrouve pas a (logarithme discret). **Sans authentification : vulnérable à l'homme du milieu.**\n\nExemple : p = 23, g = 5, a = 6, b = 15 → A = 8, B = 19, secret = 2."
+     "text": "Publics : p premier et g. Alice envoie A = gᵃ mod p, Bob envoie B = gᵇ mod p. Secret commun : Bᵃ = Aᵇ = g^(ab) mod p. Carole voit A et B mais ne retrouve pas a (logarithme discret). **Sans authentification : vulnérable à l'homme du milieu.**\n\nExemple : p = 23, g = 5, a = 6, b = 15 → A = 8, B = 19, secret = 2.",
+     "diagram": "diffie_hellman"
     },
     {
      "heading": "El Gamal",
@@ -16196,7 +16221,8 @@
     },
     {
      "heading": "Chiffrer et déchiffrer",
-     "text": "Alice : **c = mᵉ mod n**. Bob : **m = cᵈ mod n**. Ça marche grâce au théorème d'Euler.\n\nExemple : p = 5, q = 11 → n = 55, φ = 40 ; e = 3 → d = 27 (3 × 27 = 81 ≡ 1 mod 40)."
+     "text": "Alice : **c = mᵉ mod n**. Bob : **m = cᵈ mod n**. Ça marche grâce au théorème d'Euler.\n\nExemple : p = 5, q = 11 → n = 55, φ = 40 ; e = 3 → d = 27 (3 × 27 = 81 ≡ 1 mod 40).",
+     "diagram": "rsa"
     },
     {
      "heading": "Sécurité",
@@ -16220,7 +16246,8 @@
     },
     {
      "heading": "Signature numérique",
-     "text": "Prouve **l'authenticité**, **l'intégrité** et la **non-répudiation**. On signe avec sa **clé privée**, tout le monde vérifie avec la **clé publique**.\n\nRSA : s = h(m)^d mod n ; Bob vérifie que sᵉ mod n redonne h(m). On signe l'**empreinte**, plus courte que le document."
+     "text": "Prouve **l'authenticité**, **l'intégrité** et la **non-répudiation**. On signe avec sa **clé privée**, tout le monde vérifie avec la **clé publique**.\n\nRSA : s = h(m)^d mod n ; Bob vérifie que sᵉ mod n redonne h(m). On signe l'**empreinte**, plus courte que le document.",
+     "diagram": "signature"
     }
    ]
   },
@@ -16423,7 +16450,8 @@
     },
     {
      "heading": "Trois sortes de lignes",
-     "text": "**Défaut** : toute destination inconnue ; P.S. = la **passerelle**, avec une IP accessible depuis la machine.\n\n**Réseaux directement reliés** : P.S. = `*` ; un routeur a une ligne par branche connectée.\n\n**Réseaux du LAN non directement reliés** : P.S. = le routeur qui y mène.\n\nUne machine ordinaire a souvent 2 lignes : Défaut et son propre réseau. On supprime une ligne dont le chemin est identique à celui de la ligne Défaut."
+     "text": "**Défaut** : toute destination inconnue ; P.S. = la **passerelle**, avec une IP accessible depuis la machine.\n\n**Réseaux directement reliés** : P.S. = `*` ; un routeur a une ligne par branche connectée.\n\n**Réseaux du LAN non directement reliés** : P.S. = le routeur qui y mène.\n\nUne machine ordinaire a souvent 2 lignes : Défaut et son propre réseau. On supprime une ligne dont le chemin est identique à celui de la ligne Défaut.",
+     "diagram": "routing_table"
     },
     {
      "heading": "Suivre un chemin",
@@ -16507,7 +16535,8 @@
     },
     {
      "heading": "Méthode STAR",
-     "text": "**S**ituation (contexte), **T**âche (ce qu'on attendait de toi), **A**ction (ce que **tu** as fait : dire « je »), **R**ésultat (chiffré si possible, et ce que tu en retiens)."
+     "text": "**S**ituation (contexte), **T**âche (ce qu'on attendait de toi), **A**ction (ce que **tu** as fait : dire « je »), **R**ésultat (chiffré si possible, et ce que tu en retiens).",
+     "diagram": "star"
     }
    ]
   },
@@ -16519,7 +16548,8 @@
    "sections": [
     {
      "heading": "Le cycle de base",
-     "text": "`git add fichier` met le fichier dans l'**index**, `git commit -m \"…\"` enregistre une révision. `git status` montre l'index et les fichiers modifiés, `git log` l'historique."
+     "text": "`git add fichier` met le fichier dans l'**index**, `git commit -m \"…\"` enregistre une révision. `git status` montre l'index et les fichiers modifiés, `git log` l'historique.",
+     "diagram": "git_areas"
     },
     {
      "heading": "Annuler",
@@ -16610,7 +16640,8 @@
     },
     {
      "heading": "Serveur",
-     "text": "`new ServerSocket(port)` ; **`accept()` bloque** jusqu'à l'arrivée d'un client et **renvoie une nouvelle socket** sur laquelle on dialogue ; on ferme les deux. Les échanges se font en **octets** (attention au tampon et aux conversions). L'IP du serveur : la laisser **modifiable** par l'utilisateur."
+     "text": "`new ServerSocket(port)` ; **`accept()` bloque** jusqu'à l'arrivée d'un client et **renvoie une nouvelle socket** sur laquelle on dialogue ; on ferme les deux. Les échanges se font en **octets** (attention au tampon et aux conversions). L'IP du serveur : la laisser **modifiable** par l'utilisateur.",
+     "diagram": "sockets"
     },
     {
      "heading": "JavaFX",
@@ -16634,7 +16665,8 @@
     },
     {
      "heading": "Hiérarchie des normes (Kelsen)",
-     "text": "Du plus fort au plus faible : **Constitution** (4 octobre 1958) > droit international > droit de l'UE (RGPD, DSA) > **lois** (Informatique et Libertés du 6 janvier 1978, LCEN du 21 juin 2004) > règlements (décrets, arrêtés). Une norme inférieure respecte les normes supérieures.\n\n**CNIL** : protection des données personnelles. **ANSSI** : cybersécurité."
+     "text": "Du plus fort au plus faible : **Constitution** (4 octobre 1958) > droit international > droit de l'UE (RGPD, DSA) > **lois** (Informatique et Libertés du 6 janvier 1978, LCEN du 21 juin 2004) > règlements (décrets, arrêtés). Une norme inférieure respecte les normes supérieures.\n\n**CNIL** : protection des données personnelles. **ANSSI** : cybersécurité.",
+     "diagram": "norms_pyramid"
     },
     {
      "heading": "Méthode d'analyse",
@@ -16730,7 +16762,8 @@
     },
     {
      "heading": "Les acteurs",
-     "text": "**Personne concernée** : celle dont on traite les données. **Responsable du traitement** : détermine les **finalités et les moyens** (pourquoi et comment). **Sous-traitant** : traite **pour le compte** du responsable, selon ses instructions. **Responsables conjoints** : décident ensemble (deux organismes qui collaborent ne le sont **pas automatiquement**). **DPO** : informe, conseille, contrôle, fait le lien avec la CNIL ; obligatoire **seulement dans certains cas** (organismes publics, suivi à grande échelle, données sensibles à grande échelle)."
+     "text": "**Personne concernée** : celle dont on traite les données. **Responsable du traitement** : détermine les **finalités et les moyens** (pourquoi et comment). **Sous-traitant** : traite **pour le compte** du responsable, selon ses instructions. **Responsables conjoints** : décident ensemble (deux organismes qui collaborent ne le sont **pas automatiquement**). **DPO** : informe, conseille, contrôle, fait le lien avec la CNIL ; obligatoire **seulement dans certains cas** (organismes publics, suivi à grande échelle, données sensibles à grande échelle).",
+     "diagram": "gdpr_actors"
     },
     {
      "heading": "Principes",

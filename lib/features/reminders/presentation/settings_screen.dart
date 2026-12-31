@@ -118,6 +118,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           const ReportsSection(),
           const SizedBox(height: 20),
           const BackupSection(),
+          if (ref.watch(appVersionProvider) case final version?)
+            ListTile(
+              leading: const Icon(Icons.info_outline),
+              title: Text('Revizz $version'),
+              subtitle: const Text(
+                'Une nouvelle version s\'annonce sur l\'accueil.',
+              ),
+            ),
         ],
       ),
     );

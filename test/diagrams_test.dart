@@ -8,7 +8,11 @@ import 'package:revizz/features/diagrams/presentation/diagrams.dart';
 void main() {
   final pack = ContentPackParser(ExerciseRegistry.defaults())
       .parse(File('content/pack.json').readAsStringSync());
-  final ids = {for (final e in pack.exercises) ?e.diagram};
+  final ids = {
+    for (final e in pack.exercises) ?e.diagram,
+    for (final l in pack.lessons)
+      for (final s in l.sections) ?s.diagram,
+  };
 
   test('every diagram used by the bundled pack is drawn by the app', () {
     expect(ids, isNotEmpty);
@@ -18,12 +22,17 @@ void main() {
   });
 
   for (final id in ids) {
-    testWidgets('diagram $id renders', (tester) async {
+    testWidgets('diagram $id fits a small phone', (tester) async {
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: Builder(
-              builder: (c) => DiagramRegistry.defaults.build(c, id),
+            body: SingleChildScrollView(
+              child: Builder(
+                builder: (c) => DiagramRegistry.defaults.build(c, id),
+              ),
             ),
           ),
         ),

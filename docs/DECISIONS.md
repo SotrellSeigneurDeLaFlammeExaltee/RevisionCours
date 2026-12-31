@@ -81,3 +81,13 @@ Journal court des choix structurants. Une ligne = une décision, avec le pourquo
 - **Revoir la fiche** : après une erreur, lien vers la fiche de la même notion, ouverte sans bouton d'entraînement pour ne pas empiler les sessions.
 - 6 générateurs de plus (`practice_generators.dart`) : prochain saut d'une table de routage, `matches` d'une regex, chemin critique, case d'une table de hachage, Hill 2×2, loi invariante de Markov. Pas de CIDR : absent du cours de R3.06.
 - 4 cas pratiques de plus (`tool/content/cas2.py`), dont un audit de sécurité transverse web + SQL. Un ancien appareil ignore les étapes d'un type qu'il ne connaît pas.
+
+## Fiches illustrées, motivation et mises à jour (31/12/2026, v0.8.0)
+- **Identifiants stables** : la mémoire FSRS et le carnet d'erreurs sont rangés par id. `kit.py` refuse qu'un id change de question : un nouvel exercice s'ajoute APRÈS les autres de sa notion. Tout se régénère avec `tool/content/tout.py`. Les exercices d'avant les scripts sont dans `anciens.json`.
+- **Code coloré** : `CodeHighlighter`, un seul petit analyseur pour PHP, Java et SQL (les extraits les mélangent) ; il n'altère jamais le texte, et un test vérifie le contraste sur les deux thèmes.
+- **Schémas** : briques communes dans `diagram_kit.dart` (étapes, graphe, tableau, courbes) ; `tool/content/schemas.py` dit dans quelle section chacun s'affiche.
+- **Défi de la semaine** (`week.dart`) : choisi par le numéro de la semaine, sans serveur ni hasard ; bonus donné une fois. Le « fantôme » est sa propre semaine passée au même jour, pas de faux adversaires.
+- **Session en pause** : enregistrée après chaque question ; la session du jour la solde avant d'en ouvrir une autre.
+- **Sauvegarde** : un texte `REVIZZ1:` (JSON compressé) à copier, tout est validé avant d'écrire quoi que ce soit. Rien ne part sur Internet.
+- **Signalements** : gardés sur le téléphone, à copier depuis les Réglages.
+- **Nouvelle version de l'appli** (`app_update`) : lecture du numéro de la dernière release GitHub ; le lien est construit par l'appli, jamais lu dans la réponse, et s'ouvre dans le navigateur. Pas d'installation depuis l'appli : cela demanderait la permission `REQUEST_INSTALL_PACKAGES`. Android refuse un APK signé avec une autre clé. La version est donnée à la compilation par `--dart-define=REVIZZ_VERSION`.

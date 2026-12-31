@@ -38,12 +38,13 @@ Session du jour ou par matière, QCM et vrai/faux, répétition espacée (FSRS),
 - Mode « Veille d'examen » (20 min) et lien « Revoir la fiche » après une erreur.
 - 6 nouveaux générateurs (routage, regex, chemin critique, hachage, Hill, Markov), 4 nouveaux cas pratiques.
 
+## v0.8.0 — Fiches illustrées et motivation ✅
+- Code coloré partout (PHP, Java, SQL), 32 nouveaux schémas dans les fiches.
+- Défi de la semaine (+100 XP), course contre sa propre semaine passée, 3 nouveaux badges.
+- Une session quittée reprend où elle en était ; chaque session finit sur une question bien maîtrisée.
+- Sauvegarde et restauration de la progression, bouton « Signaler » sur chaque question.
+- L'appli prévient quand une nouvelle version est publiée.
+- Contenu : identifiants d'exercices stables, plus aucun exercice sans fiche.
+
 ## Ensuite
 - Contenu : R3.05 en entier, R3.06/R3.12-14 plus fournis, annales (il faut les supports de Moodle).
-- Bouton « Signaler une erreur » sur chaque question, sauvegarde de la progression.
-- Pic de fin : finir chaque session sur une question bien maîtrisée.
-- Contenu : R3.05, annales, explications plus riches.
-
-## M4 — Encore plus captivant
-- Ligue hebdo contre des adversaires simulés, défi de la semaine.
-

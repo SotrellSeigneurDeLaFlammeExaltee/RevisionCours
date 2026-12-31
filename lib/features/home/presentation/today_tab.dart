@@ -7,6 +7,7 @@ import '../../../core/effects/fox_avatar.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme.dart';
 import '../../../core/ui.dart';
+import '../../app_update/presentation/update_card.dart';
 import '../../content/domain/content_pack.dart';
 import '../../content/domain/lesson.dart';
 import '../../insights/domain/insights.dart';
@@ -89,6 +90,7 @@ class TodayTab extends ConsumerWidget {
           message: _mascotLine(status, streak, now),
           onStart: launcher.session,
         ),
+        const UpdateCard(),
         if (paused != null) ...[
           const SizedBox(height: 16),
           _ResumeCard(paused, onResume: () => launcher.resume(paused)),
@@ -362,8 +364,9 @@ class _ResumeCard extends StatelessWidget {
               Text(
                 paused.left == 0
                     ? 'Ouvre-le pour gagner tes XP.'
-                    : 'Plus que ${plural(paused.left, 'question')}, et '
-                          '${paused.xp} XP déjà gagnés à garder.',
+                    : 'Plus que ${plural(paused.left, 'question')}'
+                          '${paused.xp > 0 ? ', et ${paused.xp} XP déjà '
+                                    'gagnés à garder' : ''}.',
               ),
               const SizedBox(height: 10),
               ClipRRect(

@@ -143,8 +143,10 @@ class OrderLine extends StatelessWidget {
                 ),
               ),
               Expanded(
-                child: Text(
-                  label,
+                child: Text.rich(
+                  TextSpan(
+                    children: CodeColors.spans(label, scheme.brightness),
+                  ),
                   style: const TextStyle(fontFamily: 'monospace', fontSize: 15),
                 ),
               ),

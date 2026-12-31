@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../features/app_update/data/github_releases.dart';
+import '../features/app_update/domain/app_release.dart';
 import '../features/backup/data/text_backup_codec.dart';
 import '../features/backup/domain/backup.dart';
 import '../features/reports/domain/content_report.dart';
@@ -446,3 +448,25 @@ class ContentUpdate {
     }
   }
 }
+
+/// The version of this build, set by the release workflow. Null for a
+/// development build, which never offers an update.
+final appVersionProvider = Provider<AppVersion?>(
+  (ref) => AppVersion.tryParse(const String.fromEnvironment('REVIZZ_VERSION')),
+);
+
+final appReleaseSourceProvider = Provider<AppReleaseSource>(
+  (ref) => GitHubReleases(),
+);
+
+final linkOpenerProvider = Provider<LinkOpener>(
+  (ref) => const BrowserLinkOpener(),
+);
+
+/// A published version newer than this one, or null.
+final appUpdateProvider = FutureProvider<AppVersion?>((ref) async {
+  final current = ref.watch(appVersionProvider);
+  if (current == null) return null;
+  final latest = await ref.watch(appReleaseSourceProvider).latest();
+  return latest != null && latest.isNewerThan(current) ? latest : null;
+});
