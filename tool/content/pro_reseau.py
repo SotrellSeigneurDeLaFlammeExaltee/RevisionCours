@@ -4,6 +4,7 @@
     python3 tool/content/pro_reseau.py
 """
 
+import complements
 from kit import Kit, sec
 
 # ─────────────────────────────────────────────── R3.06 Réseaux
@@ -40,6 +41,7 @@ K.tf(n, "Le prochain saut doit être une adresse IP accessible directement depui
 import cas  # noqa: E402
 
 cas.r306(K)
+complements.r306(K)
 K.write()
 
 
@@ -71,6 +73,7 @@ K.mcq(n, "BUT Informatique :", ["Computer Science BUT", "University Technologica
 K.mcq(n, "What if you have no references to give ?", ["Leave the section empty", "References available upon request", "Remove the header", "Write « none »"], 1,
       "The section is never empty.")
 K.tf(n, "In the header, the postal address must end with « France ».", True, "The CV may be read abroad.")
+complements.r312(K)
 K.write()
 
 
@@ -114,6 +117,7 @@ K.mcq(n, "Qui rédige les comptes rendus de la commission ?", ["Le coordinateur"
       "Rôle dédié.")
 K.mcq(n, "Laquelle n'est pas une des 3 règles proposées pour une équipe info ?", ["Un tableau des tâches à jour", "Des rôles clairs",
       "Des points courts et réguliers", "Un seul développeur qui commite"], 3, "Au contraire : contribution équilibrée.")
+complements.r313(K)
 K.write()
 
 
@@ -125,7 +129,9 @@ n = K.lesson("ppp-cv", "CV par compétences et lettre", [
         "simple liste chronologique. « Je maîtrise Java » ne prouve rien ; « conception de la base "
         "et développement PHP de l'appli Festiplan, en équipe avec Git » si.\n\n"
         "Les 6 compétences du BUT : C1 réaliser, C2 optimiser, C3 administrer, C4 gérer des "
-        "données, C5 conduire un projet, C6 collaborer."),
+        "données, C5 conduire un projet, C6 collaborer.\n\n"
+        "Pour chacune : ce que je sais, ce que je sais faire, l'expérience, la **preuve**, le "
+        "niveau (initié, autonome, maîtrise)."),
     sec("Lettre de motivation (stage)",
         "1. **Accroche** précise (formation, période et durée du stage, missions recherchées). "
         "2. **Pourquoi cette entreprise** (personnalisé). 3. **Ce que j'apporte** : 2 ou 3 "
@@ -148,6 +154,12 @@ n = K.lesson("ppp-entretien", "Pitch et entretien (STAR)", [
         "Se présenter en 1 à 2 minutes : qui je suis, ce que je fais, mes compétences (une qualité "
         "**illustrée par un exemple**), mon projet, ce que je recherche, ma valeur ajoutée. "
         "Cohérent avec le CV et la lettre."),
+    sec("Les questions à préparer",
+        "**Parcours** : pourquoi le BUT, un projet marquant.\n\n"
+        "**Compétences** : une difficulté technique et comment tu l'as résolue.\n\n"
+        "**Personnalité** : qualités, axe d'amélioration, travail en équipe.\n\n"
+        "**Motivation** : pourquoi cette entreprise, ce que tu sais d'elle, où tu te vois dans "
+        "3 à 5 ans."),
     sec("Méthode STAR",
         "**S**ituation (contexte), **T**âche (ce qu'on attendait de toi), **A**ction (ce que **tu** "
         "as fait : dire « je »), **R**ésultat (chiffré si possible, et ce que tu en retiens)."),
@@ -158,4 +170,5 @@ K.mcq(n, "Pourquoi dire « je » plutôt que « on » dans l'Action ?", ["Par po
 K.mcq(n, "Un bon Résultat dans STAR est…", ["vague", "concret, idéalement chiffré, avec ce que tu en retiens", "une excuse", "une question"], 1, "Ex. : temps de chargement divisé par 2.")
 K.order(n, "Remets la méthode STAR dans l'ordre.", ["Situation", "Tâche", "Action", "Résultat"], "S, T, A, R.")
 K.tf(n, "Le pitch doit rester cohérent avec le CV et la lettre de motivation.", True, "Le recruteur compare les trois.")
+complements.r314(K)
 K.write()

@@ -44,7 +44,7 @@ Session du jour ou par matière, QCM et vrai/faux, répétition espacée (FSRS),
 - Une session quittée reprend où elle en était ; chaque session finit sur une question bien maîtrisée.
 - Sauvegarde et restauration de la progression, bouton « Signaler » sur chaque question.
 - L'appli prévient quand une nouvelle version est publiée.
-- Contenu : identifiants d'exercices stables, plus aucun exercice sans fiche.
+- Contenu : 42 exercices de plus (R3.06, R3.10, R3.12, R3.13, R3.14, Droit), 1029 en tout ; ids stables, plus aucun exercice sans fiche.
 
 ## Ensuite
 - Contenu : R3.05 en entier, R3.06/R3.12-14 plus fournis, annales (il faut les supports de Moodle).

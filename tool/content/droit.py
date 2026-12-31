@@ -245,4 +245,7 @@ pratique_droit.add(K)
 import cas  # noqa: E402
 
 cas.droit(K)
+import complements  # noqa: E402
+
+complements.droit(K)
 K.write()

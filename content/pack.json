@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "version": "2026-12-31.14",
+ "version": "2026-12-31.42",
  "subjects": [
   {
    "id": "R3.01",
@@ -12696,6 +12696,71 @@
    "explanation": "L'autre volet compare a posteriori prévisions et réalité."
   },
   {
+   "id": "r310-cloturedepro-2",
+   "type": "mcq",
+   "subject": "R3.10",
+   "notion": "Clôture de projet (Gestion de projets)",
+   "explanation": "Les écarts constatés aujourd'hui affinent les estimations de demain.",
+   "question": "À quoi sert une base de métriques par type de projet ?",
+   "choices": [
+    "Noter les membres de l'équipe",
+    "Mieux estimer les projets suivants",
+    "Calculer le prix de vente",
+    "Remplacer le bilan de clôture"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r310-cloturedepro-3",
+   "type": "true_false",
+   "subject": "R3.10",
+   "notion": "Clôture de projet (Gestion de projets)",
+   "explanation": "Un projet dans les délais peut quand même décevoir le client.",
+   "statement": "Au bilan de clôture, on recueille aussi le point de vue du client.",
+   "answer": true
+  },
+  {
+   "id": "r310-cloturedepro-4",
+   "type": "self_check",
+   "subject": "R3.10",
+   "notion": "Clôture de projet (Gestion de projets)",
+   "explanation": "Clore un projet, c'est comparer le prévu au réel et garder la leçon.",
+   "prompt": "Une appli prévue en 40 j·h et 3 mois a pris 52 j·h et 4 mois ; le client est content du résultat. Rédige un bilan de clôture en 4 lignes.",
+   "model": "Charge : 52 j·h pour 40 prévus, soit +12 j·h (+30 %).\nDélai : 4 mois pour 3 prévus, soit +1 mois.\nClient : satisfait du livrable.\nÀ retenir : noter ces écarts dans la base de métriques pour estimer le prochain projet du même type.",
+   "criteria": [
+    "L'écart de charge est chiffré (+12 j·h ou +30 %)",
+    "L'écart de délai est chiffré (+1 mois)",
+    "L'avis du client est mentionné",
+    "Une leçon est tirée pour les projets suivants"
+   ]
+  },
+  {
+   "id": "r310-conceptdepro-2",
+   "type": "match",
+   "subject": "R3.10",
+   "notion": "Concept de projet (Gestion de projets)",
+   "explanation": "Un projet est temporaire et unique ; une opération est permanente.",
+   "prompt": "Projet ou opération ? Associe.",
+   "pairs": [
+    [
+     "Développer une nouvelle appli",
+     "Projet : unique, avec une fin"
+    ],
+    [
+     "Sauvegarder les serveurs chaque nuit",
+     "Opération : répétitive"
+    ],
+    [
+     "Fin d'une étape importante",
+     "Jalon"
+    ],
+    [
+     "Ce qui est remis au client",
+     "Livrable"
+    ]
+   ]
+  },
+  {
    "id": "r306-tablederouta-1",
    "type": "mcq",
    "subject": "R3.06",
@@ -12852,6 +12917,109 @@
    "answer": true
   },
   {
+   "id": "r306-tablederouta-13",
+   "type": "match",
+   "subject": "R3.06",
+   "notion": "R3.06 · Table de routage IP",
+   "explanation": "`*` veut dire : pas de routeur intermédiaire.",
+   "prompt": "Associe chaque ligne de table à son prochain saut.",
+   "pairs": [
+    [
+     "Réseau directement relié",
+     "*"
+    ],
+    [
+     "Défaut d'une machine",
+     "sa passerelle"
+    ],
+    [
+     "Réseau du LAN derrière un autre routeur",
+     "ce routeur"
+    ]
+   ]
+  },
+  {
+   "id": "r306-tablederouta-14",
+   "type": "short_answer",
+   "subject": "R3.06",
+   "notion": "R3.06 · Table de routage IP",
+   "explanation": "Une ligne par réseau directement relié.",
+   "question": "R1 est relié à 192.168.1.0, 192.168.2.0 et 10.0.0.0. Combien de lignes avec `*` contient sa table ?",
+   "answers": [
+    "3",
+    "trois"
+   ]
+  },
+  {
+   "id": "r306-tablederouta-15",
+   "type": "find_bug",
+   "subject": "R3.06",
+   "notion": "R3.06 · Table de routage IP",
+   "explanation": "Le prochain saut doit être joignable depuis PC1 : c'est l'adresse de R1 de son côté, 192.168.1.1.",
+   "prompt": "PC1 est dans 192.168.1.0, sa passerelle est R1 (192.168.1.1 d'un côté, 10.0.0.1 de l'autre). Quelle ligne de sa table est fausse ?",
+   "lines": [
+    "Destinataire    P.S.        Interface",
+    "192.168.1.0     *           192.168.1.20",
+    "Défaut          10.0.0.1    192.168.1.20"
+   ],
+   "bug": 2
+  },
+  {
+   "id": "r306-tablederouta-16",
+   "type": "order",
+   "subject": "R3.06",
+   "notion": "R3.06 · Table de routage IP",
+   "explanation": "Chaque routeur ne connaît que le saut suivant, jamais le chemin entier.",
+   "prompt": "Un paquet part de M2 vers M4, sur un réseau qui n'est pas relié à M2. Remets les étapes dans l'ordre.",
+   "lines": [
+    "M2 cherche le réseau de M4 dans sa table",
+    "Absent : M2 prend la ligne Défaut",
+    "M2 envoie le paquet à R1, sa passerelle",
+    "R1 trouve la ligne qui mène à R2",
+    "R2 est relié au réseau de M4 (ligne `*`)",
+    "R2 livre le paquet à M4"
+   ]
+  },
+  {
+   "id": "r306-tablederouta-17",
+   "type": "true_false",
+   "subject": "R3.06",
+   "notion": "R3.06 · Table de routage IP",
+   "explanation": "Elle donne seulement le prochain saut ; chaque routeur décide ensuite du sien.",
+   "statement": "La table d'une machine contient le chemin complet jusqu'à la destination.",
+   "answer": false
+  },
+  {
+   "id": "r306-tablederouta-18",
+   "type": "mcq",
+   "subject": "R3.06",
+   "notion": "R3.06 · Table de routage IP",
+   "explanation": "Le prochain routeur, lui, est dans la colonne P.S.",
+   "question": "Dans une table de routage, la colonne interface contient…",
+   "choices": [
+    "l'IP de la machine d'arrivée",
+    "l'IP locale par laquelle sortir",
+    "l'IP du prochain routeur",
+    "le nom du réseau visé"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r306-tablederouta-19",
+   "type": "self_check",
+   "subject": "R3.06",
+   "notion": "R3.06 · Table de routage IP",
+   "explanation": "Une machine ordinaire a deux lignes : son réseau et Défaut.",
+   "prompt": "Écris la table de PC1 (192.168.1.20), seul derrière sa passerelle 192.168.1.1. Colonnes : destinataire, P.S., interface.",
+   "model": "Destinataire    P.S.           Interface\n192.168.1.0     *              192.168.1.20\nDéfaut          192.168.1.1    192.168.1.20",
+   "criteria": [
+    "Une ligne pour son propre réseau, avec `*`",
+    "Une ligne Défaut vers 192.168.1.1",
+    "L'interface est l'adresse de PC1 sur les deux lignes",
+    "Aucune ligne en trop"
+   ]
+  },
+  {
    "id": "r312-cvinenglish-1",
    "type": "mcq",
    "subject": "R3.12",
@@ -12966,6 +13134,144 @@
    "answer": true
   },
   {
+   "id": "r312-cvinenglish-9",
+   "type": "match",
+   "subject": "R3.12",
+   "notion": "R3.12 · CV in English",
+   "explanation": "Attention : driving licence, mais Bachelor's degree pour la licence.",
+   "prompt": "Match the French word with its translation.",
+   "pairs": [
+    [
+     "Stagiaire",
+     "Intern, trainee"
+    ],
+    [
+     "Alternance",
+     "Work/study programme"
+    ],
+    [
+     "Mention",
+     "Passed with distinction"
+    ],
+    [
+     "Permis de conduire",
+     "Driving licence"
+    ],
+    [
+     "Licence (diplôme)",
+     "Bachelor's degree"
+    ]
+   ]
+  },
+  {
+   "id": "r312-cvinenglish-10",
+   "type": "order",
+   "subject": "R3.12",
+   "notion": "R3.12 · CV in English",
+   "explanation": "Experience comes before education.",
+   "prompt": "Put the sections of the English CV in order.",
+   "lines": [
+    "Header",
+    "Experience",
+    "Education & training",
+    "Languages",
+    "Further information",
+    "References"
+   ]
+  },
+  {
+   "id": "r312-cvinenglish-11",
+   "type": "order",
+   "subject": "R3.12",
+   "notion": "R3.12 · CV in English",
+   "explanation": "Ajoute aussi le niveau du CECRL : B1, B2, C1…",
+   "prompt": "Order these levels, from the lowest to the highest.",
+   "lines": [
+    "Basic",
+    "Lower intermediate",
+    "Intermediate",
+    "Upper intermediate",
+    "Fluent",
+    "Native speaker"
+   ]
+  },
+  {
+   "id": "r312-cvinenglish-12",
+   "type": "fill_blank",
+   "subject": "R3.12",
+   "notion": "R3.12 · CV in English",
+   "explanation": "Des verbes d'action au prétérit, sans « I ».",
+   "prompt": "Complete these experience lines (past tense, no subject).",
+   "template": "___ a quiz application in Java\n___ in a team of five with Git\n___ the database",
+   "answers": [
+    "Developed",
+    "Worked",
+    "Designed"
+   ],
+   "distractors": [
+    "Developing",
+    "I work",
+    "Design"
+   ]
+  },
+  {
+   "id": "r312-cvinenglish-13",
+   "type": "mcq",
+   "subject": "R3.12",
+   "notion": "R3.12 · CV in English",
+   "explanation": "Le format international, sans le 0 du début.",
+   "question": "Your phone number in the header should be written…",
+   "choices": [
+    "06 12 34 56 78",
+    "+33 6 12 34 56 78",
+    "0033 (0)6 12 34",
+    "33-06-12-34"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r312-cvinenglish-14",
+   "type": "short_answer",
+   "subject": "R3.12",
+   "notion": "R3.12 · CV in English",
+   "explanation": "« Present » pour une formation ou un emploi en cours.",
+   "question": "BUT2 commencé en septembre 2025 et toujours en cours : complète la date du CV. September 2025 – …",
+   "answers": [
+    "present",
+    "Present"
+   ]
+  },
+  {
+   "id": "r312-cvinenglish-15",
+   "type": "mcq",
+   "subject": "R3.12",
+   "notion": "R3.12 · CV in English",
+   "explanation": "First Aid Certificate, c'est le brevet de secourisme.",
+   "question": "BAFA se traduit par…",
+   "choices": [
+    "First Aid Certificate",
+    "Summer camp supervisor certificate",
+    "Bachelor of Fine Arts",
+    "Teaching licence"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r312-cvinenglish-16",
+   "type": "self_check",
+   "subject": "R3.12",
+   "notion": "R3.12 · CV in English",
+   "explanation": "Trois lignes concrètes valent mieux qu'un long paragraphe.",
+   "prompt": "Write three experience lines about your SAé project, in English.",
+   "model": "Developed a quiz application in Java and JavaFX\nDesigned the network protocol between client and server\nWorked in a team of five using Git and Scrum",
+   "criteria": [
+    "Each line starts with an action verb",
+    "Verbs are in the past tense",
+    "There is no subject (no « I »)",
+    "At least one technology is named"
+   ]
+  },
+  {
    "id": "r313-compterendud-1",
    "type": "mcq",
    "subject": "R3.13",
@@ -13072,6 +13378,121 @@
     "Un seul développeur qui commite"
    ],
    "answer": 3
+  },
+  {
+   "id": "r313-compterendud-5",
+   "type": "match",
+   "subject": "R3.13",
+   "notion": "R3.13 · Compte rendu de réunion",
+   "explanation": "Une décision se note avec sa raison ; une action, avec un responsable et une date.",
+   "prompt": "Où range-t-on chaque information dans le compte rendu ?",
+   "pairs": [
+    [
+     "« Léa est excusée »",
+     "Informations générales"
+    ],
+    [
+     "« On choisit MySQL, car l'équipe le connaît »",
+     "Décisions"
+    ],
+    [
+     "« Tom livre la maquette vendredi »",
+     "Plan d'action"
+    ],
+    [
+     "« Budget : on attend la réponse »",
+     "Points en attente"
+    ]
+   ]
+  },
+  {
+   "id": "r313-compterendud-6",
+   "type": "mcq",
+   "subject": "R3.13",
+   "notion": "R3.13 · Compte rendu de réunion",
+   "explanation": "Une action, un responsable, une échéance.",
+   "question": "Laquelle est une bonne ligne de plan d'action ?",
+   "choices": [
+    "Améliorer la communication",
+    "Inès : tests de connexion, pour le 12/11",
+    "Tout le monde avance sur le code",
+    "Il faudrait revoir la base"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r313-compterendud-7",
+   "type": "true_false",
+   "subject": "R3.13",
+   "notion": "R3.13 · Compte rendu de réunion",
+   "explanation": "C'est une synthèse par thème, pas une retranscription.",
+   "statement": "Un compte rendu reprend les propos de chacun, mot pour mot.",
+   "answer": false
+  },
+  {
+   "id": "r313-compterendud-8",
+   "type": "self_check",
+   "subject": "R3.13",
+   "notion": "R3.13 · Compte rendu de réunion",
+   "explanation": "On trie l'information par rubrique au lieu de suivre la conversation.",
+   "prompt": "Réunion : « Bon, la page de connexion est finie. Pour les tests, Inès s'en occupe d'ici le 12. Le logo, on verra quand le client aura répondu. » Rédige-en le compte rendu.",
+   "model": "Synthèse : la page de connexion est terminée.\nPlan d'action : tests de la connexion, Inès, pour le 12.\nPoints en attente : choix du logo, en attente du client.",
+   "criteria": [
+    "L'avancement est résumé en une phrase",
+    "L'action a un responsable et une échéance",
+    "Le logo est dans les points en attente",
+    "Aucune phrase orale n'est recopiée"
+   ]
+  },
+  {
+   "id": "r313-commissionde-4",
+   "type": "match",
+   "subject": "R3.13",
+   "notion": "R3.13 · Commission de travail",
+   "explanation": "Des rôles clairs évitent les responsabilités floues.",
+   "prompt": "Associe chaque rôle de la commission à sa mission.",
+   "pairs": [
+    [
+     "Coordinateur",
+     "Anime le groupe et suit l'ensemble"
+    ],
+    [
+     "Responsable planning",
+     "Suit les échéances"
+    ],
+    [
+     "Responsable qualité",
+     "Vérifie ce qui est rendu"
+    ],
+    [
+     "Secrétaire-rapporteur",
+     "Rédige les comptes rendus"
+    ]
+   ]
+  },
+  {
+   "id": "r313-commissionde-5",
+   "type": "true_false",
+   "subject": "R3.13",
+   "notion": "R3.13 · Commission de travail",
+   "explanation": "Oui, par exemple pour la sécurité ; d'autres ne durent que le temps d'un projet.",
+   "statement": "Une commission de travail peut être permanente.",
+   "answer": true
+  },
+  {
+   "id": "r313-commissionde-6",
+   "type": "self_check",
+   "subject": "R3.13",
+   "notion": "R3.13 · Commission de travail",
+   "explanation": "C'est la question posée à la soutenance : des règles concrètes, pas des intentions.",
+   "prompt": "Quelles règles mettrais-tu en place dès demain dans une équipe d'étudiants en informatique ? Donne-en trois, applicables tout de suite.",
+   "model": "1. Un tableau des tâches partagé, mis à jour à chaque avancée.\n2. Un rôle clair pour chacun, écrit dès le premier jour.\n3. Un point court à jour fixe, avec un compte rendu : qui fait quoi, pour quand.",
+   "criteria": [
+    "Trois règles distinctes",
+    "Chacune peut s'appliquer dès demain",
+    "La répartition du travail est traitée",
+    "Le suivi dans le temps est traité"
+   ]
   },
   {
    "id": "r314-cvparcompete-1",
@@ -13215,6 +13636,149 @@
    "explanation": "Le recruteur compare les trois.",
    "statement": "Le pitch doit rester cohérent avec le CV et la lettre de motivation.",
    "answer": true
+  },
+  {
+   "id": "r314-cvparcompete-6",
+   "type": "match",
+   "subject": "R3.14",
+   "notion": "R3.14 · CV par compétences et lettre",
+   "explanation": "Une même SAE peut prouver plusieurs compétences.",
+   "prompt": "Associe chaque compétence du BUT à une preuve.",
+   "pairs": [
+    [
+     "C1 Réaliser",
+     "Une application développée en Java"
+    ],
+    [
+     "C3 Administrer",
+     "Un serveur installé et configuré"
+    ],
+    [
+     "C4 Gérer des données",
+     "Une base conçue et interrogée en SQL"
+    ],
+    [
+     "C5 Conduire un projet",
+     "Un planning suivi du début à la fin"
+    ],
+    [
+     "C6 Collaborer",
+     "Un travail d'équipe avec Git"
+    ]
+   ]
+  },
+  {
+   "id": "r314-cvparcompete-7",
+   "type": "self_check",
+   "subject": "R3.14",
+   "notion": "R3.14 · CV par compétences et lettre",
+   "explanation": "Une compétence se démontre par ce qu'on a réalisé.",
+   "prompt": "Transforme « Je connais PHP » en une ligne de CV par compétences.",
+   "model": "Développement en PHP et MySQL d'un site de réservation, en équipe de 4 (Git, requêtes préparées), présenté au client.",
+   "criteria": [
+    "Une réalisation précise est citée",
+    "Le contexte est donné (projet, équipe)",
+    "Au moins un outil ou une technique est nommé",
+    "Il n'y a pas de « je maîtrise »"
+   ]
+  },
+  {
+   "id": "r314-cvparcompete-8",
+   "type": "find_bug",
+   "subject": "R3.14",
+   "notion": "R3.14 · CV par compétences et lettre",
+   "explanation": "Un stage sert à apprendre : dis ce que tu veux approfondir, sans prétendre tout savoir.",
+   "prompt": "Quelle phrase affaiblit cette lettre de motivation ?",
+   "lines": [
+    "En BUT Informatique, je cherche un stage de 10 semaines dès avril.",
+    "Votre logiciel de gestion agricole m'intéresse pour ses cartes.",
+    "Je maîtrise déjà tout ce qu'il faut pour ce poste.",
+    "En SAE, j'ai conçu la base d'une appli de covoiturage.",
+    "J'aimerais en parler avec vous lors d'un entretien."
+   ],
+   "bug": 2
+  },
+  {
+   "id": "r314-cvparcompete-9",
+   "type": "true_false",
+   "subject": "R3.14",
+   "notion": "R3.14 · CV par compétences et lettre",
+   "explanation": "Quelques lignes personnalisées (produits, projets, technologies) valent mieux.",
+   "statement": "Un même paragraphe « pourquoi votre entreprise » peut servir pour toutes les lettres.",
+   "answer": false
+  },
+  {
+   "id": "r314-pitchetentre-6",
+   "type": "order",
+   "subject": "R3.14",
+   "notion": "R3.14 · Pitch et entretien (STAR)",
+   "explanation": "Du parcours vers ce que l'entreprise y gagne.",
+   "prompt": "Remets le pitch dans l'ordre.",
+   "lines": [
+    "Qui je suis",
+    "Ce que je fais actuellement",
+    "Mes compétences",
+    "Mon projet professionnel",
+    "Ce que je recherche",
+    "Ma valeur ajoutée"
+   ]
+  },
+  {
+   "id": "r314-pitchetentre-7",
+   "type": "match",
+   "subject": "R3.14",
+   "notion": "R3.14 · Pitch et entretien (STAR)",
+   "explanation": "Le contexte, l'attendu, ce que tu as fait, ce que ça a donné.",
+   "prompt": "Associe chaque phrase à une lettre de STAR.",
+   "pairs": [
+    [
+     "« En SAE, à 5, sur un quiz en réseau »",
+     "Situation"
+    ],
+    [
+     "« Je devais faire communiquer deux postes »",
+     "Tâche"
+    ],
+    [
+     "« J'ai écrit le serveur et ses tests »",
+     "Action"
+    ],
+    [
+     "« Deux joueurs s'affrontent sans coupure »",
+     "Résultat"
+    ]
+   ]
+  },
+  {
+   "id": "r314-pitchetentre-8",
+   "type": "mcq",
+   "subject": "R3.14",
+   "notion": "R3.14 · Pitch et entretien (STAR)",
+   "explanation": "Le recruteur juge ton recul, pas ta perfection.",
+   "question": "« Quel est votre axe d'amélioration ? » La meilleure réponse :",
+   "choices": [
+    "« Je n'en vois pas »",
+    "Un vrai défaut, et ce que tu fais pour progresser",
+    "« Je suis trop perfectionniste »",
+    "Un défaut qui empêche de faire le stage"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "r314-pitchetentre-9",
+   "type": "self_check",
+   "subject": "R3.14",
+   "notion": "R3.14 · Pitch et entretien (STAR)",
+   "explanation": "Prépare deux ou trois histoires : elles répondent à la plupart des questions.",
+   "prompt": "« Racontez une difficulté technique et comment vous l'avez résolue. » Réponds avec la méthode STAR.",
+   "model": "S : en SAE, notre quiz en réseau se figeait dès qu'on attendait l'adversaire.\nT : je devais rendre l'interface fluide avant la démonstration.\nA : j'ai déplacé l'échange réseau dans une tâche de fond et testé sur deux postes.\nR : plus aucun blocage pendant la démo, et je pense maintenant aux threads dès le départ.",
+   "criteria": [
+    "Le contexte tient en une phrase",
+    "Ce qu'on attendait de toi est clair",
+    "L'action est dite avec « je »",
+    "Le résultat est concret",
+    "Tu dis ce que tu en retiens"
+   ]
   },
   {
    "id": "saes301-gitetgithub-1",
@@ -14813,6 +15377,158 @@
    "explanation": "C'est une pseudonymisation : la table permet de revenir aux personnes, ce sont toujours des données personnelles.",
    "statement": "Remplacer les noms par des numéros en gardant la table de correspondance rend les données anonymes.",
    "answer": false
+  },
+  {
+   "id": "droit-reperesetmet-12",
+   "type": "match",
+   "subject": "Droit",
+   "notion": "Droit · Repères et méthode",
+   "explanation": "Quatre dates à connaître par cœur.",
+   "prompt": "Associe chaque date à son texte.",
+   "pairs": [
+    [
+     "4 octobre 1958",
+     "Constitution"
+    ],
+    [
+     "6 janvier 1978",
+     "Informatique et Libertés"
+    ],
+    [
+     "21 juin 2004",
+     "LCEN"
+    ],
+    [
+     "25 mai 2018",
+     "RGPD applicable"
+    ]
+   ]
+  },
+  {
+   "id": "droit-reperesetmet-13",
+   "type": "order",
+   "subject": "Droit",
+   "notion": "Droit · Repères et méthode",
+   "explanation": "C'est la pyramide de Kelsen : chaque norme respecte celles du dessus.",
+   "prompt": "Range ces normes, de la plus forte à la plus faible.",
+   "lines": [
+    "Constitution",
+    "Droit international",
+    "Droit de l'Union européenne",
+    "Loi",
+    "Règlement (décret, arrêté)"
+   ]
+  },
+  {
+   "id": "droit-reperesetmet-14",
+   "type": "mcq",
+   "subject": "Droit",
+   "notion": "Droit · Repères et méthode",
+   "explanation": "Les données personnelles, c'est la CNIL.",
+   "question": "Quel est le rôle de l'ANSSI ?",
+   "choices": [
+    "Protéger les données personnelles",
+    "Piloter la cybersécurité",
+    "Juger les litiges du numérique",
+    "Rédiger les lois"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "droit-contratsinfo-11",
+   "type": "match",
+   "subject": "Droit",
+   "notion": "Droit · Contrats informatiques",
+   "explanation": "Savoir citer au moins quatre clauses.",
+   "prompt": "Associe chaque clause à son utilité.",
+   "pairs": [
+    [
+     "Réversibilité",
+     "Récupérer ses données à la fin"
+    ],
+    [
+     "Résiliation",
+     "Mettre fin au contrat"
+    ],
+    [
+     "Confidentialité",
+     "Garder les informations secrètes"
+    ],
+    [
+     "Niveau de service",
+     "Fixer la qualité attendue"
+    ]
+   ]
+  },
+  {
+   "id": "droit-contratsinfo-12",
+   "type": "mcq",
+   "subject": "Droit",
+   "notion": "Droit · Contrats informatiques",
+   "explanation": "S'y ajoute un contenu licite et certain. L'écrit est conseillé, pas obligatoire.",
+   "question": "Que faut-il, entre autres, pour qu'un contrat soit valide ?",
+   "choices": [
+    "Un notaire et deux témoins",
+    "Un accord de volonté et la capacité à contracter",
+    "Un écrit signé par les deux parties",
+    "Un prix fixé à l'avance"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "droit-contratsinfo-13",
+   "type": "order",
+   "subject": "Droit",
+   "notion": "Droit · Contrats informatiques",
+   "explanation": "Prévue au contrat, elle évite de discuter après coup.",
+   "prompt": "Le client demande une nouvelle fonctionnalité en cours de projet. Remets la procédure de changement dans l'ordre.",
+   "lines": [
+    "Rédiger la demande",
+    "Évaluer les conséquences (coût, délai)",
+    "Faire valider par les deux parties",
+    "Réaliser la modification"
+   ]
+  },
+  {
+   "id": "droit-inexecutiond-8",
+   "type": "self_check",
+   "subject": "Droit",
+   "notion": "Droit · Inexécution du contrat",
+   "explanation": "« En principe… cependant » : la réponse attendue est nuancée.",
+   "prompt": "Un logiciel à livrer le 1er juin arrive le 1er juillet ; le prestataire évoque des difficultés techniques. Le client peut-il être indemnisé ? Rédige ta réponse.",
+   "model": "En principe, oui : un mois de retard sur la date prévue peut être une inexécution du contrat.\nIl faut vérifier les circonstances : calendrier modifié, demandes ajoutées par le client, force majeure. De simples difficultés techniques ne suffisent pas à excuser le retard.\nPour être indemnisé, le client doit prouver son préjudice et le lien avec le retard.",
+   "criteria": [
+    "Le retard est qualifié d'inexécution possible",
+    "Les circonstances à vérifier sont citées",
+    "Les difficultés techniques n'excusent pas automatiquement",
+    "Le préjudice et le lien de causalité sont à prouver"
+   ]
+  },
+  {
+   "id": "droit-rgpdetdonnee-14",
+   "type": "match",
+   "subject": "Droit",
+   "notion": "Droit · RGPD et données personnelles",
+   "explanation": "Pseudonymiser, ce n'est pas anonymiser : le RGPD s'applique encore.",
+   "prompt": "Associe chaque terme à sa définition.",
+   "pairs": [
+    [
+     "Anonymiser",
+     "Plus personne n'est identifiable"
+    ],
+    [
+     "Pseudonymiser",
+     "Identifiable avec une information gardée à part"
+    ],
+    [
+     "Traitement",
+     "Toute opération sur des données personnelles"
+    ],
+    [
+     "Donnée sensible",
+     "Traitement interdit, sauf exception"
+    ]
+   ]
   }
  ],
  "lessons": [
@@ -16515,7 +17231,7 @@
    "sections": [
     {
      "heading": "CV par compétences",
-     "text": "Montrer ce que tu **sais faire**, avec des **preuves** (GitHub, portfolio, SAE), pas une simple liste chronologique. « Je maîtrise Java » ne prouve rien ; « conception de la base et développement PHP de l'appli Festiplan, en équipe avec Git » si.\n\nLes 6 compétences du BUT : C1 réaliser, C2 optimiser, C3 administrer, C4 gérer des données, C5 conduire un projet, C6 collaborer."
+     "text": "Montrer ce que tu **sais faire**, avec des **preuves** (GitHub, portfolio, SAE), pas une simple liste chronologique. « Je maîtrise Java » ne prouve rien ; « conception de la base et développement PHP de l'appli Festiplan, en équipe avec Git » si.\n\nLes 6 compétences du BUT : C1 réaliser, C2 optimiser, C3 administrer, C4 gérer des données, C5 conduire un projet, C6 collaborer.\n\nPour chacune : ce que je sais, ce que je sais faire, l'expérience, la **preuve**, le niveau (initié, autonome, maîtrise)."
     },
     {
      "heading": "Lettre de motivation (stage)",
@@ -16532,6 +17248,10 @@
     {
      "heading": "Le pitch",
      "text": "Se présenter en 1 à 2 minutes : qui je suis, ce que je fais, mes compétences (une qualité **illustrée par un exemple**), mon projet, ce que je recherche, ma valeur ajoutée. Cohérent avec le CV et la lettre."
+    },
+    {
+     "heading": "Les questions à préparer",
+     "text": "**Parcours** : pourquoi le BUT, un projet marquant.\n\n**Compétences** : une difficulté technique et comment tu l'as résolue.\n\n**Personnalité** : qualités, axe d'amélioration, travail en équipe.\n\n**Motivation** : pourquoi cette entreprise, ce que tu sais d'elle, où tu te vois dans 3 à 5 ans."
     },
     {
      "heading": "Méthode STAR",
